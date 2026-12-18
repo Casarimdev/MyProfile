@@ -39,3 +39,6 @@ desktop.ini
 
 # local-only notes (never commit)
 CLAUDE.local.md
+
+# impeccable local state (live server, critique snapshots)
+.impeccable/

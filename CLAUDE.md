@@ -39,6 +39,15 @@ Windows note: Python is `py -3`, not `python`/`python3`.
 - Colours, radii and type only through the tokens in `src/styles/tokens.css` (`@theme`). No raw hex in components.
 - Assets under `public/` are referenced with `import.meta.env.BASE_URL` (base is `/MyProfile/`).
 - Motion through `motion` only; every animation has a `prefers-reduced-motion` path.
+  Components use `m.*` from `motion/react-m` (the app runs `<LazyMotion strict>` with features
+  loaded after first paint); one-off DOM tweens use `motion/mini`. Importing `motion` from
+  `motion/react` breaks the strict mode on purpose.
+- Bundle budget: initial JS < 180 KB gzip (phase 1 ended at 121 KB). Anything not needed for the
+  first paint (Lenis, palette, case pages, demos) is a dynamic import.
+- Context hooks live in their own `*-context.ts` file, providers in `.tsx` (fast refresh rule).
+- The only raw hex values allowed outside `tokens.css` are third-party colours (flags in `Flag.tsx`).
+- Accessible names must contain the visible label (WCAG 2.5.3): add context with `sr-only` text and
+  explicit `{' '}` spaces, never with an `aria-label` that replaces visible text.
 - Semantic HTML first: `<button>` for actions, `<a>` for navigation, landmarks, one `h1` per route.
 
 ## Content rules
