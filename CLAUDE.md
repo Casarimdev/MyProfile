@@ -31,6 +31,7 @@ Windows note: Python is `py -3`, not `python`/`python3`.
   static content. Run `npm run test:e2e` once at the end of each phase. A flaky test gets one fix
   attempt, otherwise delete it.
 - Work in the phases listed in `docs/PROMPT.md`; stop and show the user at the points it asks for.
+- At the end of every phase, update `docs/PROGRESS.md` (max ~40 lines) and commit it with the phase.
 - No new dependency beyond the list in `docs/PROMPT.md` without asking first. No three.js/WebGL.
 - `legacy/` holds the 2023 site. Read-only; it is deleted in phase 9. Its `imagens/` feed the archive previews.
 
