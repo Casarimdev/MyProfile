@@ -29,7 +29,7 @@ export function Header() {
         <Logo />
 
         {/* Desktop nav */}
-        <nav aria-label={t('a11y.mainNav')} className="hidden lg:block">
+        <nav aria-label={t('a11y.mainNav')} data-i18n-fade className="hidden lg:block">
           <ul className="flex items-center gap-1">
             {NAV_SECTIONS.map((id) => {
               const isActive = active === id;
@@ -117,18 +117,29 @@ export function Header() {
           </div>
           <nav aria-label={t('a11y.mainNav')} className="mt-6">
             <ul className="flex flex-col">
-              {NAV_SECTIONS.map((id, i) => (
-                <li key={id} className="border-b border-line">
-                  <SectionLink
-                    section={id}
-                    onClick={closeSheet}
-                    className="flex min-h-14 items-baseline gap-4 py-3 text-[26px] font-semibold tracking-[-0.02em]"
-                  >
-                    <span className="eyebrow text-dim tabular">0{i + 1}</span>
-                    {t(`nav.${id}`)}
-                  </SectionLink>
-                </li>
-              ))}
+              {NAV_SECTIONS.map((id, i) => {
+                const isActive = active === id;
+                return (
+                  <li key={id} className="border-b border-line">
+                    <SectionLink
+                      section={id}
+                      onClick={closeSheet}
+                      aria-current={isActive ? 'true' : undefined}
+                      className={cx(
+                        'flex min-h-14 items-baseline gap-4 py-3 text-[26px] font-semibold tracking-[-0.02em]',
+                        isActive ? 'text-text' : 'text-text-2',
+                      )}
+                    >
+                      <span
+                        className={cx('eyebrow tabular', isActive ? 'text-accent' : 'text-dim')}
+                      >
+                        0{i + 1}
+                      </span>
+                      {t(`nav.${id}`)}
+                    </SectionLink>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
           <button

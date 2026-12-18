@@ -2,7 +2,7 @@
   "_review": "needs native review",
   "meta": {
     "title": "Lucas Casarim · Ingeniero de Software",
-    "description": "Ingeniero full stack. Más de 3 años construyendo software en producción, más de 2 de ellos en Uber, en una plataforma multi-tenant con más de 2M de organizaciones."
+    "description": "Ingeniero full stack. Más de 3 años construyendo software en producción, más de 2 de ellos en Uber, en una plataforma multi-tenant con más de 2 millones de organizaciones."
   },
   "a11y": {
     "skip": "Saltar al contenido",
@@ -31,12 +31,12 @@
     "search": "Buscar"
   },
   "hero": {
-    "eyebrow": "Software Engineer · ex-Uber · abierto a oportunidades",
+    "eyebrow": "Ingeniero de Software · ex-Uber · disponible",
     "title": "Ingeniero full stack. Entrego productos de punta a punta, de la base de datos a la interfaz."
   },
   "sections": {
     "work": {
-      "eyebrow": "01 / trabajo seleccionado · Uber, 2024–2026",
+      "eyebrow": "01 / trabajos seleccionados · Uber, 2024–2026",
       "title": "Sistemas de identidad y acceso donde un permiso equivocado es un incidente en producción."
     },
     "projects": {

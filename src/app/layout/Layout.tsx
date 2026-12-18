@@ -22,7 +22,7 @@ export function Layout() {
       <SmoothScroll />
       <ScrollToTop />
       <Header />
-      <main id="main" tabIndex={-1} className="outline-none">
+      <main id="main" tabIndex={-1} data-i18n-fade className="outline-none">
         <Outlet />
       </main>
       <Footer />

@@ -21,7 +21,7 @@ describe('language switching', () => {
     await waitFor(() => {
       expect(document.documentElement.lang).toBe('pt-BR');
     });
-    expect(screen.getAllByRole('link', { name: 'Trabalho' }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole('link', { name: 'Trabalhos' }).length).toBeGreaterThan(0);
     expect(document.title).toBe('Lucas Casarim · Engenheiro de Software');
     expect(document.querySelector('meta[name="description"]')).toBeNull(); // not in the test DOM
     expect(window.localStorage.getItem(STORAGE_KEY)).toBe('pt');

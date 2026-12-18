@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Lucas Casarim · Engenheiro de Software",
-    "description": "Engenheiro full stack. Mais de 3 anos construindo software em produção, mais de 2 deles na Uber, numa plataforma multi-tenant com mais de 2M de organizações."
+    "description": "Engenheiro full stack. Mais de 3 anos construindo software em produção, mais de 2 deles na Uber, em uma plataforma multi-tenant com mais de 2 milhões de organizações."
   },
   "a11y": {
     "skip": "Pular para o conteúdo",
@@ -20,7 +20,7 @@
     "es": "Español"
   },
   "nav": {
-    "work": "Trabalho",
+    "work": "Trabalhos",
     "projects": "Projetos",
     "experience": "Experiência",
     "stack": "Stack",
@@ -30,7 +30,7 @@
     "search": "Buscar"
   },
   "hero": {
-    "eyebrow": "Software Engineer · ex-Uber · aberto a oportunidades",
+    "eyebrow": "Engenheiro de Software · ex-Uber · aberto a oportunidades",
     "title": "Engenheiro full stack. Entrego produtos de ponta a ponta, do banco de dados à interface."
   },
   "sections": {
@@ -40,11 +40,11 @@
     },
     "projects": {
       "eyebrow": "02 / projetos independentes",
-      "title": "Produtos que eu desenho, construo e entrego por conta própria."
+      "title": "Produtos que eu desenho, construo e lanço por conta própria."
     },
     "experience": {
       "eyebrow": "03 / experiência",
-      "title": "Do campo para a produção."
+      "title": "Do campo à produção."
     },
     "stack": {
       "eyebrow": "04 / stack",

@@ -104,6 +104,49 @@
   }
 }
 
+/* Mobile nav sheet: 200ms fade + 16px slide in from the right, same on the way out. */
+dialog.sheet,
+dialog.sheet::backdrop {
+  transition:
+    opacity 200ms var(--ease-ui),
+    transform 200ms var(--ease-ui),
+    overlay 200ms allow-discrete,
+    display 200ms allow-discrete;
+}
+
+dialog.sheet {
+  opacity: 0;
+  transform: translateX(16px);
+}
+
+dialog.sheet::backdrop {
+  opacity: 0;
+}
+
+dialog.sheet[open] {
+  opacity: 1;
+  transform: none;
+}
+
+dialog.sheet[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog.sheet[open] {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+
+  dialog.sheet[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+html:has(dialog.sheet[open]) {
+  overflow: hidden;
+}
+
 /*
  * Reduced motion (docs/DESIGN.md §6): nothing travels, only short opacity and colour changes.
  */
@@ -116,5 +159,11 @@
     transition-property: opacity, color, background-color, border-color !important;
     transition-duration: 120ms !important;
     scroll-behavior: auto !important;
+  }
+
+  /* The sheet appears and leaves at once. */
+  dialog.sheet,
+  dialog.sheet::backdrop {
+    transition: none !important;
   }
 }

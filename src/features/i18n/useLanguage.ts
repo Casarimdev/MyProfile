@@ -42,13 +42,17 @@ export function useLanguage() {
       syncQuery(next);
 
       // Short crossfade on the page content (docs/DESIGN.md §6). Reduced motion: opacity only, ≤150ms.
+      // Fades <main>, the header nav and the footer together ([data-i18n-fade]).
       // Needs Web Animations; without it (old browsers, jsdom) the swap is instant.
-      const el = document.getElementById('main');
-      const main = el && typeof el.animate === 'function' ? el : null;
+      const targets = [...document.querySelectorAll<HTMLElement>('[data-i18n-fade]')].filter(
+        (el) => typeof el.animate === 'function',
+      );
       const reduced = prefersReducedMotion();
-      if (main) await animate(main, { opacity: 0 }, { duration: reduced ? 0.06 : 0.11 });
+      const fade = (opacity: number, duration: number) =>
+        Promise.all(targets.map((el) => animate(el, { opacity }, { duration })));
+      await fade(0, reduced ? 0.06 : 0.11);
       await instance.changeLanguage(next);
-      if (main) await animate(main, { opacity: 1 }, { duration: reduced ? 0.08 : 0.16 });
+      await fade(1, reduced ? 0.08 : 0.16);
     },
     [instance, lang],
   );

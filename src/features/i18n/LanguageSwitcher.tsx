@@ -31,7 +31,9 @@ export function LanguageSwitcher() {
               // 30px visual height (mockup); the ::after extends the hit area to 44px.
               'eyebrow relative flex h-[30px] items-center gap-1.5 rounded-sm px-2 transition-colors duration-[140ms] ease-ui',
               "after:absolute after:inset-x-0 after:-inset-y-[7px] after:content-['']",
-              active ? 'bg-surface-hover text-text' : 'text-muted hover:text-text',
+              active
+                ? 'bg-surface-hover font-medium text-text ring-1 ring-line-input ring-inset'
+                : 'text-muted hover:text-text',
             )}
           >
             <Flag lang={code} />

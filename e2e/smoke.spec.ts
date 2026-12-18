@@ -25,9 +25,16 @@ test('switching language crossfades and ends fully visible', async ({ page, isMo
   await group.getByRole('button', { name: 'ES Español' }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^Ingeniero full stack\./);
+  // <main>, the header nav and the footer all fade and must all end fully visible.
   await expect
-    .poll(() => page.locator('#main').evaluate((el) => getComputedStyle(el).opacity))
-    .toBe('1');
+    .poll(() =>
+      page.evaluate(() =>
+        [...document.querySelectorAll('[data-i18n-fade]')].map(
+          (el) => getComputedStyle(el).opacity,
+        ),
+      ),
+    )
+    .toEqual(['1', '1', '1']);
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
 });
@@ -65,6 +72,7 @@ test('mobile menu opens, navigates and closes', async ({ page, isMobile }) => {
   await page.getByRole('button', { name: 'Open menu' }).click();
   const sheet = page.getByRole('dialog', { name: 'Main' });
   await expect(sheet).toBeVisible();
+  await expect.poll(() => sheet.evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
   await sheet.getByRole('link', { name: /Contact/ }).click();
   await expect(sheet).toBeHidden();
   await expect(page.locator('#contact-title')).toBeInViewport();
