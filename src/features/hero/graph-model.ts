@@ -38,17 +38,18 @@ type Placement = { x: number; y: number; kind: NodeKind; parent: NodeId | null }
 
 /** Where each node sits and who manages it, per layout. */
 export const LAYOUTS: Record<Layout, Record<NodeId, Placement>> = {
-  // 01-main.png: two roots side by side. Units are evenly spaced (126) instead of the mockup's
-  // 120/130 so labels at the 11px floor never touch on a 360px phone; ≤8px off at desktop.
+  // 01-main.png: two roots side by side. Units are spaced by label width, not evenly: a 14-unit
+  // gap between every pair of full labels ("unit: rj-centro" is the widest), so they never
+  // touch at desktop; ≤12 units off the mockup. Under 34rem of panel the prefixes drop (OrgGraph).
   split: {
-    nova: { x: 166, y: 69, kind: 'org', parent: null },
-    rota: { x: 416, y: 69, kind: 'org', parent: null },
-    spNorth: { x: 98, y: 189, kind: 'unit', parent: 'nova' },
-    spSouth: { x: 224, y: 189, kind: 'unit', parent: 'nova' },
-    rjCentro: { x: 350, y: 189, kind: 'unit', parent: 'rota' },
-    niteroi: { x: 476, y: 189, kind: 'unit', parent: 'rota' },
-    admin12: { x: 98, y: 309, kind: 'role', parent: 'spNorth' },
-    admin4: { x: 350, y: 309, kind: 'role', parent: 'rjCentro' },
+    nova: { x: 154, y: 69, kind: 'org', parent: null },
+    rota: { x: 421.5, y: 69, kind: 'org', parent: null },
+    spNorth: { x: 88, y: 189, kind: 'unit', parent: 'nova' },
+    spSouth: { x: 220, y: 189, kind: 'unit', parent: 'nova' },
+    rjCentro: { x: 355.5, y: 189, kind: 'unit', parent: 'rota' },
+    niteroi: { x: 487.5, y: 189, kind: 'unit', parent: 'rota' },
+    admin12: { x: 88, y: 309, kind: 'role', parent: 'spNorth' },
+    admin4: { x: 355.5, y: 309, kind: 'role', parent: 'rjCentro' },
   },
   // After merge(rota → nova): one root, rota-fleet becomes a unit under nova-fleet.
   merged: {
@@ -57,9 +58,9 @@ export const LAYOUTS: Record<Layout, Record<NodeId, Placement>> = {
     spSouth: { x: 236, y: 150, kind: 'unit', parent: 'nova' },
     rota: { x: 426, y: 150, kind: 'unit', parent: 'nova' },
     admin12: { x: 106, y: 250, kind: 'role', parent: 'spNorth' },
-    rjCentro: { x: 366, y: 250, kind: 'unit', parent: 'rota' },
-    niteroi: { x: 490, y: 250, kind: 'unit', parent: 'rota' },
-    admin4: { x: 366, y: 350, kind: 'role', parent: 'rjCentro' },
+    rjCentro: { x: 356, y: 250, kind: 'unit', parent: 'rota' },
+    niteroi: { x: 488, y: 250, kind: 'unit', parent: 'rota' },
+    admin4: { x: 356, y: 350, kind: 'role', parent: 'rjCentro' },
   },
 };
 

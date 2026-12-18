@@ -6,7 +6,7 @@ import { NotFoundPage } from '../../app/pages/NotFoundPage';
 import { Card, stretchedLink } from '../../components/Card';
 import { CASE_STUDIES, isCaseSlug, neighbours, type DemoId } from '../../content/case-studies';
 import type { CaseSlug } from '../../content/cases';
-import { setPageTitle } from '../../lib/page-title';
+import { setPageMeta } from '../../lib/page-meta';
 
 /** Each demo is its own chunk: a case page only downloads the demo it shows. */
 const DEMOS: Record<DemoId, ComponentType> = {
@@ -34,12 +34,16 @@ function CaseStudy({ slug }: { slug: CaseSlug }) {
   const title = t(`${k}.title`);
   const Demo = study.demo ? DEMOS[study.demo] : null;
 
+  // Same title and summary the build writes into work/<slug>/index.html (vite.config.ts).
+  const summary =
+    slug === 'feedback-engine' ? t('work.featured.bodyShort') : t(`work.cases.${slug}.body`);
+
   useEffect(() => {
-    setPageTitle(`${title} · Lucas Casarim`);
+    setPageMeta({ title: `${title} · Lucas Casarim`, description: summary, path: `work/${slug}/` });
     return () => {
-      setPageTitle(null);
+      setPageMeta(null);
     };
-  }, [title]);
+  }, [title, summary, slug]);
 
   return (
     <article aria-labelledby="case-title">
