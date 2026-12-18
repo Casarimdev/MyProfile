@@ -18,8 +18,10 @@ export function Logo({ showName = true }: { showName?: boolean }) {
       <span
         translate="no"
         className={cx(
-          'text-[17px] font-semibold tracking-[-0.01em] text-text',
-          showName ? 'sr-only sm:not-sr-only' : 'sr-only',
+          'text-[17px] font-semibold tracking-[-0.01em] whitespace-nowrap text-text',
+          // Visible on tablets and wide desktops; hidden on phones (04-mobile.png) and
+          // between 1024 and 1279px, where the full nav needs the room.
+          showName ? 'sr-only sm:not-sr-only lg:sr-only xl:not-sr-only' : 'sr-only',
         )}
       >
         Lucas Casarim

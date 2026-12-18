@@ -31,12 +31,12 @@ const base =
 const variants: Record<Variant, string> = {
   primary: 'bg-accent text-accent-ink pointer-fine:hover:bg-accent-hover',
   secondary:
-    'border border-line-strong bg-surface text-text pointer-fine:hover:border-line-input pointer-fine:hover:bg-surface-hover',
+    'border border-line-strong bg-surface-2 text-text pointer-fine:hover:border-line-input pointer-fine:hover:bg-surface-hover',
 };
 
 const sizes: Record<Size, string> = {
   md: 'h-11 px-5 text-body',
-  lg: 'h-12 px-6 text-body',
+  lg: 'h-12 px-5 text-body', // 01-main.png: See the work 161px, Download CV 140px
 };
 
 type Look = {

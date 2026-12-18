@@ -23,6 +23,14 @@
   --color-accent-soft-text: #ffb877;
   --color-info: #7db8ff;
 
+  /* OrgGraph only: sampled from 01-main.png (not in the brief's list; documented in DESIGN.md §3) */
+  --color-graph-root: #1a1e26; /* org node fill, merge button fill */
+  --color-graph-root-line: #464d5b; /* org node border */
+  --color-graph-role-line: #2a2e38; /* role node border */
+  --color-graph-edge: #3a404b; /* edges */
+  --color-graph-dot: #1f242d; /* canvas dot grid */
+  --color-accent-line: #3a2a1a; /* accent-tinted border (merge button) */
+
   /* Type */
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;

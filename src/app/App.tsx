@@ -1,4 +1,4 @@
-import { LazyMotion } from 'motion/react';
+import { LazyMotion, MotionConfig } from 'motion/react';
 import { BrowserRouter } from 'react-router';
 import { Providers } from './providers';
 import { BASENAME } from '../lib/basename';
@@ -9,12 +9,15 @@ const loadMotionFeatures = () => import('./motion-features').then((mod) => mod.d
 
 export function App() {
   return (
-    <LazyMotion features={loadMotionFeatures} strict>
-      <BrowserRouter basename={BASENAME}>
-        <Providers>
-          <AppRoutes />
-        </Providers>
-      </BrowserRouter>
-    </LazyMotion>
+    // reducedMotion="user": with prefers-reduced-motion, transforms and layout jumps instantly.
+    <MotionConfig reducedMotion="user">
+      <LazyMotion features={loadMotionFeatures} strict>
+        <BrowserRouter basename={BASENAME}>
+          <Providers>
+            <AppRoutes />
+          </Providers>
+        </BrowserRouter>
+      </LazyMotion>
+    </MotionConfig>
   );
 }

@@ -32,7 +32,31 @@
   },
   "hero": {
     "eyebrow": "Ingeniero de Software · ex-Uber · disponible",
-    "title": "Ingeniero full stack. Entrego productos de punta a punta, de la base de datos a la interfaz."
+    "title": "Ingeniero full stack. Entrego productos de punta a punta, de la base de datos a la interfaz.",
+    "viewAs": "Ver como",
+    "roles": {
+      "recruiter": "Reclutador",
+      "engineer": "Ingeniero",
+      "client": "Cliente"
+    },
+    "sub": {
+      "recruiter": "Más de 3 años construyendo software en producción, más de 2 de ellos en Uber, en una plataforma multi-tenant con más de 2M de organizaciones. React, TypeScript, Node.js, GraphQL y Python, llevando features del design doc al rollout.",
+      "recruiterShort": "Más de 3 años construyendo software en producción, más de 2 en Uber, en una plataforma con más de 2M de organizaciones. React, TypeScript, Node.js, GraphQL, Python.",
+      "engineer": "React y TypeScript al frente, resolvers GraphQL e integraciones RPC detrás, workflows asíncronos con polling de estado y tests que frenan cualquier merge. Multi-tenant por defecto.",
+      "client": "Llevo productos del schema al deploy: apps web y móviles, dashboards, CRMs y automatizaciones en Python, con la disciplina de tests y rollout que usé en Uber."
+    },
+    "cta": {
+      "work": "Ver los trabajos",
+      "cv": "Descargar CV"
+    },
+    "copyEmail": "(copiar dirección de correo)",
+    "graph": {
+      "title": "Demo del grafo de organizaciones",
+      "nodes": "Organizaciones, unidades y roles",
+      "caption": "Una versión de juguete de las operaciones de jerarquía que entregué.",
+      "show": "Ver el grafo",
+      "hide": "Ocultar el grafo"
+    }
   },
   "sections": {
     "work": {
@@ -62,7 +86,8 @@
     "palette": "pulsa {{keys}} para todo"
   },
   "toast": {
-    "copied": "Copiado"
+    "copied": "Copiado",
+    "copyFailed": "No se pudo copiar. Correo: {{email}}"
   },
   "notFound": {
     "eyebrow": "404 · no encontrado",

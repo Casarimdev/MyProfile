@@ -10,9 +10,11 @@ type SegmentedProps<T extends string> = {
   options: readonly SegmentedOption<T>[];
   value: T;
   onChange: (value: T) => void;
-  /** Stretch to the container width (mobile). */
+  /** Stretch to the container width. */
   block?: boolean;
-  className?: string;
+  /** Stretch only below the sm breakpoint (04-mobile.png), inline above it. */
+  blockOnMobile?: boolean;
+  className?: string | undefined;
 };
 
 /**
@@ -26,12 +28,13 @@ export function Segmented<T extends string>({
   value,
   onChange,
   block = false,
+  blockOnMobile = false,
   className,
 }: SegmentedProps<T>) {
   return (
     <div className={className}>
       {showLabel && (
-        <p aria-hidden="true" className="eyebrow mb-2.5 text-dim uppercase">
+        <p aria-hidden="true" className="eyebrow mb-2.5 hidden text-dim uppercase sm:block">
           {label}
         </p>
       )}
@@ -39,8 +42,10 @@ export function Segmented<T extends string>({
         role="group"
         aria-label={label}
         className={cx(
-          'gap-1 rounded-md border border-line bg-surface p-1',
-          block ? 'grid auto-cols-fr grid-flow-col' : 'inline-flex',
+          'gap-1 rounded-md border border-line bg-surface-2 p-1',
+          block && 'grid auto-cols-fr grid-flow-col',
+          blockOnMobile && 'grid auto-cols-fr grid-flow-col sm:inline-flex',
+          !block && !blockOnMobile && 'inline-flex',
         )}
       >
         {options.map((option) => {

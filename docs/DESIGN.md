@@ -95,6 +95,24 @@ Rules that follow from the numbers:
   and a focus state with the 2px accent ring. If the phase 8 review flags it, raise the border on
   inputs only (not the token) and tell Lucas.
 
+### Graph tokens (sampled from 01-main.png)
+
+The OrgGraph uses five colours that are not in the brief's list but are in the approved mockup.
+They exist only as `graph-*` / `accent-line` tokens and are not used outside the graph.
+
+| Token                     | Value     | Use                                 |
+| ------------------------- | --------- | ----------------------------------- |
+| `--color-graph-root`      | `#1A1E26` | org node fill, merge button fill    |
+| `--color-graph-root-line` | `#464D5B` | org node border                     |
+| `--color-graph-role-line` | `#2A2E38` | role node border                    |
+| `--color-graph-edge`      | `#3A404B` | edges                               |
+| `--color-graph-dot`       | `#1F242D` | canvas dot grid (2px every 20px)    |
+| `--color-accent-line`     | `#3A2A1A` | accent-tinted border (merge button) |
+
+Node levels: org = graph-root fill + bright text; unit = surface-2 + line + muted text;
+role = surface-2 + role-line + dim text. Labels are Geist Mono ~11.5px with 10px padding at the
+572px panel, scaled with the panel (`cqw`) and floored at 11px on phones.
+
 ### Type
 
 | Role                  | Font       | Size / line-height     | Tracking | Weight  |
@@ -215,6 +233,16 @@ transitions ≤ 150ms; the graph jumps to its end state with the status text sti
 - Mobile (`04-mobile.png`): one column, full-width buttons, the segmented control spans the width,
   impact strip becomes 2×2, work cards collapse to a list with "+3 more cases", sticky bottom bar
   with "Get in touch" and a search button.
+- **Hero decisions (phase 2):**
+  - The three "View as" sub-lines share one grid cell, so switching never moves the CTAs. On
+    phones this leaves ~30px more space under the default (recruiter) line than 04-mobile.png;
+    stability won over the extra gap.
+  - The graph's four units are spaced evenly (126 canvas units) instead of 120/130, so labels at
+    the 11px floor never touch at 360px; nodes move at most 8px from the mockup at desktop.
+  - Below 1024px the graph sits behind a "See the graph" toggle; the panel switches to a compact
+    look (no `unit:`/`org:` prefixes) under 480px of panel width.
+  - The sub-line crossfade is CSS (opacity + visibility), not AnimatePresence: it needs no JS
+    motion features and keeps hidden lines out of the accessibility tree.
 - **Expected skill-checker failures (accepted, by design):** `section-height`, `one-section`,
   `scroll-reveal`, `scroll-linked`, `copy-headings` (the contact H2 is a question, mandated by the
   brief), all-caps label warnings, "Title Case" from the Vercel copy rules (mockup uses sentence case),

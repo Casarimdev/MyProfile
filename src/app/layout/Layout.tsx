@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Outlet } from 'react-router';
 import { useLanguage } from '../../features/i18n/useLanguage';
 import { SmoothScroll } from '../SmoothScroll';
+import { Spotlight } from '../Spotlight';
 import { Footer } from './Footer';
 import { Header } from './Header';
 import { ScrollToTop } from './ScrollToTop';
@@ -20,6 +21,7 @@ export function Layout() {
         {t('a11y.skip')}
       </a>
       <SmoothScroll />
+      <Spotlight />
       <ScrollToTop />
       <Header />
       <main id="main" tabIndex={-1} data-i18n-fade className="outline-none">

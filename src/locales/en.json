@@ -31,7 +31,31 @@
   },
   "hero": {
     "eyebrow": "Software Engineer · ex-Uber · open to work",
-    "title": "Full-stack engineer. I ship products end to end, from database to UI."
+    "title": "Full-stack engineer. I ship products end to end, from database to UI.",
+    "viewAs": "View as",
+    "roles": {
+      "recruiter": "Recruiter",
+      "engineer": "Engineer",
+      "client": "Client"
+    },
+    "sub": {
+      "recruiter": "3+ years building software in production, 2+ of them at Uber on a multi-tenant platform with 2M+ organizations. React, TypeScript, Node.js, GraphQL and Python, owning features from design doc to rollout.",
+      "recruiterShort": "3+ years building software in production, 2+ at Uber on a platform with 2M+ organizations. React, TypeScript, Node.js, GraphQL, Python.",
+      "engineer": "React and TypeScript up front, GraphQL resolvers and RPC integrations behind it, async workflows with status polling, and tests that gate every merge. Multi-tenant by default.",
+      "client": "I take products from schema to deploy: web and mobile apps, dashboards, CRMs and Python automations, with the testing and rollout discipline I used at Uber."
+    },
+    "cta": {
+      "work": "See the work",
+      "cv": "Download CV"
+    },
+    "copyEmail": "(copy email address)",
+    "graph": {
+      "title": "Org graph demo",
+      "nodes": "Organizations, units and roles",
+      "caption": "A toy version of the hierarchy ops I shipped.",
+      "show": "See the graph",
+      "hide": "Hide the graph"
+    }
   },
   "sections": {
     "work": {
@@ -61,7 +85,8 @@
     "palette": "press {{keys}} for everything"
   },
   "toast": {
-    "copied": "Copied"
+    "copied": "Copied",
+    "copyFailed": "Couldn't copy. Email: {{email}}"
   },
   "notFound": {
     "eyebrow": "404 · not found",
