@@ -41,7 +41,12 @@
     }
   }
 
-  p {
+  /* Body text: no one-word last lines (case facts are <dd>, lists are <li>). */
+  p,
+  dd,
+  li,
+  figcaption,
+  blockquote {
     text-wrap: pretty;
   }
 

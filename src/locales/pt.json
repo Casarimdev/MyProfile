@@ -305,12 +305,12 @@
       "category": "ownership de ponta a ponta",
       "eyebrow": "Uber · Enterprise IAM · 2026",
       "title": "Motor de feedback dentro do fluxo: perguntar na hora certa, nunca duas vezes.",
-      "lede": "A plataforma de administração não tinha uma forma estruturada de ouvir quem a usava. Fui owner da integração de ponta a ponta: design doc e ERD, um sistema de gatilhos da própria plataforma, o modelo de analytics e o rollout nas interfaces própria e embarcada em iframe. Foram 2.482 respostas com 96,3% de satisfação geral, e ficou um framework de feedback reutilizável para outros fluxos.",
+      "lede": "O feedback dos admins ficava espalhado entre account managers, ops e canais improvisados, era lento e impossível de ligar a um fluxo específico. Fui owner da integração de ponta a ponta: design doc e ERD, um sistema de gatilhos da própria plataforma, o modelo de analytics e o rollout nas interfaces própria e embarcada em iframe. Logo depois da tarefa, o admin deixa um polegar para cima ou para baixo e, se quiser, um texto livre. Foram 2.482 respostas com 96,3% de satisfação geral, e ficou um framework de feedback reutilizável para outros fluxos.",
       "facts": {
         "role": "Owner: design doc, ERD, front-end, analytics",
         "stack": "React, TypeScript, feature flags, eventos de analytics, postMessage",
         "target": "2.482 respostas · 96,3% de satisfação",
-        "rollout": "Atrás de uma flag de kill switch, linha de negócio por linha de negócio"
+        "rollout": "Piloto em uma linha de negócio, depois uma segunda, cada uma atrás de uma flag"
       },
       "decisions": {
         "d1": {
@@ -323,7 +323,7 @@
         },
         "d3": {
           "title": "Uma flag desliga tudo",
-          "body": "Um único kill switch para todos os gatilhos de uma vez, o que deixou seguro ampliar o rollout e pausá-lo se uma versão se comportasse mal."
+          "body": "Um único kill switch para todos os gatilhos de uma vez, o que deixou seguro ampliar o rollout e pausá-lo se uma versão se comportasse mal. Novas tarefas de admin se conectam ao mesmo gatilho com pouco trabalho."
         }
       },
       "risk": "A pesquisa precisava funcionar dentro de interfaces embarcadas em iframe, além do app próprio. Os eventos atravessavam o iframe via postMessage, e cada evento (open, click, complete, close) levava módulo, superfície e gatilho, para comparar os números superfície por superfície antes de cada expansão.",
@@ -365,25 +365,25 @@
       "category": "operações self-service",
       "eyebrow": "Uber · Enterprise IAM · 2026",
       "title": "Migração legacy → directory em um clique, sem engenheiro no meio.",
-      "lede": "Migrar uma org de frota do legacy gateway para o novo directory service exigia um engenheiro toda vez, e essa lacuna gerava ~3 tickets de suporte por semana entre ~170K orgs de frota ainda por migrar. Construí um fluxo self-service para o time de Ops fazer a migração sozinho, com progresso em tempo real e tratamento de falhas.",
+      "lede": "Migrar uma org de frota do legacy gateway para o novo directory service exigia um engenheiro toda vez, e essa lacuna gerava ~3 tickets de suporte por semana entre ~170K orgs de frota ainda por migrar. Construí o lado voltado para Ops: uma migração em um clique na página da hierarquia, que inicia o workflow, mostra o progresso em tempo real de um job longo e informa sucesso ou falha com clareza.",
       "facts": {
         "role": "Front-end + integração do fluxo",
         "stack": "React, TypeScript, GraphQL, workflows assíncronos",
-        "target": "~3 tickets/semana entre ~170K orgs",
+        "target": "~3 tickets/semana → 0 · ~170K orgs a migrar",
         "rollout": "Times de Ops, orgs de frota"
       },
       "decisions": {
         "d1": {
           "title": "Progresso em que o operador confia",
-          "body": "Cada etapa informa o próprio status, então Ops vê em que ponto está a execução em vez de olhar um spinner."
+          "body": "O job longo continua visível com progresso em tempo real, então Ops nunca precisa adivinhar se ele ainda está rodando."
         },
         "d2": {
           "title": "Falhas explícitas",
           "body": "Uma etapa com falha para a execução com uma mensagem que diz o que deu errado e se é seguro tentar de novo."
         },
         "d3": {
-          "title": "Onde Ops já trabalha",
-          "body": "O fluxo fica dentro da plataforma de administração, então migrar uma org é uma tarefa que o operador conclui, não um escalonamento."
+          "title": "Merge que falha aponta a solução",
+          "body": "Quando Ops tentava fazer merge de uma org legada em uma hierarquia já migrada e falhava, a UI agora diz para migrar a org primeiro, em vez de um beco sem saída."
         }
       },
       "risk": "Uma migração muda onde ficam os usuários e papéis de uma organização, então o fluxo nunca esconde uma falha: todo erro chega ao operador com contexto para tentar de novo ou escalar."
@@ -444,7 +444,7 @@
           "body": "Os dados já estavam na resposta, então a correção ficou no front-end e foi ao ar sem esperar uma release de backend."
         }
       },
-      "risk": "Remover requisições tem pouco risco, mas uma linha ainda poderia renderizar sem dados se a lista deixasse de enviá-los. Tipar as props da linha a partir da resposta da lista transforma isso em erro de compilação, não em célula vazia.",
+      "risk": "Baixo risco por desenho: a tela mostrava os mesmos dados de antes, só mudou a origem. Orgs com tabelas de roles grandes tiveram o maior ganho.",
       "demoTitle": "Mesma página, duas cascatas.",
       "demoNote": "À esquerda: uma consulta de papel por linha. À direita: a resposta da lista já traz o que cada linha precisa. Tempos ilustrativos."
     },
@@ -481,7 +481,7 @@
       "category": "UI de produto",
       "eyebrow": "Uber · Enterprise IAM · 2025–2026",
       "title": "Gestão de usuários v2 e uma base responsiva.",
-      "lede": "Contribuí para o redesenho da gestão de usuários e acessos para negócios com várias unidades: fluxos principais de UI, a base responsiva do portal e proteções para orgs gerenciadas pelo diretório, com avisos e bloqueio de ações não suportadas. No caminho, corrigi casos de borda de CSV e de Editar usuário com cobertura de testes, ajudando a nova experiência a chegar a mais linhas de negócio.",
+      "lede": "Contribuí para o redesenho da gestão de usuários e acessos para negócios com várias unidades: fluxos principais de UI, a base responsiva do portal e proteções para orgs gerenciadas pelo diretório, com avisos e bloqueio de ações não suportadas. No caminho, corrigi dois casos de borda: um upload de CSV só com cabeçalhos, que dizia 'No issues found', agora explica que o arquivo está vazio, e um campo de escopo em Editar usuário não pisca mais enquanto os escopos carregam. Os dois foram ao ar com testes unitários.",
       "facts": {
         "role": "Front-end",
         "stack": "React, TypeScript, RBAC",
@@ -491,15 +491,15 @@
       "decisions": {
         "d1": {
           "title": "Bloquear a ação e explicar por quê",
-          "body": "Operações que uma org gerenciada pelo diretório não pode executar continuam visíveis, mas desabilitadas, com um aviso que explica o motivo."
+          "body": "Em orgs gerenciadas pelo diretório, ações como adicionar memberships continuam visíveis, mas desabilitadas, com uma mensagem e um banner que dizem onde a mudança precisa acontecer."
         },
         "d2": {
           "title": "Responsivo desde a base",
-          "body": "A base de layout veio primeiro, então telas novas já nasciam responsivas em vez de remendadas depois."
+          "body": "O portal não tinha nenhum fluxo responsivo de ponta a ponta. Construí a base a partir das specs de design, como um padrão reutilizável que as páginas novas adotam."
         },
         "d3": {
           "title": "Caso de borda ganha teste",
-          "body": "As correções de importação por CSV e de Editar usuário foram ao ar com testes que reproduzem o bug original."
+          "body": "As correções do CSV vazio e do campo de escopo que piscava vieram cada uma com um teste unitário, e a correção do campo manteve funcionando a navegação de escopos entre várias unidades."
         }
       },
       "risk": "A gestão de usuários é onde os admins mudam acessos, então regressões custam caro. Proteções e testes entraram junto com as mudanças de UI, não depois."

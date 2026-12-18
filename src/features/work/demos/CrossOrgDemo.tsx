@@ -159,7 +159,7 @@ function NameField({
         autoComplete="off"
         className={cx(
           'mt-1.5 h-11 w-full rounded-sm border border-line-input bg-bg px-3.5 text-body',
-          'focus-visible:border-accent focus-visible:outline-none',
+          'focus-visible:border-accent',
           locked ? 'cursor-not-allowed text-dim' : 'text-text',
         )}
       />

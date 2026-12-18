@@ -305,12 +305,12 @@
       "category": "end-to-end ownership",
       "eyebrow": "Uber · Enterprise IAM · 2026",
       "title": "In-workflow feedback engine: ask at the right moment, never twice.",
-      "lede": "The admin platform had no structured way to hear from the people using it. I owned the integration end to end: design doc and ERD, a platform-owned trigger system, the analytics model and the rollout across standalone and iframe-embedded surfaces. It collected 2,482 responses at 96.3% overall satisfaction and left a reusable feedback framework for other workflows.",
+      "lede": "Admin feedback was scattered across account managers, ops and ad-hoc channels, slow, and impossible to tie to a specific workflow. I owned the integration end to end: design doc and ERD, a platform-owned trigger system, the analytics model and the rollout across standalone and iframe-embedded surfaces. Admins leave a thumbs up or down plus optional free text right after the task. It collected 2,482 responses at 96.3% overall satisfaction and left a reusable feedback framework for other workflows.",
       "facts": {
         "role": "Owner: design doc, ERD, front end, analytics",
         "stack": "React, TypeScript, feature flags, analytics events, postMessage",
         "target": "2,482 responses · 96.3% satisfaction",
-        "rollout": "Behind a kill-switch flag, business line by business line"
+        "rollout": "Pilot on one business line, then a second, each behind one flag"
       },
       "decisions": {
         "d1": {
@@ -323,7 +323,7 @@
         },
         "d3": {
           "title": "One flag turns it all off",
-          "body": "A single kill switch stops every trigger at once, which made it safe to widen the rollout and to pause it if a release misbehaved."
+          "body": "A single kill switch stops every trigger at once, which made it safe to widen the rollout and to pause it if a release misbehaved. New admin tasks plug into the same trigger with minimal work."
         }
       },
       "risk": "The survey had to run inside iframe-embedded surfaces as well as the standalone app. Events crossed the frame boundary with postMessage, and every event (open, click, complete, close) carried module, surface and trigger, so the numbers could be compared surface by surface before each expansion.",
@@ -365,25 +365,25 @@
       "category": "self-service ops",
       "eyebrow": "Uber · Enterprise IAM · 2026",
       "title": "One-click legacy → directory migration, no engineer in the loop.",
-      "lede": "Moving a fleet organization from the legacy gateway to the new directory service needed an engineer every time, and the gap generated ~3 support tickets a week across ~170K fleet orgs still to migrate. I built a self-service workflow so Ops teams run the migration themselves, with real-time progress and failure handling.",
+      "lede": "Moving a fleet organization from the legacy gateway to the new directory service needed an engineer every time, and the gap generated ~3 support tickets a week across ~170K fleet orgs still to migrate. I built the Ops-facing side: a one-click migration on the hierarchy page that starts the workflow, shows real-time progress on a long-running job and reports success or failure clearly.",
       "facts": {
         "role": "Front end + workflow integration",
         "stack": "React, TypeScript, GraphQL, async workflows",
-        "target": "~3 tickets/week across ~170K orgs",
+        "target": "~3 tickets/week → 0 · ~170K orgs to migrate",
         "rollout": "Ops teams, fleet orgs"
       },
       "decisions": {
         "d1": {
           "title": "Progress the operator can trust",
-          "body": "Each step reports its own status, so Ops can see where a run is instead of watching a spinner."
+          "body": "The long-running job stays visible with real-time progress, so Ops never has to guess whether it is still running."
         },
         "d2": {
           "title": "Failures are explicit",
           "body": "A failed step stops the run with a message that says what went wrong and whether it is safe to retry."
         },
         "d3": {
-          "title": "Where Ops already works",
-          "body": "The flow lives inside the admin platform, so migrating an org is a task the operator finishes, not an escalation."
+          "title": "Failed merges point to the fix",
+          "body": "When Ops tried to merge a legacy org into an already-migrated hierarchy and it failed, the UI now tells them to migrate the org first, instead of a dead end."
         }
       },
       "risk": "A migration changes where an organization's users and roles live, so the workflow never hides a failure: every error reaches the operator with enough context to retry or escalate."
@@ -444,7 +444,7 @@
           "body": "The data was already in the response, so the fix stayed in the front end and shipped without waiting for a backend release."
         }
       },
-      "risk": "Removing requests is low risk, but a row could still render without data if the list ever stopped sending it. Typing the row props from the list response turns that into a compile error instead of an empty cell.",
+      "risk": "Low risk by design: the screen showed the same data as before, only the source changed. Orgs with large role tables saw the biggest gain.",
       "demoTitle": "Same page, two waterfalls.",
       "demoNote": "Left: one role lookup per row. Right: the list response already carries what each row needs. Timings are illustrative."
     },
@@ -481,7 +481,7 @@
       "category": "product UI",
       "eyebrow": "Uber · Enterprise IAM · 2025–2026",
       "title": "Users management v2 and a responsive base.",
-      "lede": "I contributed to the redesign of user and access management for multi-location businesses: key UI flows, the responsive foundations of the portal and guardrails for directory-managed orgs, with warnings and action gating for unsupported operations. Along the way I fixed CSV and Edit User edge cases with test coverage, helping the new experience reach more business lines.",
+      "lede": "I contributed to the redesign of user and access management for multi-location businesses: key UI flows, the responsive foundations of the portal and guardrails for directory-managed orgs, with warnings and action gating for unsupported operations. Along the way I fixed two edge cases: a headers-only CSV upload that said 'No issues found' now explains the file is empty, and a scope field on Edit User no longer flickers while scopes load. Both shipped with unit tests.",
       "facts": {
         "role": "Front end",
         "stack": "React, TypeScript, RBAC",
@@ -491,15 +491,15 @@
       "decisions": {
         "d1": {
           "title": "Gate the action, explain why",
-          "body": "Operations a directory-managed org cannot run stay visible but disabled, with a warning that says why."
+          "body": "For directory-managed orgs, actions like adding memberships stay visible but disabled, with a message and a banner that say where the change has to happen instead."
         },
         "d2": {
           "title": "Responsive from the base",
-          "body": "Layout foundations went in first, so new screens were responsive by default instead of patched later."
+          "body": "The portal had no end-to-end responsive flow. I built the foundations from the design specs as a reusable pattern that new pages adopt."
         },
         "d3": {
           "title": "Edge cases get a test",
-          "body": "CSV import and Edit User fixes shipped with tests that reproduce the original bug."
+          "body": "The empty-CSV and scope-flicker fixes each came with a unit test, and the flicker fix kept multi-location scope navigation working."
         }
       },
       "risk": "Users management is where admins change access, so regressions are costly. Guardrails and tests went in with the UI changes, not after them."

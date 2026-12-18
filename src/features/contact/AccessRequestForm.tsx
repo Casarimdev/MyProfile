@@ -10,7 +10,7 @@ import { mailtoHref, REASONS, validate, type FieldError, type Reason } from './a
 const field =
   'w-full rounded-sm border bg-bg px-3.5 text-body text-text placeholder:text-dim ' +
   'transition-[border-color,box-shadow] duration-[140ms] ease-ui ' +
-  'focus-visible:border-accent focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-accent/20';
+  'focus-visible:border-accent';
 
 /**
  * "POST /access-requests": validates in the browser, then opens the visitor's mail client

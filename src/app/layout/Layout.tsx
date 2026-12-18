@@ -5,7 +5,6 @@ import { SmoothScroll } from '../SmoothScroll';
 import { Spotlight } from '../Spotlight';
 import { Footer } from './Footer';
 import { Header } from './Header';
-import { MobileBar } from './MobileBar';
 import { ScrollToTop } from './ScrollToTop';
 
 export function Layout() {
@@ -29,7 +28,6 @@ export function Layout() {
         <Outlet />
       </main>
       <Footer />
-      <MobileBar />
     </>
   );
 }

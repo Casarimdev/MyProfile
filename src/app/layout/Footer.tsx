@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { paletteKeys } from '../../lib/platform';
+import { MobileBar } from './MobileBar';
 
 export function Footer() {
   const { t } = useTranslation();
@@ -13,6 +14,8 @@ export function Footer() {
         <p>{t('footer.builtWith')}</p>
         <p>{t('footer.palette', { keys: paletteKeys() })}</p>
       </div>
+      {/* Inside the footer landmark (axe `region`); fixed, so it still floats over the page. */}
+      <MobileBar />
     </footer>
   );
 }

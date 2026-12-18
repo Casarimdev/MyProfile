@@ -57,7 +57,7 @@ export default function FeedbackDemo() {
           onChange={(event) => {
             set('trigger')(event.target.value as Trigger);
           }}
-          className="mt-1.5 h-11 w-full rounded-sm border border-line-input bg-bg px-3.5 text-body text-text focus-visible:border-accent focus-visible:outline-none"
+          className="mt-1.5 h-11 w-full rounded-sm border border-line-input bg-bg px-3.5 text-body text-text focus-visible:border-accent"
         >
           {TRIGGERS.map((trigger) => (
             <option key={trigger} value={trigger}>
