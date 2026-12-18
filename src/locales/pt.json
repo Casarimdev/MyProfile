@@ -569,5 +569,41 @@
         "done": "pronto em ~{{ms}} ms"
       }
     }
+  },
+  "palette": {
+    "label": "Paleta de comandos",
+    "placeholder": "Digite um comando ou busque…",
+    "close": "Fechar",
+    "groups": {
+      "navigate": "Navegar",
+      "actions": "Ações",
+      "elsewhere": "Links externos"
+    },
+    "nav": {
+      "work": "Trabalhos selecionados",
+      "projects": "Projetos independentes",
+      "experience": "Experiência",
+      "stack": "Stack",
+      "contact": "Contato"
+    },
+    "case": "Case: {{title}}",
+    "project": "Projeto: {{title}}",
+    "copyEmail": "Copiar endereço de e-mail",
+    "cv": {
+      "en": "Download CV (English)",
+      "pt": "Baixar CV (Português)",
+      "es": "Descargar CV (Español)"
+    },
+    "language": "Trocar idioma: {{language}}",
+    "view": "Ver como: {{role}}",
+    "hint": "↑↓ navegar · ↵ executar",
+    "count_one": "{{count}} comando",
+    "count_other": "{{count}} comandos",
+    "empty": "Nenhum comando corresponde a \"{{query}}\".",
+    "sudo": {
+      "command": "sudo hire lucas",
+      "response": "permission granted · opening mail client…",
+      "subject": "[Portfolio] sudo hire lucas"
+    }
   }
 }

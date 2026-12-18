@@ -11,11 +11,12 @@ Updated at the end of every phase (committed with it). Branch `redesign-2026`; p
 | 2 · Hero           | View as, OrgGraph, spotlight                                             | `c016149` `6c40e95`                                         |
 | 3 · Home sections  | impact, work, projects, experience, stack highlight, principles, contact | `f6b58e8` `a119248`                                         |
 | 4 · Case studies   | `/work/:slug` template + 4 demos                                         | `b6f022c`                                                   |
+| 5 · ⌘K palette     | cmdk in a native `<dialog>`, lazy chunk (22 KB gzip), shortcuts, sudo    | phase 5 commit                                              |
 
 ## Current phase
 
-5 · ⌘K palette, not started. Also on the list: load PT/ES locales on demand (initial JS is
-163 KB gzip of the 180 KB budget).
+6 · Mobile pass, not started. Also on the list: load PT/ES locales on demand (initial JS is
+164 KB gzip of the 180 KB budget).
 
 ## Decisions not recorded elsewhere
 
@@ -24,6 +25,9 @@ Updated at the end of every phase (committed with it). Branch `redesign-2026`; p
 - Hero sub-lines in PT/ES approved with Lucas's edits (`6c40e95`).
 - Contact form: the reason in the mailto subject is always in English (`[Portfolio] A contract role`).
 - Workflow: this file is updated and committed at the end of every phase.
+- Palette shortcut hints (`g w`, `c`, `l pt`) are typed into the palette input, not global
+  single-key hotkeys (WCAG 2.1.4). Only ⌘K / Ctrl+K is global. "View as" is now a shared store.
+- Palette PT/ES strings (groups, labels, hint, empty state) are new: part of the next PT/ES review.
 
 ## Waiting on Lucas
 
@@ -35,5 +39,5 @@ Updated at the end of every phase (committed with it). Branch `redesign-2026`; p
 
 ## Next step
 
-Phase 5: ⌘K palette (cmdk, lazy chunk) per `03-command-palette.png`, then e2e once and update
+Phase 6: mobile pass at 360, 390 and 768px against `04-mobile.png`, then e2e once and update
 this file.

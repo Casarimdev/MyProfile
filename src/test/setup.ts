@@ -1,6 +1,7 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
 import { afterEach, beforeEach, vi } from 'vitest';
+import { resetViewForTests } from '../features/hero/useViewAs';
 
 // jsdom lacks these browser APIs; the app only needs inert stand-ins.
 beforeEach(() => {
@@ -43,4 +44,5 @@ afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
   window.localStorage.clear();
+  resetViewForTests();
 });

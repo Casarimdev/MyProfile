@@ -1,22 +1,13 @@
 import { Copy } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { useToast } from '../../components/toast-context';
 import { EMAIL } from '../../content/contact';
 import { cx } from '../../lib/cx';
+import { useCopyEmail } from '../contact/useCopyEmail';
 
 /** Mono e-mail chip: click copies the address and confirms with a toast. */
 export function EmailChip({ className }: { className?: string }) {
   const { t } = useTranslation();
-  const toast = useToast();
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(EMAIL);
-      toast.show(t('toast.copied'));
-    } catch {
-      toast.show(t('toast.copyFailed', { email: EMAIL }));
-    }
-  };
+  const copy = useCopyEmail();
 
   return (
     <button

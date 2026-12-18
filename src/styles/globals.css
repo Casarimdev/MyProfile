@@ -234,6 +234,88 @@ html:has(dialog.sheet[open]) {
   overflow: hidden;
 }
 
+/* ⌘K palette (03-command-palette.png): 160ms fade + 6px drop, soft shadow (DESIGN.md §3). */
+dialog.palette,
+dialog.palette::backdrop {
+  transition:
+    opacity 160ms var(--ease-ui),
+    transform 160ms var(--ease-ui),
+    overlay 160ms allow-discrete,
+    display 160ms allow-discrete;
+}
+
+dialog.palette {
+  opacity: 0;
+  transform: translateY(-6px);
+  box-shadow: 0 24px 80px -12px color-mix(in oklab, black 70%, transparent);
+}
+
+dialog.palette::backdrop {
+  opacity: 0;
+}
+
+dialog.palette[open] {
+  opacity: 1;
+  transform: none;
+}
+
+dialog.palette[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog.palette[open] {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  dialog.palette[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+html:has(dialog.palette[open]) {
+  overflow: hidden;
+}
+
+.palette-group [cmdk-group-heading] {
+  padding: 14px 10px 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-dim);
+}
+
+.palette-item {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  border-radius: var(--radius-md);
+  padding-inline: 10px;
+  font-size: 15px;
+  color: var(--color-text);
+  cursor: pointer;
+  user-select: none;
+}
+
+.palette-item[data-selected='true'] {
+  background: var(--color-surface-hover);
+}
+
+.palette-glyph {
+  width: 28px;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-dim);
+}
+
+.palette-item[data-selected='true'] .palette-glyph {
+  color: var(--color-accent);
+}
+
 /*
  * Reduced motion (docs/DESIGN.md §6): nothing travels, only short opacity and colour changes.
  */
