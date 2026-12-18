@@ -1,0 +1,8 @@
+@import 'tailwindcss';
+
+/* Phase 0 placeholder. Design tokens land in src/styles/tokens.css in phase 1 (see docs/DESIGN.md). */
+html {
+  color-scheme: dark;
+  background: #0b0d11;
+  color: #eceef2;
+}

@@ -1,0 +1,12 @@
+dist
+legacy
+coverage
+playwright-report
+test-results
+package-lock.json
+public/cv
+docs/referencias
+*.png
+*.pdf
+docs/PROMPT.md
+README.md
