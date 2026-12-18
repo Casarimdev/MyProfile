@@ -58,6 +58,9 @@ Windows note: Python is `py -3`, not `python`/`python3`.
 - Do not use Uber internal names (platforms, services, RPCs, fields, flags). Describe them by
   what they do: "admin platform", "legacy gateway", "new directory service", "feature flag".
 - No real Uber code. Every snippet is written from scratch and marked `// illustrative` (or `# illustrative`).
+- **Never copy code identifiers (fields, mutations, RPCs, API names) from the reference images.**
+  Take them from `docs/CONTENT.md`, which uses invented generic names (`isInScope`, `isExternal`,
+  `updateUser`, `applyRoleAssignments`, `type User`). Every new demo invents its own generic names.
 - No screenshots of internal tools. Demo data uses fictional orgs (`nova-fleet`, `rota-fleet`) and
   `.example` e-mail domains.
 
