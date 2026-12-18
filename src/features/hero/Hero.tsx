@@ -32,7 +32,10 @@ export function Hero() {
           {t('hero.eyebrow')}
         </p>
 
-        <h1 id="hero-title" className="mt-7 max-w-[560px] text-h1-m text-text sm:mt-9 sm:text-h1">
+        <h1
+          id="hero-title"
+          className="mt-7 max-w-[560px] text-h1-m text-text sm:mt-9 sm:text-h1 lg:text-[clamp(44px,calc(5.36vw-7px),60px)] xl:text-h1"
+        >
           {t('hero.title')}
         </h1>
 

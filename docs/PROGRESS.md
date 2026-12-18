@@ -41,5 +41,5 @@ Updated at the end of every phase (committed with it). Branch `redesign-2026`; p
 
 ## Next step
 
-PR `redesign-2026` → `main` is open; waiting for Lucas to merge. Before the first deploy:
-Settings › Pages › Source: "GitHub Actions".
+Live on `main`. Post-launch fixes (2026-12-18): case routes prerendered as `work/<slug>/index.html`
+(HTTP 200, per-case title/OG), hero H1 scales 44–60px between 1024 and 1279px (PT/ES stay at 5 lines).
