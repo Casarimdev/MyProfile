@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "title": "Lucas Casarim · Engenheiro de Software",
+    "description": "Engenheiro full stack. Mais de 3 anos construindo software em produção, mais de 2 deles na Uber, numa plataforma multi-tenant com mais de 2M de organizações."
+  },
+  "a11y": {
+    "skip": "Pular para o conteúdo",
+    "mainNav": "Principal",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "openPalette": "Abrir paleta de comandos",
+    "languageLabel": "Idioma:",
+    "chooseLanguage": "Escolher idioma",
+    "homeSuffix": "início",
+    "notifications": "Notificações"
+  },
+  "languages": {
+    "en": "English",
+    "pt": "Português",
+    "es": "Español"
+  },
+  "nav": {
+    "work": "Trabalho",
+    "projects": "Projetos",
+    "experience": "Experiência",
+    "stack": "Stack",
+    "contact": "Contato"
+  },
+  "header": {
+    "search": "Buscar"
+  },
+  "hero": {
+    "eyebrow": "Software Engineer · ex-Uber · aberto a oportunidades",
+    "title": "Engenheiro full stack. Entrego produtos de ponta a ponta, do banco de dados à interface."
+  },
+  "sections": {
+    "work": {
+      "eyebrow": "01 / trabalhos selecionados · Uber, 2024–2026",
+      "title": "Sistemas de identidade e acesso em que uma permissão errada é um incidente em produção."
+    },
+    "projects": {
+      "eyebrow": "02 / projetos independentes",
+      "title": "Produtos que eu desenho, construo e entrego por conta própria."
+    },
+    "experience": {
+      "eyebrow": "03 / experiência",
+      "title": "Do campo para a produção."
+    },
+    "stack": {
+      "eyebrow": "04 / stack",
+      "title": "Ferramentas, por camada."
+    },
+    "contact": {
+      "eyebrow": "05 / contato",
+      "title": "Precisa de um software que não pode errar? Vamos conversar."
+    }
+  },
+  "footer": {
+    "copyright": "© 2026 Lucas Casarim · Taubaté / São Paulo, BR",
+    "builtWith": "React · TypeScript · Vite · Motion · publicado no GitHub Pages",
+    "palette": "aperte {{keys}} para tudo"
+  },
+  "toast": {
+    "copied": "Copiado"
+  },
+  "notFound": {
+    "eyebrow": "404 · não encontrado",
+    "title": "Esta rota não tem permissão configurada.",
+    "back": "Voltar para o início"
+  }
+}

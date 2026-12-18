@@ -1,0 +1,72 @@
+{
+  "_review": "needs native review",
+  "meta": {
+    "title": "Lucas Casarim · Ingeniero de Software",
+    "description": "Ingeniero full stack. Más de 3 años construyendo software en producción, más de 2 de ellos en Uber, en una plataforma multi-tenant con más de 2M de organizaciones."
+  },
+  "a11y": {
+    "skip": "Saltar al contenido",
+    "mainNav": "Principal",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "openPalette": "Abrir paleta de comandos",
+    "languageLabel": "Idioma:",
+    "chooseLanguage": "Elegir idioma",
+    "homeSuffix": "inicio",
+    "notifications": "Notificaciones"
+  },
+  "languages": {
+    "en": "English",
+    "pt": "Português",
+    "es": "Español"
+  },
+  "nav": {
+    "work": "Trabajo",
+    "projects": "Proyectos",
+    "experience": "Experiencia",
+    "stack": "Stack",
+    "contact": "Contacto"
+  },
+  "header": {
+    "search": "Buscar"
+  },
+  "hero": {
+    "eyebrow": "Software Engineer · ex-Uber · abierto a oportunidades",
+    "title": "Ingeniero full stack. Entrego productos de punta a punta, de la base de datos a la interfaz."
+  },
+  "sections": {
+    "work": {
+      "eyebrow": "01 / trabajo seleccionado · Uber, 2024–2026",
+      "title": "Sistemas de identidad y acceso donde un permiso equivocado es un incidente en producción."
+    },
+    "projects": {
+      "eyebrow": "02 / proyectos independientes",
+      "title": "Productos que diseño, construyo y lanzo por mi cuenta."
+    },
+    "experience": {
+      "eyebrow": "03 / experiencia",
+      "title": "De la cancha a producción."
+    },
+    "stack": {
+      "eyebrow": "04 / stack",
+      "title": "Herramientas, por capa."
+    },
+    "contact": {
+      "eyebrow": "05 / contacto",
+      "title": "¿Necesitas software que no puede fallar? Hablemos."
+    }
+  },
+  "footer": {
+    "copyright": "© 2026 Lucas Casarim · Taubaté / São Paulo, BR",
+    "builtWith": "React · TypeScript · Vite · Motion · publicado en GitHub Pages",
+    "palette": "pulsa {{keys}} para todo"
+  },
+  "toast": {
+    "copied": "Copiado"
+  },
+  "notFound": {
+    "eyebrow": "404 · no encontrado",
+    "title": "Esta ruta no tiene permisos configurados.",
+    "back": "Volver al inicio"
+  }
+}

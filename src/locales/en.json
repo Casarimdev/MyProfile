@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "title": "Lucas Casarim · Software Engineer",
+    "description": "Full-stack engineer. 3+ years building software in production, 2+ of them at Uber on a multi-tenant platform with 2M+ organizations."
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "mainNav": "Main",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "openPalette": "Open command palette",
+    "languageLabel": "Language:",
+    "chooseLanguage": "Choose language",
+    "homeSuffix": "home",
+    "notifications": "Notifications"
+  },
+  "languages": {
+    "en": "English",
+    "pt": "Português",
+    "es": "Español"
+  },
+  "nav": {
+    "work": "Work",
+    "projects": "Projects",
+    "experience": "Experience",
+    "stack": "Stack",
+    "contact": "Contact"
+  },
+  "header": {
+    "search": "Search"
+  },
+  "hero": {
+    "eyebrow": "Software Engineer · ex-Uber · open to work",
+    "title": "Full-stack engineer. I ship products end to end, from database to UI."
+  },
+  "sections": {
+    "work": {
+      "eyebrow": "01 / selected work · Uber, 2024–2026",
+      "title": "Identity & access systems where a wrong permission is a production incident."
+    },
+    "projects": {
+      "eyebrow": "02 / independent builds",
+      "title": "Products I design, build and ship on my own."
+    },
+    "experience": {
+      "eyebrow": "03 / experience",
+      "title": "From the pitch to production."
+    },
+    "stack": {
+      "eyebrow": "04 / stack",
+      "title": "Tools, by layer."
+    },
+    "contact": {
+      "eyebrow": "05 / contact",
+      "title": "Need software that has to be right? Let's talk."
+    }
+  },
+  "footer": {
+    "copyright": "© 2026 Lucas Casarim · Taubaté / São Paulo, BR",
+    "builtWith": "React · TypeScript · Vite · Motion · deployed on GitHub Pages",
+    "palette": "press {{keys}} for everything"
+  },
+  "toast": {
+    "copied": "Copied"
+  },
+  "notFound": {
+    "eyebrow": "404 · not found",
+    "title": "This route has no permission set.",
+    "back": "Back to home"
+  }
+}
