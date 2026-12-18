@@ -27,9 +27,10 @@
     overflow-x: clip;
   }
 
-  /* 01-main.png: the H1 and card titles balance; section H2s wrap naturally ("…where a /
-     wrong permission is a production / incident."). On phones the H1 wraps greedily too. */
+  /* Headings balance (Lucas, phase 3 review: no orphan last lines, even where the mockup
+     has them). On phones the H1 wraps greedily (04-mobile.png). */
   h1,
+  h2,
   h3 {
     text-wrap: balance;
   }

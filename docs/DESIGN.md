@@ -244,9 +244,8 @@ transitions ≤ 150ms; the graph jumps to its end state with the status text sti
   - The sub-line crossfade is CSS (opacity + visibility), not AnimatePresence: it needs no JS
     motion features and keeps hidden lines out of the accessibility tree.
 - **Home sections decisions (phase 3):**
-  - Section H2s wrap naturally (not balanced) to match 01-main.png line for line; the detector
-    flags the short last lines ("incident.", "my own.") as unbalanced. Mockup wins until Lucas
-    says otherwise.
+  - Section H2s use `text-wrap: balance` (Lucas, 2026-12-18): no orphan last lines, even where
+    01-main.png has them ("incident.", "my own.").
   - The featured case keeps the mockup's bordered code block and stat cards inside the card
     (detector: nested cards). Accepted, it is the approved design.
   - Phones: the featured case shows "2,482 responses · 96.3%" in one mono line (04-mobile.png)
