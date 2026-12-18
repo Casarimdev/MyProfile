@@ -126,7 +126,7 @@ Slugs approved: `feedback-engine`, `split-merge`, `directory-migration`, `cross-
 - Fields: `First name` · `Last name` · `Role assignments you can manage` · row `Admin · OU-2` + `editable`
 - Notice (external): `1 assignment outside your scope (OU-3) is hidden and preserved on save.`
 - Save log (external): `// on save` · `updateUser: skipped (external user)` · `applyRoleAssignments(scope: OU-2)`
-- Save log (internal) **[PROPOSED]**: `// on save` · `updateUser: applied` · `applyRoleAssignments(scope: OU-2)`
+- Save log (internal): `// on save` · `updateUser: applied` · `applyRoleAssignments(scope: OU-2)`
 
 ### Design decisions
 
@@ -304,5 +304,6 @@ Section heading for screen readers (visually hidden): `How I work`
   use only invented generic names.
 - Approved later the same day: page title and meta description, the Agoryn stack line, and the case
   eyebrow years (01 2026 · 02 2025 · 03 2026 · 04 2026 · 05 2025 · 06 2026 · 07 2025–2026).
-- Still open: the internal-user save log in the cross-org demo (**[PROPOSED]**) and the copy for case
-  pages drafted in phase 4 (sent for approval before merge).
+- Also approved: the internal-user save log in the cross-org demo and the mobile bar copy (PT `Fale
+comigo`, ES `Escríbeme`).
+- Still open: the copy for case pages drafted in phase 4 (sent for approval before merge).

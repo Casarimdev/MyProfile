@@ -26,10 +26,10 @@ Windows note: Python is `py -3`, not `python`/`python3`.
 
 - Branch `redesign-2026`. Small, descriptive commits in English. Push at the end of each phase.
 - Before every commit: `npm run check` passes (lint + typecheck + unit). Never skip hooks.
-- Testing budget (Lucas, 2026-12-18): a portfolio, not a product. Keep existing tests; add unit
-  tests only for real logic (i18n fallback, demo state, palette filtering), never for layout or
-  static content. Run `npm run test:e2e` once at the end of each phase. A flaky test gets one fix
-  attempt, otherwise delete it.
+- Testing budget (Lucas, 2026-12-18): a portfolio, not a product. Keep existing tests; **write no
+  new tests**. Phase 7 is dropped. Phase 9 runs the existing unit + e2e suites once and one
+  Lighthouse mobile run before the PR; only P0s get fixed (site broken, Lighthouse < 90, axe
+  serious), the rest goes to `docs/PROGRESS.md`. A flaky test gets one fix attempt, otherwise delete it.
 - Work in the phases listed in `docs/PROMPT.md`; stop and show the user at the points it asks for.
 - At the end of every phase, update `docs/PROGRESS.md` (max ~40 lines) and commit it with the phase.
 - No new dependency beyond the list in `docs/PROMPT.md` without asking first. No three.js/WebGL.
