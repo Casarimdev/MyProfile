@@ -60,7 +60,8 @@
   "sections": {
     "work": {
       "eyebrow": "01 / trabalhos selecionados · Uber, 2024–2026",
-      "title": "Sistemas de identidade e acesso em que uma permissão errada é um incidente em produção."
+      "title": "Sistemas de identidade e acesso em que uma permissão errada é um incidente em produção.",
+      "titleShort": "Sistemas de identidade e acesso em que uma permissão errada é um incidente."
     },
     "projects": {
       "eyebrow": "02 / projetos independentes",
@@ -92,5 +93,193 @@
     "eyebrow": "404 · não encontrado",
     "title": "Esta rota não tem permissão configurada.",
     "back": "Voltar para o início"
+  },
+  "impact": {
+    "label": "Impacto em números",
+    "orgs": {
+      "caption": "organizações na plataforma multi-tenant em que trabalhei",
+      "short": "organizações na plataforma"
+    },
+    "csat": {
+      "caption": "de satisfação em {{count}} respostas dentro do fluxo",
+      "short": "CSAT, {{count}} respostas"
+    },
+    "prs": {
+      "caption": "pull requests revisados, 3 design docs escritos",
+      "short": "PRs revisados"
+    },
+    "automations": {
+      "caption": "automações em Python rodando em produção",
+      "short": "automações em produção"
+    },
+    "coverage": {
+      "caption": "de cobertura de testes, {{from}} → {{to}}",
+      "short": "cobertura de testes"
+    }
+  },
+  "work": {
+    "note": "Plataformas de IAM e administração usadas por times de Ops e clientes corporativos em delivery, eats, ads, viagens corporativas e frotas. Os diagramas são ilustrativos; os números vêm do meu CV.",
+    "featured": {
+      "tagOwner": "owner · de ponta a ponta",
+      "tagFlow": "ERD → rollout",
+      "title": "Motor de feedback dentro do fluxo",
+      "body": "O primeiro canal de feedback estruturado e em tempo real da plataforma de administração. Escrevi o design doc e construí um sistema de gatilhos da própria plataforma, disparado depois de tarefas-chave do admin (adicionar ou editar usuários, operações em massa, configuração de SSO, ativação do SCIM), tanto na interface própria quanto embarcada em iframe, com analytics por módulo, superfície e gatilho.",
+      "bodyShort": "O primeiro canal de feedback estruturado e em tempo real da plataforma de administração, com regras de elegibilidade e rollback com uma flag.",
+      "responses": "respostas em 4 linhas de negócio",
+      "satisfaction": "de satisfação geral",
+      "read": "Ler o case",
+      "responsesShort": "respostas"
+    },
+    "cases": {
+      "split-merge": {
+        "eyebrow": "workflows assíncronos",
+        "title": "Split & Merge na hierarquia de orgs",
+        "body": "Operações de hierarquia demoradas ficaram previsíveis: resolvers GraphQL, polling do status da operação, validação e estados de falha explícitos. Destravou a migração das frotas para o novo directory service."
+      },
+      "directory-migration": {
+        "eyebrow": "operações self-service",
+        "title": "Migração legacy → directory em um clique",
+        "body": "O time de Ops migra uma org de frota para fora do legacy gateway com progresso ao vivo e tratamento claro de falhas, sem engenheiro no meio. Mirando ~3 tickets/semana entre ~170K orgs não migradas."
+      },
+      "cross-org": {
+        "eyebrow": "design de autorização",
+        "title": "Acesso entre unidades da org",
+        "body": "Escrevi o design doc: admins de sub-orgs encontram usuários de unidades irmãs e atribuem papéis a eles sem editar os dados pessoais. Bloqueio por campo, atribuições de papel filtradas por escopo, rollout em fases. Meta: ~25 escalonamentos/semana."
+      },
+      "n-plus-one": {
+        "eyebrow": "performance",
+        "title": "Eliminando um N+1 nas atribuições de papéis",
+        "body": "Cada linha disparava a própria consulta de papéis. Reaproveitar os dados que a API da lista já devolvia acabou com as RPCs por linha e acelerou orgs com tabelas de papéis grandes."
+      },
+      "e2e-lint": {
+        "eyebrow": "qualidade",
+        "title": "Suíte E2E refeita + dívida de lint zerada",
+        "body": "Separei os fluxos de Playwright por backend de diretório e cobri listagem, busca, filtros e paginação. Zerei ~184 warnings de lint em dois repositórios; cobertura de 86,87% → 89,70%."
+      },
+      "users-v2": {
+        "eyebrow": "UI de produto",
+        "title": "Gestão de usuários v2 e base responsiva",
+        "body": "Fluxos principais de gestão de usuários com várias unidades e RBAC, a primeira base responsiva do portal e proteções (avisos, bloqueio de ações) para orgs gerenciadas pelo diretório."
+      }
+    },
+    "moreCases": "+{{count}} cases",
+    "fewerCases": "Mostrar menos cases"
+  },
+  "projects": {
+    "futfuture": {
+      "tagType": "SaaS · multi-tenant",
+      "tagLive": "demo no ar",
+      "body": "Plataforma de gestão para escolinhas de futebol: turmas, mensalidades, chamada à beira do campo e uma página com a marca da escola para os pais. Desenhada a partir de entrevistas com donos de escolinhas e treinadores.",
+      "bodyShort": "SaaS multi-tenant para escolinhas de futebol. Postgres RLS em todas as tabelas, chamada offline, webhooks idempotentes.",
+      "bullet1": "Isolamento por tenant no Postgres: toda tabela tem Row Level Security e um teste que tenta ler os dados de outra escola",
+      "bullet2": "Fila de chamada offline que sincroniza sem duplicar",
+      "bullet3": "Webhooks de pagamento idempotentes e com assinatura validada",
+      "bullet4": "Importação em massa por planilha com validação linha a linha",
+      "live": "Ver demo",
+      "source": "Código",
+      "alt": "Página inicial do FUTFuture"
+    },
+    "eloah": {
+      "eyebrow": "cliente · site de portfólio",
+      "body": "Portfólio editorial para uma estudante de arquitetura, transformado do PDF dela em um site guiado pelo scroll.",
+      "alt": "Capa do portfólio de arquitetura de Eloah Moreira"
+    },
+    "agoryn": {
+      "eyebrow": "em desenvolvimento · cofundador",
+      "body": "Uma plataforma de operações para uma agência de marketing de performance com ~70 clientes: tráfego pago, CRM, automação de mensagens e financeiro no mesmo lugar, construída para virar SaaS.",
+      "privateRepo": "repositório privado",
+      "pipeline": "Pipeline: anúncios, leads, CRM, WhatsApp, financeiro"
+    },
+    "archive": {
+      "label": "arquivo · 2022–2023",
+      "ultra": "Site institucional da Ultra IT",
+      "lumbar": "Método de la Pluma Lumbar · landing page freelance",
+      "clipboard": "Landing page do Clipboard",
+      "calculator": "Calculadora em JavaScript",
+      "opens": "(abre o site de 2023)"
+    }
+  },
+  "experience": {
+    "story": "Dos 11 aos 18 anos joguei futebol de base em nível profissional, em ligas de federação e no Campeonato Paulista. Troquei a chuteira pelo teclado e mantive os hábitos: treinar todo dia, rever o jogo, jogar pelo time.",
+    "education": "Graduação em Análise e Desenvolvimento de Sistemas · Faculdade Impacta, 2025",
+    "now": "hoje",
+    "items": {
+      "alignerr": {
+        "title": "Software Developer, AI Evaluation · Alignerr (contrato)",
+        "body": "Avalio assistentes de código com IA em tarefas reais de software: reviso o código gerado quanto a correção, casos de borda e qualidade dos testes, e escrevo o raciocínio que treina modelos melhores. Em paralelo, construo o FUTFuture e o Agoryn."
+      },
+      "uber": {
+        "title": "Software Engineer · Uber",
+        "body": "Enterprise Identity & Access Management. Orgs, usuários, RBAC, SSO/SCIM, onboarding e acesso em mais de 2M de organizações. React, TypeScript, GraphQL, Node.js."
+      },
+      "uberEats": {
+        "title": "Automation Developer · Uber Eats LatAm",
+        "body": "~40 automações em Python em produção para Merchant Operations: agenda de feriados, configuração de PDV, mudanças de status das lojas, comunicações de ops. Python, pandas, GCP."
+      },
+      "ultra": {
+        "title": "Estagiário de Suporte e Desenvolvimento · Ultra IT",
+        "body": "Automatizei a migração de um cofre de senhas (1 mês → 1 semana), refiz o site da empresa e reduzi o backlog de tickets abertos de 7 para 2 por dia."
+      },
+      "freelance": {
+        "title": "Desenvolvedor web freelance",
+        "body": "Sites e landing pages para negócios locais e produtos digitais."
+      }
+    }
+  },
+  "stack": {
+    "note": "Passe o mouse numa ferramenta para acender os trabalhos que a usaram.",
+    "usedIn_one": "{{tool}} → {{count}} item aceso",
+    "usedIn_other": "{{tool}} → {{count}} itens acesos",
+    "groups": {
+      "frontend": "frontend",
+      "backend": "api e backend",
+      "identity": "identidade e arquitetura",
+      "quality": "qualidade e entrega"
+    }
+  },
+  "principles": {
+    "title": "Como eu trabalho",
+    "doc": {
+      "label": "doc antes do diff",
+      "body": "Escrevo o design doc e o modelo de dados primeiro. Três escritos por mim na Uber, mais um em coautoria."
+    },
+    "flag": {
+      "label": "lançar atrás de uma flag",
+      "body": "Piloto em uma linha de negócio, expansão e rollback a um clique de distância."
+    },
+    "tests": {
+      "label": "teste é a feature",
+      "body": "Testes unitários e E2E vão no mesmo PR, ou o PR não sobe."
+    },
+    "measure": {
+      "label": "medir depois do lançamento",
+      "body": "Instrumentar o fluxo, ler os números e levar o resultado de volta para o roadmap."
+    }
+  },
+  "contact": {
+    "body": "Aberto a vagas de Software Engineer (front-end ou full stack, remoto ou em São Paulo) e a projetos freelance. Respondo em até um dia útil. UTC−3, com folga para sobrepor horário com EUA e Europa.",
+    "cv": "CV",
+    "newTab": "(abre em nova aba)",
+    "form": {
+      "required": "role required",
+      "reason": "Estou entrando em contato sobre",
+      "reasons": {
+        "fulltime": "Uma vaga em tempo integral",
+        "freelance": "Um projeto freelance",
+        "contract": "Um contrato",
+        "other": "Outro assunto"
+      },
+      "email": "Seu e-mail",
+      "emailPlaceholder": "voce@empresa.com",
+      "message": "Mensagem",
+      "messagePlaceholder": "Time, stack, o que vocês estão construindo…",
+      "submit": "Solicitar acesso",
+      "errors": {
+        "email": "Digite um e-mail como nome@empresa.com.",
+        "message": "Escreva uma mensagem curta (pelo menos 10 caracteres)."
+      },
+      "sent": "Pedido enviado · status 202",
+      "from": "De"
+    }
   }
 }

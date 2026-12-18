@@ -1,15 +1,17 @@
 import { useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router';
-import { SectionHeader } from '../../components/SectionHeader';
+import { ContactSection } from '../../features/contact/ContactSection';
+import { ExperienceSection } from '../../features/experience/ExperienceSection';
 import { Hero } from '../../features/hero/Hero';
-import { NAV_SECTIONS } from '../layout/sections';
+import { ImpactStrip } from '../../features/impact/ImpactStrip';
+import { Principles } from '../../features/principles/Principles';
+import { ProjectsSection } from '../../features/projects/ProjectsSection';
+import { HighlightProvider } from '../../features/stack/HighlightProvider';
+import { StackSection } from '../../features/stack/StackSection';
+import { WorkSection } from '../../features/work/WorkSection';
 
-/**
- * Hero plus the five anchored sections; section bodies (phase 3) replace the stubs.
- */
+/** Home, in the order of 01-main.png. */
 export function HomePage() {
-  const { t } = useTranslation();
   const { hash } = useLocation();
 
   // Arriving from another route with /#section: jump to it once the page has rendered.
@@ -19,23 +21,15 @@ export function HomePage() {
   }, [hash]);
 
   return (
-    <>
+    <HighlightProvider>
       <Hero />
-
-      {NAV_SECTIONS.map((id) => (
-        <section
-          key={id}
-          id={id}
-          aria-labelledby={`${id}-title`}
-          className="container-page min-h-[60svh] py-20 sm:py-28"
-        >
-          <SectionHeader
-            titleId={`${id}-title`}
-            eyebrow={t(`sections.${id}.eyebrow`)}
-            title={t(`sections.${id}.title`)}
-          />
-        </section>
-      ))}
-    </>
+      <ImpactStrip />
+      <WorkSection />
+      <ProjectsSection />
+      <ExperienceSection />
+      <StackSection />
+      <Principles />
+      <ContactSection />
+    </HighlightProvider>
   );
 }

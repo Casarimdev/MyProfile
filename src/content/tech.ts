@@ -1,0 +1,31 @@
+/** Every tool in the Stack section. Cases, projects and timeline items reference these ids. */
+export const TECH = {
+  react: 'React',
+  typescript: 'TypeScript',
+  javascript: 'JavaScript',
+  htmlCss: 'HTML / CSS',
+  reactNative: 'React Native · Expo',
+  astro: 'Astro',
+  node: 'Node.js',
+  graphql: 'GraphQL',
+  restRpc: 'REST / RPC',
+  fastify: 'Fastify',
+  python: 'Python',
+  postgres: 'PostgreSQL · RLS',
+  sql: 'SQL',
+  iam: 'IAM',
+  rbac: 'RBAC',
+  ssoScim: 'SSO / SCIM',
+  multiTenancy: 'Multi-tenancy',
+  systemDesign: 'System design · ERDs',
+  asyncWorkflows: 'Async workflows',
+  jest: 'Jest',
+  rtl: 'React Testing Library',
+  playwright: 'Playwright',
+  vitest: 'Vitest',
+  featureFlags: 'Feature flags',
+  observability: 'Observability',
+  ciCd: 'CI/CD',
+} as const;
+
+export type TechId = keyof typeof TECH;

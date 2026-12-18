@@ -26,11 +26,11 @@ export function Card({
     <Tag
       {...rest}
       className={cx(
-        'relative border border-line bg-surface',
+        'relative border border-line-strong bg-surface', // 01-main.png: #242932 border
         size === 'lg' ? 'rounded-xl' : 'rounded-lg',
         interactive &&
           'transition-[transform,background-color,border-color] duration-[180ms] ease-ui ' +
-            'pointer-fine:hover:-translate-y-[3px] pointer-fine:hover:border-line-strong pointer-fine:hover:bg-surface-hover ' +
+            'pointer-fine:hover:-translate-y-[3px] pointer-fine:hover:border-line-input pointer-fine:hover:bg-surface-hover ' +
             'has-[.stretched-link:focus-visible]:outline-2 has-[.stretched-link:focus-visible]:outline-offset-2 has-[.stretched-link:focus-visible]:outline-accent',
         className,
       )}

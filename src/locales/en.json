@@ -60,7 +60,8 @@
   "sections": {
     "work": {
       "eyebrow": "01 / selected work · Uber, 2024–2026",
-      "title": "Identity & access systems where a wrong permission is a production incident."
+      "title": "Identity & access systems where a wrong permission is a production incident.",
+      "titleShort": "Identity & access systems where a wrong permission is an incident."
     },
     "projects": {
       "eyebrow": "02 / independent builds",
@@ -92,5 +93,193 @@
     "eyebrow": "404 · not found",
     "title": "This route has no permission set.",
     "back": "Back to home"
+  },
+  "impact": {
+    "label": "Impact in numbers",
+    "orgs": {
+      "caption": "organizations on the multi-tenant platform I worked on",
+      "short": "organizations on the platform"
+    },
+    "csat": {
+      "caption": "satisfaction across {{count}} in-workflow responses",
+      "short": "CSAT, {{count}} responses"
+    },
+    "prs": {
+      "caption": "pull requests reviewed, 3 design docs authored",
+      "short": "PRs reviewed"
+    },
+    "automations": {
+      "caption": "Python automations kept running in production",
+      "short": "automations in prod"
+    },
+    "coverage": {
+      "caption": "test coverage, {{from}} → {{to}}",
+      "short": "test coverage"
+    }
+  },
+  "work": {
+    "note": "Enterprise IAM and admin platforms used by Ops teams and business customers across delivery, eats, ads, business travel and fleets. Diagrams are illustrative; numbers are from my CV.",
+    "featured": {
+      "tagOwner": "owner · end to end",
+      "tagFlow": "ERD → rollout",
+      "title": "In-workflow feedback engine",
+      "body": "The admin platform's first structured, real-time feedback channel. I wrote the design doc and built a platform-owned trigger system that fires after key admin tasks (add or edit users, bulk ops, SSO setup, SCIM toggle) on both standalone and iframe-embedded surfaces, with analytics broken down by module, surface and trigger.",
+      "bodyShort": "First structured, real-time feedback channel of the admin platform, with eligibility guardrails and a one-flag rollback.",
+      "responses": "responses across 4 business lines",
+      "satisfaction": "overall satisfaction",
+      "read": "Read the case",
+      "responsesShort": "responses"
+    },
+    "cases": {
+      "split-merge": {
+        "eyebrow": "async workflows",
+        "title": "Org hierarchy Split & Merge",
+        "body": "Long-running hierarchy operations made predictable: GraphQL resolvers, operation-status polling, validation and explicit failure states. Unblocked the fleet migration to the new directory service."
+      },
+      "directory-migration": {
+        "eyebrow": "self-service ops",
+        "title": "One-click legacy → directory migration",
+        "body": "Ops can migrate a fleet org off the legacy gateway with live progress and clear failure handling, no engineer in the loop. Aimed at ~3 tickets/week across ~170K unmigrated orgs."
+      },
+      "cross-org": {
+        "eyebrow": "authorization design",
+        "title": "Cross-org unit access",
+        "body": "Authored the design doc: sub-org admins can find and grant roles to users in sibling units without editing their personal data. Field-level gating, scope-filtered role assignments, phased rollout. Targets ~25 escalations/week."
+      },
+      "n-plus-one": {
+        "eyebrow": "performance",
+        "title": "Killing an N+1 in role assignments",
+        "body": "Each row fired its own role lookup. Reusing the role data the list API already returned removed the per-row RPCs and sped up orgs with large role tables."
+      },
+      "e2e-lint": {
+        "eyebrow": "quality",
+        "title": "E2E suite rebuild + lint debt to zero",
+        "body": "Split Playwright flows by directory backend and covered listing, search, filters and pagination. Cleared ~184 lint warnings across two repos; coverage 86.87% → 89.70%."
+      },
+      "users-v2": {
+        "eyebrow": "product UI",
+        "title": "Users management v2 & responsive base",
+        "body": "Key flows for multi-location user management and RBAC, the portal's first responsive foundation, and guardrails (warnings, action gating) for directory-managed orgs."
+      }
+    },
+    "moreCases": "+{{count}} more cases",
+    "fewerCases": "Show fewer cases"
+  },
+  "projects": {
+    "futfuture": {
+      "tagType": "SaaS · multi-tenant",
+      "tagLive": "live demo",
+      "body": "Management platform for youth sports schools: classes, monthly fees, attendance at the side of the pitch and a branded page for parents. Shaped by interviews with school owners and coaches.",
+      "bodyShort": "Multi-tenant SaaS for youth sports schools. Postgres RLS on every table, offline attendance, idempotent webhooks.",
+      "bullet1": "Tenant isolation in Postgres: every table has Row Level Security and a test that tries to read another school's data",
+      "bullet2": "Offline attendance queue that syncs without duplicates",
+      "bullet3": "Idempotent, signature-validated payment webhooks",
+      "bullet4": "Spreadsheet bulk import with row-by-row validation",
+      "live": "Live demo",
+      "source": "Source",
+      "alt": "FUTFuture landing page"
+    },
+    "eloah": {
+      "eyebrow": "client · portfolio site",
+      "body": "Editorial portfolio for an architecture student, built from her PDF into a scroll-driven site.",
+      "alt": "Cover of the Eloah Moreira architecture portfolio"
+    },
+    "agoryn": {
+      "eyebrow": "in development · co-founder",
+      "body": "One operations platform for a performance-marketing agency with ~70 clients: paid traffic, CRM, messaging automation and finance in one place, built to become SaaS.",
+      "privateRepo": "private repo",
+      "pipeline": "Pipeline: ads, leads, CRM, WhatsApp, finance"
+    },
+    "archive": {
+      "label": "archive · 2022–2023",
+      "ultra": "Ultra IT company website",
+      "lumbar": "Método de la Pluma Lumbar · freelance landing page",
+      "clipboard": "Clipboard landing page",
+      "calculator": "JavaScript calculator",
+      "opens": "(opens the 2023 site)"
+    }
+  },
+  "experience": {
+    "story": "From 11 to 18 I played youth football at a professional level, in federation leagues and the São Paulo state championship. I traded the boots for a keyboard and kept the habits: train every day, review the tape, play for the team.",
+    "education": "Degree in Systems Analysis and Development · Faculdade Impacta, 2025",
+    "now": "now",
+    "items": {
+      "alignerr": {
+        "title": "Software Developer, AI Evaluation · Alignerr (contract)",
+        "body": "Evaluate AI coding assistants on real software tasks: review generated code for correctness, edge cases and test quality, and write the reasoning that trains better models. Alongside it, I build FUTFuture and Agoryn."
+      },
+      "uber": {
+        "title": "Software Engineer · Uber",
+        "body": "Enterprise Identity & Access Management. Orgs, users, RBAC, SSO/SCIM, onboarding and access across 2M+ organizations. React, TypeScript, GraphQL, Node.js."
+      },
+      "uberEats": {
+        "title": "Automation Developer · Uber Eats LatAm",
+        "body": "~40 production Python automations for Merchant Operations: holiday scheduling, POS configuration, store state changes, ops communications. Python, pandas, GCP."
+      },
+      "ultra": {
+        "title": "Support & Software Developer Intern · Ultra IT",
+        "body": "Automated a password-vault migration (1 month → 1 week), rebuilt the company site and cut the open-ticket backlog from 7 to 2 a day."
+      },
+      "freelance": {
+        "title": "Freelance web developer",
+        "body": "Sites and landing pages for local businesses and digital products."
+      }
+    }
+  },
+  "stack": {
+    "note": "Hover a tool to light up the work that used it.",
+    "usedIn_one": "{{tool}} → {{count}} item lit up",
+    "usedIn_other": "{{tool}} → {{count}} items lit up",
+    "groups": {
+      "frontend": "frontend",
+      "backend": "api & backend",
+      "identity": "identity & architecture",
+      "quality": "quality & delivery"
+    }
+  },
+  "principles": {
+    "title": "How I work",
+    "doc": {
+      "label": "doc before diff",
+      "body": "I write the design doc and the data model first. Three authored at Uber, one more co-authored."
+    },
+    "flag": {
+      "label": "ship behind a flag",
+      "body": "Pilot on one business line, expand, keep a one-switch rollback."
+    },
+    "tests": {
+      "label": "tests are the feature",
+      "body": "Unit and E2E coverage ships in the same PR, or the PR doesn't ship."
+    },
+    "measure": {
+      "label": "measure after launch",
+      "body": "Instrument the flow, read the numbers, feed them back into the roadmap."
+    }
+  },
+  "contact": {
+    "body": "Open to Software Engineer roles (front-end or full-stack, remote or São Paulo) and to freelance projects. I reply within one business day. UTC−3, happy to overlap with US and EU hours.",
+    "cv": "CV",
+    "newTab": "(opens in a new tab)",
+    "form": {
+      "required": "role required",
+      "reason": "I'm reaching out about",
+      "reasons": {
+        "fulltime": "A full-time role",
+        "freelance": "A freelance project",
+        "contract": "A contract role",
+        "other": "Something else"
+      },
+      "email": "Your email",
+      "emailPlaceholder": "you@company.com",
+      "message": "Message",
+      "messagePlaceholder": "Team, stack, what you're building…",
+      "submit": "Request access",
+      "errors": {
+        "email": "Enter an email like name@company.com.",
+        "message": "Write a short message (at least 10 characters)."
+      },
+      "sent": "Request sent · status 202",
+      "from": "From"
+    }
   }
 }

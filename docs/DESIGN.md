@@ -243,6 +243,23 @@ transitions ≤ 150ms; the graph jumps to its end state with the status text sti
     look (no `unit:`/`org:` prefixes) under 480px of panel width.
   - The sub-line crossfade is CSS (opacity + visibility), not AnimatePresence: it needs no JS
     motion features and keeps hidden lines out of the accessibility tree.
+- **Home sections decisions (phase 3):**
+  - Section H2s wrap naturally (not balanced) to match 01-main.png line for line; the detector
+    flags the short last lines ("incident.", "my own.") as unbalanced. Mockup wins until Lucas
+    says otherwise.
+  - The featured case keeps the mockup's bordered code block and stat cards inside the card
+    (detector: nested cards). Accepted, it is the approved design.
+  - Phones: the featured case shows "2,482 responses · 96.3%" in one mono line (04-mobile.png)
+    but keeps "Read the case", the only way to its page from that card.
+  - Scroll reveal never hides what is on screen at load, nor anything under reduced motion or
+    without IntersectionObserver (lib/useRevealOnce). Counters count once, from 0, on first view.
+  - Stack highlight also covers the archive rows and the experience timeline, so every chip
+    lights something (Python → the Uber Eats LatAm and Alignerr entries). The header note doubles
+    as an aria-live status ("Python → 2 items lit up").
+  - The neutral tag uses `surface-hover` (#151920) for the mockup's #171B22: visually identical,
+    no new token.
+  - Images: FUTFuture screenshot and Eloah og-image from their public repos, WebP at 1× and 2×
+    (srcset); archive previews moved from legacy/imagens to public/images/archive.
 - **Expected skill-checker failures (accepted, by design):** `section-height`, `one-section`,
   `scroll-reveal`, `scroll-linked`, `copy-headings` (the contact H2 is a question, mandated by the
   brief), all-caps label warnings, "Title Case" from the Vercel copy rules (mockup uses sentence case),

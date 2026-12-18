@@ -21,7 +21,7 @@ export function SectionHeader({ titleId, eyebrow, title, note, className }: Sect
     >
       <div className="min-w-0">
         <p className="eyebrow text-accent">{eyebrow}</p>
-        <h2 id={titleId} className="mt-3 max-w-[760px] text-h2-m text-text sm:text-h2">
+        <h2 id={titleId} className="mt-3 max-w-[720px] text-h2-m text-text sm:text-h2">
           {title}
         </h2>
       </div>

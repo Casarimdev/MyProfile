@@ -27,9 +27,9 @@
     overflow-x: clip;
   }
 
-  /* Headings balance (01-main.png); on phones the H1 wraps greedily (04-mobile.png). */
+  /* 01-main.png: the H1 and card titles balance; section H2s wrap naturally ("…where a /
+     wrong permission is a production / incident."). On phones the H1 wraps greedily too. */
   h1,
-  h2,
   h3 {
     text-wrap: balance;
   }
@@ -153,6 +153,27 @@
     transform: scale(2.6);
     opacity: 0;
   }
+}
+
+/* Scroll reveal (components/Reveal.tsx): fade + 12px, once, staggered by --reveal-delay. */
+[data-reveal='hidden'] {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+[data-reveal='shown'] {
+  transition:
+    opacity 450ms var(--ease-ui) var(--reveal-delay, 0ms),
+    transform 450ms var(--ease-ui) var(--reveal-delay, 0ms);
+}
+
+/* Satisfaction bar: fills when it enters the viewport. */
+.fill-bar[data-fill='hidden'] {
+  transform: scaleX(0);
+}
+
+.fill-bar[data-fill='shown'] {
+  transition: transform 900ms var(--ease-ui) 150ms;
 }
 
 /* Mobile nav sheet: 200ms fade + 16px slide in from the right, same on the way out. */
