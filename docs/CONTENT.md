@@ -2,7 +2,7 @@
 
 Every string the site shows in English, transcribed from the approved mockup
 (`docs/referencias/paginas/*.png`) and `docs/PROMPT.md`. `src/locales/en.json` is generated from this
-file; PT and ES translate it. Items marked **[PROPOSED]** are not in the mockup and need Lucas's OK.
+file; PT and ES translate it. Items marked **[PROPOSED]** are not in the mockup and still need Lucas's OK; everything else is approved.
 Items marked **[TBD]** are not written yet.
 
 Global rules: no em dash; year ranges use an en dash; `…` as one character; technical terms stay in
@@ -22,8 +22,8 @@ English in every language; numbers only from the CV (see `CLAUDE.md`).
 - Nav: `Work` · `Projects` · `Experience` · `Stack` · `Contact`
 - Search button: `Search` + key hint `⌘K` (`Ctrl K` on Windows/Linux)
 - Language switcher: `EN` · `PT` · `ES` (flag + code, always both)
-- Mobile menu button (aria-label): `Open menu` / `Close menu` **[PROPOSED]**
-- Language button (aria-label): `Language: English` **[PROPOSED]**
+- Mobile menu button (aria-label): `Open menu` / `Close menu`
+- Language button (aria-label): `Language: English`
 
 ## Hero
 
@@ -42,12 +42,12 @@ English in every language; numbers only from the CV (see `CLAUDE.md`).
 ### OrgGraph panel
 
 - Header left: `org_graph · tenant 7f3a`
-- Status: `idle · 2 roots` → `MERGE · RUNNING (polling…)` → `MERGE · COMPLETED`; split: `SPLIT · RUNNING (polling…)` → `SPLIT · COMPLETED` → back to `idle · 2 roots` **[PROPOSED for split]**
+- Status: `idle · 2 roots` → `MERGE · RUNNING (polling…)` → `MERGE · COMPLETED`; split: `SPLIT · RUNNING (polling…)` → `SPLIT · COMPLETED` → back to `idle · 2 roots`
 - Nodes: `org: nova-fleet`, `org: rota-fleet`, `unit: sp-north`, `unit: sp-south`, `unit: rj-centro`, `unit: niteroi`, `role: admin ×12`, `role: admin ×4`
 - Footer: `A toy version of the hierarchy ops I shipped.`
 - Action button: `merge(rota → nova)` / `split(rota)`
 - Tooltip lines (mono): `org_unit_id: <id>` · `managed_by: <org>` (values fictional)
-- Mobile toggle: `See the graph` **[PROPOSED]**
+- Mobile toggle: `See the graph`
 
 ## Impact strip
 
@@ -98,7 +98,7 @@ English in every language; numbers only from the CV (see `CLAUDE.md`).
 | 06  | `quality`              | E2E suite rebuild + lint debt to zero  | Split Playwright flows by directory backend and covered listing, search, filters and pagination. Cleared ~184 lint warnings across two repos; coverage 86.87% → 89.70%.                                                            | `Playwright · Jest · RTL`             | `e2e-lint`            |
 | 07  | `product UI`           | Users management v2 & responsive base  | Key flows for multi-location user management and RBAC, the portal's first responsive foundation, and guardrails (warnings, action gating) for directory-managed orgs.                                                              | `React · responsive · UX states`      | `users-v2`            |
 
-Case 01 slug: `feedback-engine`. Slugs other than `cross-org`, `split-merge`, `feedback-engine` and `n-plus-one` are **[PROPOSED]**.
+Slugs approved: `feedback-engine`, `split-merge`, `directory-migration`, `cross-org`, `n-plus-one`, `e2e-lint`, `users-v2`.
 
 - Mobile list: first three cases as rows, then `+3 more cases` **[mockup]**
 
@@ -172,7 +172,7 @@ Demo copy for `split-merge`, `feedback-engine` and `n-plus-one` **[TBD in phase 
   - `Spreadsheet bulk import with row-by-row validation`
 - Stack line: `Expo · React Native Web · Fastify · Zod · Supabase · Vitest · GitHub Actions · 120+ test files`
 - Links: `Live demo ↗` · `Source ↗`
-- Image alt: `FUTFuture landing page` **[PROPOSED]**
+- Image alt: `FUTFuture landing page`
 
 ### Eloah Moreira · Arquitetura
 
@@ -229,30 +229,30 @@ Demo copy for `split-merge`, `feedback-engine` and `n-plus-one` **[TBD in phase 
 
 ## How I work (principles)
 
-| Label                   | Body                                                                                    |
-| ----------------------- | --------------------------------------------------------------------------------------- |
-| `doc before diff`       | I write the design doc and the data model first. Three authored or co-authored at Uber. |
-| `ship behind a flag`    | Pilot on one business line, expand, keep a one-switch rollback.                         |
-| `tests are the feature` | Unit and E2E coverage ships in the same PR, or the PR doesn't ship.                     |
-| `measure after launch`  | Instrument the flow, read the numbers, feed them back into the roadmap.                 |
+| Label                   | Body                                                                                           |
+| ----------------------- | ---------------------------------------------------------------------------------------------- |
+| `doc before diff`       | I write the design doc and the data model first. Three authored at Uber, one more co-authored. |
+| `ship behind a flag`    | Pilot on one business line, expand, keep a one-switch rollback.                                |
+| `tests are the feature` | Unit and E2E coverage ships in the same PR, or the PR doesn't ship.                            |
+| `measure after launch`  | Instrument the flow, read the numbers, feed them back into the roadmap.                        |
 
-Section heading for screen readers (visually hidden): `How I work` **[PROPOSED]**
+Section heading for screen readers (visually hidden): `How I work`
 
 ## 05 · Contact
 
 - Eyebrow: `05 / contact`
 - H2: `Need software that has to be right? Let's talk.`
 - Body: `Open to Software Engineer roles (front-end or full-stack, remote or São Paulo) and to freelance projects. I reply within one business day. UTC−3, happy to overlap with US and EU hours.`
-- Links: `LinkedIn ↗` · `GitHub ↗` · `CV (EN / PT) ↓` (see open question 2)
+- Links: `LinkedIn ↗` · `GitHub ↗` · `CV ↓` (downloads the PDF of the active language)
 
 ### Form `POST /access-requests`
 
 - Header: `POST /access-requests` · `role required`
-- Field 1 label: `I'm reaching out about` · options: `A full-time role` (mockup), `A freelance project` **[PROPOSED]**, `A contract role` **[PROPOSED]**, `Something else` **[PROPOSED]**
+- Field 1 label: `I'm reaching out about` · options: `A full-time role` · `A freelance project` · `A contract role` · `Something else`
 - Field 2 label: `Your email` · placeholder `you@company.com`
 - Field 3 label: `Message` · placeholder `Team, stack, what you're building…`
 - Submit: `Request access →`
-- Errors **[PROPOSED]**: `Enter an email like name@company.com.` · `Write a short message (at least 10 characters).`
+- Errors: `Enter an email like name@company.com.` · `Write a short message (at least 10 characters).`
 - mailto subject: `[Portfolio] <reason>`; body: message + `From: <email>`
 - Success toast: `Request sent · status 202`
 - Mobile sticky bar: `Get in touch` + search button (aria-label `Open command palette`)
@@ -267,9 +267,9 @@ Section heading for screen readers (visually hidden): `How I work` **[PROPOSED]*
 
 - Input placeholder: `Type a command or search…` · key hint `esc`
 - Footer: `↑↓ navigate · ↵ run` · `<n> commands`
-- Empty state: `No commands match "<query>".` **[PROPOSED]**
+- Empty state: `No commands match "<query>".`
 - **Navigate:** `Selected work` (g w) · `Independent builds` (g p) · `Experience` (g e) · `Stack` (g s) · `Contact` (g c) · `Case: <title>` for each of the 7 cases · `Project: FUTFuture`
-- **Actions:** `Copy email address` (c) · `Download CV (English)` · `Baixar CV (Português)` · `Descargar CV (Español)` **[PROPOSED]** · `Switch language: <Language>` (l pt / l es / l en) · `View as: Recruiter / Engineer / Client`
+- **Actions:** `Copy email address` (c) · `Download CV (English)` · `Baixar CV (Português)` · `Descargar CV (Español)` · `Switch language: <Language>` (l pt / l es / l en) · `View as: Recruiter / Engineer / Client`
 - **Elsewhere:** `GitHub` · `LinkedIn`
 - Easter egg input `sudo hire lucas` → `permission granted · opening mail client…`
 
@@ -278,22 +278,29 @@ Section heading for screen readers (visually hidden): `How I work` **[PROPOSED]*
 - Email: `casarim.dev@gmail.com`
 - LinkedIn: `https://www.linkedin.com/in/lucas-casarim-1b2886261`
 - GitHub: `https://github.com/Casarimdev`
-- FUTFuture live / source: **[TBD: URLs]**
-- Archive project URLs: **[TBD]**
+- FUTFuture live: `https://futfuture-demo.onrender.com/` · source: `https://github.com/Casarimdev/futfuture`
+- Archive (live pages from the 2023 site, all checked 200 on 2026-12-18):
+  - Ultra IT company website: `https://casarimdev.github.io/Company-Page/pages/index.html`
+  - Método de la Pluma Lumbar: `https://casarimdev.github.io/Landing-Back/page/index.html`
+  - Clipboard landing page: `https://casarimdev.github.io/Projeto-ClipBoard-LandingPage/pages/home`
+  - JavaScript calculator: `https://casarimdev.github.io/Projeto-Calculadora.Js/`
+  - A row whose link stops working renders without the arrow and is not clickable.
 - CV files: `public/cv/Lucas_Casarim_CV_EN.pdf`, `_PT.pdf`, `_ES.pdf`
 
 ## 404
 
-- **[PROPOSED]** Eyebrow `404 · not found` · H1 `This route has no permission set.` · link `Back to home →`
+- Eyebrow `404 · not found` · H1 `This route has no permission set.` · link `Back to home →`
 
 ---
 
-## Open questions for Lucas
+## Decisions (2026-12-18)
 
-1. **Contact reasons:** the mockup shows only `A full-time role`. OK with `A freelance project`, `A contract role`, `Something else`?
-2. **CV link in Contact:** the mockup says `CV (EN / PT)`, but there are three PDFs now. Proposal: `CV ↓`, which downloads the PDF of the active language.
-3. **Palette CV actions:** the brief lists EN/PT; add `Descargar CV (Español)` too?
-4. **Slugs** for cases 01, 03, 06, 07 (proposed: `feedback-engine`, `directory-migration`, `e2e-lint`, `users-v2`).
-5. **FUTFuture URLs** (live demo and source) and archive project links.
-6. **Case pages without a demo** (01 copy aside, 03, 06, 07): I'll draft their copy from the CV in phase 4 for your review.
-7. **Confidentiality check on the cross-org demo:** confirm that every code identifier in the demo is generic (`isInScope`, `isExternal`, `updateUser`, `applyRoleAssignments`).
+- Contact reasons, `CV ↓` per active language, `Descargar CV (Español)` in the palette, the seven slugs,
+  all aria labels, error messages, palette empty state, split status, `See the graph`, image alt and
+  the 404 page: approved.
+- Confidentiality: the mockup's demo identifiers were real internal names and are replaced everywhere
+  (`isInScope`, `isExternal`, `updateUser`, `applyRoleAssignments`, "new directory APIs",
+  `type User { isExternal: Boolean! }`). New demos (`split-merge`, `feedback-engine`, `n-plus-one`)
+  use only invented generic names.
+- Still open: page title and meta description, the internal-user save log in the cross-org demo
+  (both **[PROPOSED]**), and the copy for case pages drafted in phase 4 (sent for approval before merge).
