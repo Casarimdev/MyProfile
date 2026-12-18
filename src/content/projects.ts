@@ -2,8 +2,6 @@ import type { TechId } from './tech';
 
 /** Agoryn is public in the mockup; flip to false to hide its card (docs/PROMPT.md placeholders). */
 export const SHOW_AGORYN = true as boolean;
-/** Filled in by Lucas; shown as-is until then. */
-export const AGORYN_STACK = '[AGORYN_STACK]';
 
 export const FUTFUTURE = {
   live: 'https://futfuture-demo.onrender.com/',

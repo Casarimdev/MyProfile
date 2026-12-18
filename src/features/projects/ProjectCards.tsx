@@ -1,7 +1,7 @@
 import { Fragment, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card } from '../../components/Card';
-import { AGORYN, AGORYN_STACK, ELOAH } from '../../content/projects';
+import { AGORYN, ELOAH } from '../../content/projects';
 import { cx } from '../../lib/cx';
 import { highlightClass, useHighlight } from '../stack/highlight-context';
 
@@ -94,7 +94,7 @@ export function AgorynCard() {
       eyebrowTone="accent"
       title="Agoryn"
       body={t('projects.agoryn.body')}
-      stackLine={`${AGORYN_STACK} · ${t('projects.agoryn.privateRepo')}`}
+      stackLine={t('projects.agoryn.stackLine')}
       tech={AGORYN.tech}
       media={
         // Private repo, no screenshots: a pipeline sketch of what the platform connects.

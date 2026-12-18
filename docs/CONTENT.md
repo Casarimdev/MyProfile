@@ -12,8 +12,8 @@ English in every language; numbers only from the CV (see `CLAUDE.md`).
 
 ## Meta
 
-- Title: `Lucas Casarim · Software Engineer` **[PROPOSED]**
-- Description: `Full-stack engineer. 3+ years building software in production, 2+ of them at Uber on a multi-tenant platform with 2M+ organizations.` **[PROPOSED]**
+- Title: `Lucas Casarim · Software Engineer`
+- Description: `Full-stack engineer. 3+ years building software in production, 2+ of them at Uber on a multi-tenant platform with 2M+ organizations.`
 - Skip link: `Skip to content`
 
 ## Header
@@ -186,7 +186,7 @@ Demo copy for `split-merge`, `feedback-engine` and `n-plus-one` **[TBD in phase 
 - Eyebrow: `in development · co-founder` (accent)
 - Title: `Agoryn`
 - Body: `One operations platform for a performance-marketing agency with ~70 clients: paid traffic, CRM, messaging automation and finance in one place, built to become SaaS.`
-- Stack line: `[AGORYN_STACK] · private repo` (placeholder shown as `[STACK TBD]` in the mockup)
+- Stack line: `in development · private repo` (approved 2026-12-18; replaces the mockup's `[STACK TBD]`)
 - Pipeline illustration: `Ads → Leads → CRM → WhatsApp → Finance` (CRM highlighted)
 
 ### Archive
@@ -302,5 +302,7 @@ Section heading for screen readers (visually hidden): `How I work`
   (`isInScope`, `isExternal`, `updateUser`, `applyRoleAssignments`, "new directory APIs",
   `type User { isExternal: Boolean! }`). New demos (`split-merge`, `feedback-engine`, `n-plus-one`)
   use only invented generic names.
-- Still open: page title and meta description, the internal-user save log in the cross-org demo
-  (both **[PROPOSED]**), and the copy for case pages drafted in phase 4 (sent for approval before merge).
+- Approved later the same day: page title and meta description, the Agoryn stack line, and the case
+  eyebrow years (01 2026 · 02 2025 · 03 2026 · 04 2026 · 05 2025 · 06 2026 · 07 2025–2026).
+- Still open: the internal-user save log in the cross-org demo (**[PROPOSED]**) and the copy for case
+  pages drafted in phase 4 (sent for approval before merge).

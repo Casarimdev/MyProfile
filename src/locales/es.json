@@ -188,7 +188,7 @@
     "agoryn": {
       "eyebrow": "en desarrollo · cofundador",
       "body": "Una plataforma de operaciones para una agencia de marketing de performance con ~70 clientes: tráfico pago, CRM, automatización de mensajes y finanzas en un solo lugar, pensada para convertirse en SaaS.",
-      "privateRepo": "repositorio privado",
+      "stackLine": "en desarrollo · repositorio privado",
       "pipeline": "Pipeline: anuncios, leads, CRM, WhatsApp, finanzas"
     },
     "archive": {
@@ -304,7 +304,7 @@
     "feedback-engine": {
       "short": "motor de feedback",
       "category": "ownership de punta a punta",
-      "eyebrow": "Uber · Enterprise IAM",
+      "eyebrow": "Uber · Enterprise IAM · 2026",
       "title": "Motor de feedback dentro del flujo: preguntar en el momento justo, nunca dos veces.",
       "lede": "La plataforma de administración no tenía una forma estructurada de escuchar a quienes la usaban. Fui owner de la integración de punta a punta: design doc y ERD, un sistema de disparadores propio de la plataforma, el modelo de analytics y el rollout en las interfaces propia y embebida en iframe. Sumó 2.482 respuestas con 96,3% de satisfacción general y dejó un framework de feedback reutilizable para otros flujos.",
       "facts": {
@@ -334,7 +334,7 @@
     "split-merge": {
       "short": "split & merge",
       "category": "workflows asíncronos",
-      "eyebrow": "Uber · Enterprise IAM",
+      "eyebrow": "Uber · Enterprise IAM · 2025",
       "title": "Split & Merge en la jerarquía de orgs: operaciones largas, resultados predecibles.",
       "lede": "Mover unidades entre jerarquías de organizaciones lleva tiempo y puede fallar a mitad de camino. Para orgs gestionadas por el directorio construí Split y Merge pasando por system design, GraphQL, front-end y workflows asíncronos, con seguimiento de la operación, validación y manejo de errores explícito. Ayudó a desbloquear la migración de flotas del legacy gateway al nuevo directory service y redujo el riesgo operativo.",
       "facts": {
@@ -364,7 +364,7 @@
     "directory-migration": {
       "short": "migración al directorio",
       "category": "operaciones self-service",
-      "eyebrow": "Uber · Enterprise IAM",
+      "eyebrow": "Uber · Enterprise IAM · 2026",
       "title": "Migración legacy → directory en un clic, sin un ingeniero de por medio.",
       "lede": "Migrar una org de flota del legacy gateway al nuevo directory service requería un ingeniero cada vez, y esa brecha generaba ~3 tickets de soporte por semana entre ~170K orgs de flota pendientes de migrar. Construí un flujo self-service para que los equipos de Ops hagan la migración solos, con progreso en tiempo real y manejo de errores.",
       "facts": {
@@ -422,7 +422,7 @@
     "n-plus-one": {
       "short": "fix del N+1",
       "category": "performance",
-      "eyebrow": "Uber · Enterprise IAM",
+      "eyebrow": "Uber · Enterprise IAM · 2025",
       "title": "Eliminando un N+1 en las asignaciones de roles.",
       "lede": "La lista de asignaciones de roles hacía una consulta por fila para traer detalles del rol que la API de la lista ya había devuelto. En orgs con muchas asignaciones, cada página pagaba una llamada extra al backend por fila. Eliminé las solicitudes por fila reutilizando los datos de la respuesta de la lista, lo que redujo las llamadas al backend y aceleró las orgs grandes.",
       "facts": {
@@ -452,7 +452,7 @@
     "e2e-lint": {
       "short": "suite E2E",
       "category": "calidad",
-      "eyebrow": "Uber · Enterprise IAM",
+      "eyebrow": "Uber · Enterprise IAM · 2026",
       "title": "Suite E2E rehecha + deuda de lint en cero.",
       "lede": "La suite end-to-end mezclaba flujos de dos backends de directorio, así que un error rara vez decía qué camino se había roto. Separé los flujos de Playwright por backend y agregué la primera cobertura de Users Management v2 para listado, búsqueda, filtros y paginación. En paralelo eliminé ~184 warnings de lint en dos repositorios y subí la cobertura de tests de 86,87% a 89,70%.",
       "facts": {
@@ -480,7 +480,7 @@
     "users-v2": {
       "short": "users v2",
       "category": "UI de producto",
-      "eyebrow": "Uber · Enterprise IAM",
+      "eyebrow": "Uber · Enterprise IAM · 2025–2026",
       "title": "Gestión de usuarios v2 y una base responsive.",
       "lede": "Contribuí al rediseño de la gestión de usuarios y accesos para negocios con varias unidades: flujos clave de UI, la base responsive del portal y protecciones para orgs gestionadas por el directorio, con avisos y bloqueo de operaciones no soportadas. En el camino corregí casos límite de CSV y de Editar usuario con cobertura de tests, ayudando a que la nueva experiencia llegara a más líneas de negocio.",
       "facts": {

@@ -187,7 +187,7 @@
     "agoryn": {
       "eyebrow": "in development · co-founder",
       "body": "One operations platform for a performance-marketing agency with ~70 clients: paid traffic, CRM, messaging automation and finance in one place, built to become SaaS.",
-      "privateRepo": "private repo",
+      "stackLine": "in development · private repo",
       "pipeline": "Pipeline: ads, leads, CRM, WhatsApp, finance"
     },
     "archive": {
@@ -303,7 +303,7 @@
     "feedback-engine": {
       "short": "feedback engine",
       "category": "end-to-end ownership",
-      "eyebrow": "Uber · Enterprise IAM",
+      "eyebrow": "Uber · Enterprise IAM · 2026",
       "title": "In-workflow feedback engine: ask at the right moment, never twice.",
       "lede": "The admin platform had no structured way to hear from the people using it. I owned the integration end to end: design doc and ERD, a platform-owned trigger system, the analytics model and the rollout across standalone and iframe-embedded surfaces. It collected 2,482 responses at 96.3% overall satisfaction and left a reusable feedback framework for other workflows.",
       "facts": {
@@ -333,7 +333,7 @@
     "split-merge": {
       "short": "split & merge",
       "category": "async workflows",
-      "eyebrow": "Uber · Enterprise IAM",
+      "eyebrow": "Uber · Enterprise IAM · 2025",
       "title": "Org hierarchy Split & Merge: long operations, predictable outcomes.",
       "lede": "Moving units between organization hierarchies takes time and can fail halfway. For directory-managed orgs I built Split and Merge across system design, GraphQL, front end and async workflows, with operation tracking, validation and explicit error handling. It helped unblock the fleet migration from the legacy gateway to the new directory service and reduced operational risk.",
       "facts": {
@@ -363,7 +363,7 @@
     "directory-migration": {
       "short": "directory migration",
       "category": "self-service ops",
-      "eyebrow": "Uber · Enterprise IAM",
+      "eyebrow": "Uber · Enterprise IAM · 2026",
       "title": "One-click legacy → directory migration, no engineer in the loop.",
       "lede": "Moving a fleet organization from the legacy gateway to the new directory service needed an engineer every time, and the gap generated ~3 support tickets a week across ~170K fleet orgs still to migrate. I built a self-service workflow so Ops teams run the migration themselves, with real-time progress and failure handling.",
       "facts": {
@@ -421,7 +421,7 @@
     "n-plus-one": {
       "short": "N+1 fix",
       "category": "performance",
-      "eyebrow": "Uber · Enterprise IAM",
+      "eyebrow": "Uber · Enterprise IAM · 2025",
       "title": "Killing an N+1 in role assignments.",
       "lede": "The role assignments list fired one lookup per row to resolve role details the list API had already returned. For organizations with many role assignments, every page paid one extra backend call per row. I removed the per-row requests by reusing the data from the list response, which cut backend calls and made large orgs more responsive.",
       "facts": {
@@ -451,7 +451,7 @@
     "e2e-lint": {
       "short": "E2E suite",
       "category": "quality",
-      "eyebrow": "Uber · Enterprise IAM",
+      "eyebrow": "Uber · Enterprise IAM · 2026",
       "title": "E2E suite rebuild + lint debt to zero.",
       "lede": "The end-to-end suite mixed flows for two directory backends, so a failure rarely said which path broke. I split the Playwright flows by backend and added the first Users Management v2 coverage for listing, search, filters and pagination. Alongside it I cleared ~184 lint warnings across two repositories and raised test coverage from 86.87% to 89.70%.",
       "facts": {
@@ -479,7 +479,7 @@
     "users-v2": {
       "short": "users v2",
       "category": "product UI",
-      "eyebrow": "Uber · Enterprise IAM",
+      "eyebrow": "Uber · Enterprise IAM · 2025–2026",
       "title": "Users management v2 and a responsive base.",
       "lede": "I contributed to the redesign of user and access management for multi-location businesses: key UI flows, the responsive foundations of the portal and guardrails for directory-managed orgs, with warnings and action gating for unsupported operations. Along the way I fixed CSV and Edit User edge cases with test coverage, helping the new experience reach more business lines.",
       "facts": {
