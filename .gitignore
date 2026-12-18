@@ -36,3 +36,6 @@ desktop.ini
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# local-only notes (never commit)
+CLAUDE.local.md
