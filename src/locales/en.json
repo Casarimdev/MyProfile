@@ -281,5 +281,293 @@
       "sent": "Request sent · status 202",
       "from": "From"
     }
+  },
+  "caseStudy": {
+    "ui": {
+      "back": "back to work",
+      "position": "case {{index}} / {{total}}",
+      "next": "next: {{name}}",
+      "facts": {
+        "role": "my role",
+        "stack": "stack",
+        "target": "target",
+        "rollout": "rollout"
+      },
+      "tryIt": "try it",
+      "decisions": "design decisions",
+      "risk": "risk & rollout",
+      "nextCase": "next case",
+      "snippet": "Illustrative code, written for this page",
+      "breadcrumb": "Case navigation"
+    },
+    "feedback-engine": {
+      "short": "feedback engine",
+      "category": "end-to-end ownership",
+      "eyebrow": "Uber · Enterprise IAM",
+      "title": "In-workflow feedback engine: ask at the right moment, never twice.",
+      "lede": "The admin platform had no structured way to hear from the people using it. I owned the integration end to end: design doc and ERD, a platform-owned trigger system, the analytics model and the rollout across standalone and iframe-embedded surfaces. It collected 2,482 responses at 96.3% overall satisfaction and left a reusable feedback framework for other workflows.",
+      "facts": {
+        "role": "Owner: design doc, ERD, front end, analytics",
+        "stack": "React, TypeScript, feature flags, analytics events, postMessage",
+        "target": "2,482 responses · 96.3% satisfaction",
+        "rollout": "Behind a kill-switch flag, business line by business line"
+      },
+      "decisions": {
+        "d1": {
+          "title": "Trigger after the task, not on page load",
+          "body": "Surveys fire when a key admin task completes (add or edit users, bulk ops, SSO setup, SCIM toggle), so the question is about something the admin just did."
+        },
+        "d2": {
+          "title": "Guardrails belong to the platform",
+          "body": "Session cap, per-module cooldown and new-org exclusion are evaluated in one place, so every surface that embeds the admin platform follows the same rules."
+        },
+        "d3": {
+          "title": "One flag turns it all off",
+          "body": "A single kill switch stops every trigger at once, which made it safe to widen the rollout and to pause it if a release misbehaved."
+        }
+      },
+      "risk": "The survey had to run inside iframe-embedded surfaces as well as the standalone app. Events crossed the frame boundary with postMessage, and every event (open, click, complete, close) carried module, surface and trigger, so the numbers could be compared surface by surface before each expansion.",
+      "demoTitle": "Would the survey open right now?",
+      "demoNote": "Change the context. The engine checks every guardrail on each trigger and only then asks."
+    },
+    "split-merge": {
+      "short": "split & merge",
+      "category": "async workflows",
+      "eyebrow": "Uber · Enterprise IAM",
+      "title": "Org hierarchy Split & Merge: long operations, predictable outcomes.",
+      "lede": "Moving units between organization hierarchies takes time and can fail halfway. For directory-managed orgs I built Split and Merge across system design, GraphQL, front end and async workflows, with operation tracking, validation and explicit error handling. It helped unblock the fleet migration from the legacy gateway to the new directory service and reduced operational risk.",
+      "facts": {
+        "role": "System design, GraphQL, front end",
+        "stack": "React, TypeScript, GraphQL, async workflows",
+        "target": "Unblock the fleet migration",
+        "rollout": "Directory-managed orgs only"
+      },
+      "decisions": {
+        "d1": {
+          "title": "The operation is a resource",
+          "body": "Split and Merge return an operation id right away and the UI polls its status, instead of holding a request open while a long job runs."
+        },
+        "d2": {
+          "title": "Validate before starting",
+          "body": "Checks run before the operation is created, so most mistakes show up as form errors instead of failed jobs."
+        },
+        "d3": {
+          "title": "Failures say what to do next",
+          "body": "Each failure state maps to a message that tells the operator what happened and how to fix it, so a failed run does not turn into a support ticket."
+        }
+      },
+      "risk": "A merge touches users, roles and units in two hierarchies at once. Running it as a tracked operation meant a closed tab or a browser timeout never affected the job, and the same status record served the UI and anyone investigating a run.",
+      "demoTitle": "Merge two orgs. Then make it fail.",
+      "demoNote": "The operation runs in the background; the UI polls its status and shows every state, the failure path included."
+    },
+    "directory-migration": {
+      "short": "directory migration",
+      "category": "self-service ops",
+      "eyebrow": "Uber · Enterprise IAM",
+      "title": "One-click legacy → directory migration, no engineer in the loop.",
+      "lede": "Moving a fleet organization from the legacy gateway to the new directory service needed an engineer every time, and the gap generated ~3 support tickets a week across ~170K fleet orgs still to migrate. I built a self-service workflow so Ops teams run the migration themselves, with real-time progress and failure handling.",
+      "facts": {
+        "role": "Front end + workflow integration",
+        "stack": "React, TypeScript, GraphQL, async workflows",
+        "target": "~3 tickets/week across ~170K orgs",
+        "rollout": "Ops teams, fleet orgs"
+      },
+      "decisions": {
+        "d1": {
+          "title": "Progress the operator can trust",
+          "body": "Each step reports its own status, so Ops can see where a run is instead of watching a spinner."
+        },
+        "d2": {
+          "title": "Failures are explicit",
+          "body": "A failed step stops the run with a message that says what went wrong and whether it is safe to retry."
+        },
+        "d3": {
+          "title": "Where Ops already works",
+          "body": "The flow lives inside the admin platform, so migrating an org is a task the operator finishes, not an escalation."
+        }
+      },
+      "risk": "A migration changes where an organization's users and roles live, so the workflow never hides a failure: every error reaches the operator with enough context to retry or escalate."
+    },
+    "cross-org": {
+      "short": "cross-org access",
+      "category": "authorization design",
+      "eyebrow": "Uber · Enterprise IAM · 2026",
+      "title": "Cross-org unit access: grant a role without owning the user.",
+      "lede": "Over half of one business line runs decentralized: stores live in separate sub-orgs. Sub-org admins couldn't see users attached to sibling units, so root admins and account managers handled routine access requests by hand. I authored the design doc for the admin portal side of the fix.",
+      "facts": {
+        "role": "Design doc author, front end + GraphQL",
+        "stack": "React, TypeScript, GraphQL, Node.js, RPC",
+        "target": "~25 manual escalations / week → 0",
+        "rollout": "Per-integration flag, directory-managed orgs only"
+      },
+      "decisions": {
+        "d1": {
+          "title": "Branch at the resolver, not the UI",
+          "body": "Resolvers call the new directory APIs only for directory-managed orgs with the flag on. Legacy orgs keep the old path untouched, so queries, hooks and containers didn't change."
+        },
+        "d2": {
+          "title": "One field drives all gating",
+          "body": "A single boolean on the user type controls disabled fields, the skipped profile mutation and the scoped role list. Defaults to false on legacy paths."
+        },
+        "d3": {
+          "title": "Partition roles by assignable scope",
+          "body": "Role assignments the admin can't manage are hidden and never sent on submit, so a save can't silently remove access granted elsewhere."
+        }
+      },
+      "risk": "The new backend APIs had to be live, and a column backfill complete, before the portal deployed; otherwise every call would fail with method-not-found. Gating by integration flag and limiting the path to directory-managed orgs kept the blast radius at zero for everyone else, with staging validation before each step.",
+      "demoTitle": "You are Bob, admin of unit OU-2.",
+      "demoNote": "Pick a user. Eve lives inside your unit. Dave lives in OU-3 but holds a role in yours."
+    },
+    "n-plus-one": {
+      "short": "N+1 fix",
+      "category": "performance",
+      "eyebrow": "Uber · Enterprise IAM",
+      "title": "Killing an N+1 in role assignments.",
+      "lede": "The role assignments list fired one lookup per row to resolve role details the list API had already returned. For organizations with many role assignments, every page paid one extra backend call per row. I removed the per-row requests by reusing the data from the list response, which cut backend calls and made large orgs more responsive.",
+      "facts": {
+        "role": "Front end",
+        "stack": "React, TypeScript, GraphQL, RPC",
+        "target": "N requests → 1",
+        "rollout": "Regular release, no API change"
+      },
+      "decisions": {
+        "d1": {
+          "title": "Use what the list already returned",
+          "body": "The list response included the role data each row needed, so the fix was to pass it down instead of fetching it again."
+        },
+        "d2": {
+          "title": "Rows render, they don't fetch",
+          "body": "Rows receive their data from the list, so a row can no longer start a request on its own."
+        },
+        "d3": {
+          "title": "No API change needed",
+          "body": "The data was already in the response, so the fix stayed in the front end and shipped without waiting for a backend release."
+        }
+      },
+      "risk": "Removing requests is low risk, but a row could still render without data if the list ever stopped sending it. Typing the row props from the list response turns that into a compile error instead of an empty cell.",
+      "demoTitle": "Same page, two waterfalls.",
+      "demoNote": "Left: one role lookup per row. Right: the list response already carries what each row needs. Timings are illustrative."
+    },
+    "e2e-lint": {
+      "short": "E2E suite",
+      "category": "quality",
+      "eyebrow": "Uber · Enterprise IAM",
+      "title": "E2E suite rebuild + lint debt to zero.",
+      "lede": "The end-to-end suite mixed flows for two directory backends, so a failure rarely said which path broke. I split the Playwright flows by backend and added the first Users Management v2 coverage for listing, search, filters and pagination. Alongside it I cleared ~184 lint warnings across two repositories and raised test coverage from 86.87% to 89.70%.",
+      "facts": {
+        "role": "Test infrastructure",
+        "stack": "Playwright, Jest, React Testing Library",
+        "target": "~184 warnings → 0 · 86.87% → 89.70%",
+        "rollout": "Incremental PRs next to feature work"
+      },
+      "decisions": {
+        "d1": {
+          "title": "One backend per flow",
+          "body": "Each flow runs against one directory backend, so a red test points at one code path."
+        },
+        "d2": {
+          "title": "Cover what admins open daily",
+          "body": "Listing, search, filters and pagination came first: the screens every admin uses."
+        },
+        "d3": {
+          "title": "Zero warnings, so new ones stand out",
+          "body": "With the backlog cleared, a new lint warning is a signal in review instead of noise."
+        }
+      },
+      "risk": "Restructuring a suite can quietly drop coverage. Flows were split without deleting assertions, and coverage was measured before and after: 86.87% → 89.70%."
+    },
+    "users-v2": {
+      "short": "users v2",
+      "category": "product UI",
+      "eyebrow": "Uber · Enterprise IAM",
+      "title": "Users management v2 and a responsive base.",
+      "lede": "I contributed to the redesign of user and access management for multi-location businesses: key UI flows, the responsive foundations of the portal and guardrails for directory-managed orgs, with warnings and action gating for unsupported operations. Along the way I fixed CSV and Edit User edge cases with test coverage, helping the new experience reach more business lines.",
+      "facts": {
+        "role": "Front end",
+        "stack": "React, TypeScript, RBAC",
+        "target": "New experience on more business lines",
+        "rollout": "Business line by business line"
+      },
+      "decisions": {
+        "d1": {
+          "title": "Gate the action, explain why",
+          "body": "Operations a directory-managed org cannot run stay visible but disabled, with a warning that says why."
+        },
+        "d2": {
+          "title": "Responsive from the base",
+          "body": "Layout foundations went in first, so new screens were responsive by default instead of patched later."
+        },
+        "d3": {
+          "title": "Edge cases get a test",
+          "body": "CSV import and Edit User fixes shipped with tests that reproduce the original bug."
+        }
+      },
+      "risk": "Users management is where admins change access, so regressions are costly. Guardrails and tests went in with the UI changes, not after them."
+    },
+    "demos": {
+      "crossOrg": {
+        "users": "Users",
+        "usersVisible": "users visible in OU-2",
+        "inUnit": "in OU-2",
+        "external": "external · OU-3",
+        "editUser": "edit user",
+        "locked": "personal fields locked",
+        "firstName": "First name",
+        "lastName": "Last name",
+        "roles": "Role assignments you can manage",
+        "editable": "editable",
+        "hidden": "1 assignment outside your scope (OU-3) is hidden and preserved on save."
+      },
+      "splitMerge": {
+        "fail": "Simulate failure",
+        "failHint": "The next run fails while it is running.",
+        "log": "operation log",
+        "errorTitle": "Merge failed. Nothing was moved.",
+        "errorBody": "rj-centro still has an active SSO connection. Disconnect it under Settings → SSO, then run the merge again.",
+        "empty": "Run merge or split to see the operation log."
+      },
+      "feedback": {
+        "context": "Context",
+        "trigger": "Trigger",
+        "surface": "Surface",
+        "triggers": {
+          "addUser": "Add user",
+          "editUser": "Edit user",
+          "bulk": "Bulk import",
+          "sso": "SSO setup",
+          "scim": "SCIM toggle"
+        },
+        "surfaces": {
+          "standalone": "Standalone",
+          "embedded": "Embedded (iframe)"
+        },
+        "answered": "Already answered in this session",
+        "lastSurvey": "Last survey in this module",
+        "daysAgo_one": "{{count}} day ago",
+        "daysAgo_other": "{{count}} days ago",
+        "newOrg": "Org created this week",
+        "killSwitch": "Kill switch on",
+        "open": "Survey opens",
+        "closed": "Survey stays closed",
+        "blockedBy": "Blocked by: {{rule}}",
+        "rules": {
+          "kill_switch": "kill switch",
+          "session_cap": "max 1 survey per session",
+          "cooldown": "90-day cooldown per module",
+          "new_org": "brand-new org"
+        },
+        "events": "analytics events",
+        "noEvents": "No events: nothing is shown, nothing is counted."
+      },
+      "nPlusOne": {
+        "before": "before · 1 + N requests",
+        "after": "after · 1 request",
+        "rows": "Rows on the page",
+        "replay": "Replay",
+        "requests_one": "{{count}} request",
+        "requests_other": "{{count}} requests",
+        "done": "done in ~{{ms}} ms"
+      }
+    }
   }
 }

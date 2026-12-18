@@ -1,13 +1,14 @@
 import { animate } from 'motion/mini';
 import { useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { pageTitleOverride } from '../../lib/page-title';
 import i18n from './i18n';
 import { DEFAULT_LANGUAGE, HTML_LANG, isLanguage, storeLanguage, type Language } from './languages';
 
 /** Writes <html lang>, <title> and the meta description for the active language. */
 export function syncDocument(lang: Language): void {
   document.documentElement.lang = HTML_LANG[lang];
-  document.title = i18n.t('meta.title', { lng: lang });
+  document.title = pageTitleOverride() ?? i18n.t('meta.title', { lng: lang });
   document
     .querySelector('meta[name="description"]')
     ?.setAttribute('content', i18n.t('meta.description', { lng: lang }));

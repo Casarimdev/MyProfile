@@ -177,6 +177,20 @@
   transition: transform 900ms var(--ease-ui) 150ms;
 }
 
+/* N+1 demo: request bars grow along the shared time axis. */
+.waterfall-bar {
+  animation: bar-grow var(--bar-duration, 300ms) linear var(--bar-delay, 0ms) both;
+}
+
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 /* Mobile nav sheet: 200ms fade + 16px slide in from the right, same on the way out. */
 dialog.sheet,
 dialog.sheet::backdrop {
@@ -232,6 +246,11 @@ html:has(dialog.sheet[open]) {
     transition-property: opacity, color, background-color, border-color !important;
     transition-duration: 120ms !important;
     scroll-behavior: auto !important;
+  }
+
+  /* Waterfall bars are drawn complete. */
+  .waterfall-bar {
+    animation: none !important;
   }
 
   /* No pulse, no spotlight. */

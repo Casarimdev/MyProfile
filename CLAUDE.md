@@ -25,7 +25,11 @@ Windows note: Python is `py -3`, not `python`/`python3`.
 ## Workflow
 
 - Branch `redesign-2026`. Small, descriptive commits in English. Push at the end of each phase.
-- Before every commit: `npm run check` passes. Never skip hooks.
+- Before every commit: `npm run check` passes (lint + typecheck + unit). Never skip hooks.
+- Testing budget (Lucas, 2026-12-18): a portfolio, not a product. Keep existing tests; add unit
+  tests only for real logic (i18n fallback, demo state, palette filtering), never for layout or
+  static content. Run `npm run test:e2e` once at the end of each phase. A flaky test gets one fix
+  attempt, otherwise delete it.
 - Work in the phases listed in `docs/PROMPT.md`; stop and show the user at the points it asks for.
 - No new dependency beyond the list in `docs/PROMPT.md` without asking first. No three.js/WebGL.
 - `legacy/` holds the 2023 site. Read-only; it is deleted in phase 9. Its `imagens/` feed the archive previews.

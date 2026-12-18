@@ -14,7 +14,7 @@ import {
   type Layout,
   type NodeKind,
 } from './graph-model';
-import { useGraphOperation } from './useGraphOperation';
+import type { GraphController } from './useGraphOperation';
 
 const TRAVEL = { duration: 0.65, ease: [0.65, 0, 0.35, 1] as const };
 
@@ -35,9 +35,18 @@ const KIND_STYLE: Record<NodeKind, string> = {
  * draw or erase the new edge and walk the status through RUNNING → COMPLETED.
  * SVG + DOM only; keyboard: Tab into the nodes, arrows to move between them.
  */
-export function OrgGraph({ className }: { className?: string }) {
+export function OrgGraph({
+  controller,
+  className,
+  failNext = false,
+}: {
+  controller: GraphController;
+  className?: string;
+  /** Case-study demo: the next run fails. */
+  failNext?: boolean;
+}) {
   const { t } = useTranslation();
-  const { state, status, nextOp, run, busy } = useGraphOperation();
+  const { state, status, nextOp, run, busy } = controller;
   const { layout, phase } = state;
   const titleId = useId();
   const edges = useMemo(() => edgesOf(layout), [layout]);
@@ -93,8 +102,9 @@ export function OrgGraph({ className }: { className?: string }) {
           translate="no"
           className={cx(
             'tabular whitespace-nowrap transition-colors duration-[200ms]',
-            phase === 'running' && 'text-info',
+            (phase === 'running' || phase === 'pending') && 'text-info',
             phase === 'completed' && 'text-accent',
+            phase === 'failed' && 'text-accent-soft-text',
           )}
         >
           {status}
@@ -150,7 +160,9 @@ export function OrgGraph({ className }: { className?: string }) {
         <p className="text-small text-muted">{t('hero.graph.caption')}</p>
         <button
           type="button"
-          onClick={run}
+          onClick={() => {
+            run({ fail: failNext });
+          }}
           aria-disabled={busy}
           translate="no"
           className={cx(

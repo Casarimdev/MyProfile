@@ -259,6 +259,16 @@ transitions ≤ 150ms; the graph jumps to its end state with the status text sti
     no new token.
   - Images: FUTFuture screenshot and Eloah og-image from their public repos, WebP at 1× and 2×
     (srcset); archive previews moved from legacy/imagens to public/images/archive.
+- **Case pages (phase 4):**
+  - One template (02-case-study.png) for all seven cases; the page and each demo are separate
+    chunks loaded on demand. The site header stays above the case breadcrumb bar.
+  - Case H1s use `text-wrap: pretty` so "…grant a role / without owning the user." breaks like
+    the mockup without orphans; section dividers stop at the content edges.
+  - Demos: cross-org (as the mockup), split-merge (OrgGraph + PENDING/RUNNING log, simulated
+    failure rolls the hierarchy back), feedback-engine (eligibility simulator mirroring the
+    guardrails block), n-plus-one (two waterfalls on one time axis, illustrative timings).
+  - Copy for cases other than 04 is drafted from the CV only and needs Lucas's sign-off; their
+    eyebrows omit the year until he confirms it.
 - **Expected skill-checker failures (accepted, by design):** `section-height`, `one-section`,
   `scroll-reveal`, `scroll-linked`, `copy-headings` (the contact H2 is a question, mandated by the
   brief), all-caps label warnings, "Title Case" from the Vercel copy rules (mockup uses sentence case),

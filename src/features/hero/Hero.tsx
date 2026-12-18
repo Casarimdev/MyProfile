@@ -9,6 +9,7 @@ import { EmailChip } from './EmailChip';
 import { HeroSub } from './HeroSub';
 import { OrgGraph } from './OrgGraph';
 import { RoleSwitcher } from './RoleSwitcher';
+import { useGraphOperation } from './useGraphOperation';
 import { useViewAs } from './useViewAs';
 
 /** Hero, 01-main.png (desktop) and 04-mobile.png (phone). */
@@ -17,6 +18,7 @@ export function Hero() {
   const { lang } = useLanguage();
   const { view, setView } = useViewAs();
   const [graphOpen, setGraphOpen] = useState(false);
+  const graph = useGraphOperation();
   const graphId = useId();
 
   return (
@@ -68,7 +70,7 @@ export function Hero() {
       </div>
 
       <div id={graphId} className={cx('min-w-0', graphOpen ? 'block' : 'hidden', 'lg:block')}>
-        <OrgGraph />
+        <OrgGraph controller={graph} />
       </div>
     </section>
   );
