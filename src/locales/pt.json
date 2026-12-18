@@ -39,9 +39,9 @@
       "client": "Cliente"
     },
     "sub": {
-      "recruiter": "Mais de 3 anos construindo software em produção, mais de 2 deles na Uber, em uma plataforma multi-tenant com mais de 2M de organizações. React, TypeScript, Node.js, GraphQL e Python, cuidando de features do design doc ao rollout.",
+      "recruiter": "Mais de 3 anos construindo software em produção, mais de 2 deles na Uber, em uma plataforma multi-tenant com mais de 2M de organizações. React, TypeScript, Node.js, GraphQL e Python, com ownership de features do design doc ao rollout.",
       "recruiterShort": "Mais de 3 anos construindo software em produção, mais de 2 na Uber, em uma plataforma com mais de 2M de organizações. React, TypeScript, Node.js, GraphQL, Python.",
-      "engineer": "React e TypeScript na frente, resolvers GraphQL e integrações RPC por trás, workflows assíncronos com polling de status e testes que barram qualquer merge. Multi-tenant por padrão.",
+      "engineer": "React e TypeScript na frente, resolvers GraphQL e integrações RPC por trás, workflows assíncronos com polling de status e testes que precisam passar antes de cada merge. Multi-tenant por padrão.",
       "client": "Levo produtos do schema ao deploy: apps web e mobile, dashboards, CRMs e automações em Python, com a disciplina de testes e rollout que usei na Uber."
     },
     "cta": {
