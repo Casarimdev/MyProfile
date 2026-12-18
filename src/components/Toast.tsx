@@ -45,8 +45,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         aria-live="polite"
         aria-atomic="true"
         aria-label={t('a11y.notifications')}
-        className="pointer-events-none fixed inset-x-0 z-[60] flex justify-center px-5"
-        style={{ bottom: 'calc(env(safe-area-inset-bottom) + 24px)' }}
+        className="pointer-events-none fixed inset-x-0 z-[60] flex justify-center px-5 [--toast-offset:90px] lg:[--toast-offset:24px]"
+        style={{ bottom: 'calc(env(safe-area-inset-bottom) + var(--toast-offset))' }}
       >
         <AnimatePresence mode="popLayout">
           {toast && (

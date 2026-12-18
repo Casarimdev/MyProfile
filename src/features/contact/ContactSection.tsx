@@ -15,7 +15,7 @@ export function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="container-page grid gap-10 pt-16 pb-24 lg:grid-cols-[minmax(0,1fr)_572px] lg:gap-[68px]"
+      className="container-page grid gap-10 pt-6 pb-16 sm:pt-16 sm:pb-24 lg:grid-cols-[minmax(0,1fr)_572px] lg:gap-[68px]"
     >
       <Reveal className="min-w-0">
         <p className="eyebrow text-accent">{t('sections.contact.eyebrow')}</p>

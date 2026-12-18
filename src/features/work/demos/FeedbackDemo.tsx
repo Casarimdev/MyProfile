@@ -42,7 +42,7 @@ export default function FeedbackDemo() {
   const k = 'caseStudy.demos.feedback';
 
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       <section aria-labelledby="fb-context" className={cx(panel, 'p-5')}>
         <h3 id="fb-context" className="eyebrow font-normal text-dim">
           {t(`${k}.context`)}

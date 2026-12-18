@@ -20,7 +20,7 @@ export function StackSection() {
   };
 
   return (
-    <section id="stack" aria-labelledby="stack-title" className="container-page py-16">
+    <section id="stack" aria-labelledby="stack-title" className="container-page py-6 sm:py-16">
       <Reveal>
         <SectionHeader
           titleId="stack-title"
@@ -42,7 +42,11 @@ export function StackSection() {
           <Reveal as="li" key={group.id} index={i % 3}>
             <Card className="h-full p-6">
               <h3 className="eyebrow font-normal text-dim">{t(`stack.groups.${group.id}`)}</h3>
-              <ul className="mt-4 flex flex-wrap gap-2" translate="no" onMouseLeave={leave}>
+              <ul
+                className="mt-4 flex flex-wrap gap-2 pointer-coarse:gap-y-3"
+                translate="no"
+                onMouseLeave={leave}
+              >
                 {group.tech.map((tech) => (
                   <li key={tech}>
                     <ChipButton

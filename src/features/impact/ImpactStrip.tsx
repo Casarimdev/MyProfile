@@ -21,7 +21,7 @@ export function ImpactStrip() {
   };
 
   return (
-    <section aria-label={t('impact.label')} className="container-page pb-16">
+    <section aria-label={t('impact.label')} className="container-page pb-6 sm:pb-16">
       <dl className="grid grid-cols-2 border-y border-line lg:grid-cols-5">
         {IMPACT.map((entry, i) => (
           <div

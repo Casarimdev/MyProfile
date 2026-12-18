@@ -605,5 +605,8 @@
       "response": "permission granted · opening mail client…",
       "subject": "[Portfolio] sudo hire lucas"
     }
+  },
+  "mobileBar": {
+    "getInTouch": "Get in touch"
   }
 }

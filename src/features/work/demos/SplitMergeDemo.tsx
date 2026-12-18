@@ -18,7 +18,7 @@ export default function SplitMergeDemo() {
   const k = 'caseStudy.demos.splitMerge';
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(0,572px)_minmax(0,1fr)]">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,572px)_minmax(0,1fr)]">
       <OrgGraph controller={controller} failNext={failNext} />
 
       <div className="flex min-w-0 flex-col gap-4">

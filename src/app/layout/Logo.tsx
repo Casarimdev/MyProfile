@@ -6,7 +6,10 @@ import { cx } from '../../lib/cx';
 export function Logo({ showName = true }: { showName?: boolean }) {
   const { t } = useTranslation();
   return (
-    <Link to="/" className="group/logo -m-1.5 flex min-h-11 items-center gap-2.5 rounded-sm p-1.5">
+    <Link
+      to="/"
+      className="group/logo -m-1.5 flex min-h-11 min-w-11 items-center gap-2.5 rounded-sm p-1.5"
+    >
       <span
         aria-hidden="true"
         translate="no"

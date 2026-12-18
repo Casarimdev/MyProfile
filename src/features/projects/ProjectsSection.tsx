@@ -10,7 +10,11 @@ import { AgorynCard, EloahCard } from './ProjectCards';
 export function ProjectsSection() {
   const { t } = useTranslation();
   return (
-    <section id="projects" aria-labelledby="projects-title" className="container-page py-16">
+    <section
+      id="projects"
+      aria-labelledby="projects-title"
+      className="container-page py-6 sm:py-16"
+    >
       <Reveal>
         <SectionHeader
           titleId="projects-title"

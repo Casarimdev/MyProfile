@@ -13,7 +13,7 @@ const USERS: Record<UserId, { first: string; last: string; email: string; extern
 };
 
 const panel = 'flex flex-col rounded-lg border border-line-strong bg-surface';
-const code = 'font-mono text-[12.5px] leading-[2] text-text-2';
+const code = 'overflow-x-auto font-mono text-[12.5px] leading-[2] text-text-2';
 
 /**
  * Cross-org unit access (02-case-study.png). You are Bob, admin of OU-2. Picking a user
@@ -27,7 +27,7 @@ export default function CrossOrgDemo() {
   const k = 'caseStudy.demos.crossOrg';
 
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       <section aria-labelledby="xo-users" className={panel}>
         <h3 id="xo-users" className="eyebrow border-b border-line px-4 py-3.5 font-normal text-dim">
           {t(`${k}.usersVisible`)}

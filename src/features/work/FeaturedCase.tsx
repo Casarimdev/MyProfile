@@ -56,7 +56,7 @@ export function FeaturedCase() {
         </p>
         <Link
           to={`/work/${FEATURED_CASE.slug}`}
-          className="group/link mt-6 inline-flex w-fit items-center gap-1.5 rounded-sm text-[15px] text-accent lg:mt-auto lg:pt-6"
+          className="group/link relative mt-6 inline-flex w-fit items-center gap-1.5 rounded-sm text-[15px] text-accent before:absolute before:inset-x-0 before:-bottom-2.5 before:h-11 before:content-[''] lg:mt-auto lg:pt-6"
         >
           {t('work.featured.read')}
           <ArrowRight

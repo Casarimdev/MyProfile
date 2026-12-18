@@ -8,7 +8,7 @@ const PRINCIPLES = ['doc', 'flag', 'tests', 'measure'] as const;
 export function Principles() {
   const { t } = useTranslation();
   return (
-    <section aria-labelledby="principles-title" className="container-page py-16">
+    <section aria-labelledby="principles-title" className="container-page py-6 sm:py-16">
       <h2 id="principles-title" className="sr-only">
         {t('principles.title')}
       </h2>

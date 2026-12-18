@@ -267,8 +267,19 @@ transitions ≤ 150ms; the graph jumps to its end state with the status text sti
   - Demos: cross-org (as the mockup), split-merge (OrgGraph + PENDING/RUNNING log, simulated
     failure rolls the hierarchy back), feedback-engine (eligibility simulator mirroring the
     guardrails block), n-plus-one (two waterfalls on one time axis, illustrative timings).
-  - Copy for cases other than 04 is drafted from the CV only and needs Lucas's sign-off; their
-    eyebrows omit the year until he confirms it.
+  - Copy for cases other than 04 is drafted from the CV only and needs Lucas's sign-off. Eyebrow
+    years confirmed by Lucas on 2026-12-18.
+- **Mobile pass (phase 6):**
+  - Section padding is 24px under 640px (about 48px between sections, 04-mobile.png shows
+    38 to 53px) and 64px from 640px up.
+  - Sticky bottom bar under 1024px: "Get in touch" + palette button, aligned to the container. It
+    fades out and turns `inert` while the contact section is on screen, so it never covers the
+    form; a spacer keeps the footer clear and toasts sit above it.
+  - Grids without explicit columns are pinned to `grid-cols-1` under `lg`; wide code blocks
+    scroll inside their panel (fixed a 12px horizontal scroll on case pages at 360px).
+  - Touch targets: small visual elements keep their mockup size and extend the hit area to 44px
+    with a pseudo-element; stack chip rows get a 12px gap on coarse pointers so those areas
+    never overlap.
 - **Expected skill-checker failures (accepted, by design):** `section-height`, `one-section`,
   `scroll-reveal`, `scroll-linked`, `copy-headings` (the contact H2 is a question, mandated by the
   brief), all-caps label warnings, "Title Case" from the Vercel copy rules (mockup uses sentence case),

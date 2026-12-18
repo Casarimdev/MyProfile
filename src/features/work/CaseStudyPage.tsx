@@ -110,7 +110,7 @@ function CaseStudy({ slug }: { slug: CaseSlug }) {
       {Demo && (
         <section aria-labelledby="demo-title" className="container-page">
           <div className="border-t border-line py-14 sm:py-16">
-            <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-end lg:gap-16">
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-end lg:gap-16">
               <div>
                 <p className="eyebrow text-accent">{t('caseStudy.ui.tryIt')}</p>
                 <h2
@@ -167,7 +167,7 @@ function CaseStudy({ slug }: { slug: CaseSlug }) {
       </section>
 
       <section aria-labelledby="risk-title" className="container-page">
-        <div className="grid gap-8 border-t border-line pt-14 pb-24 sm:pt-16 lg:grid-cols-2 lg:gap-10">
+        <div className="grid grid-cols-1 gap-8 border-t border-line pt-14 pb-24 sm:pt-16 lg:grid-cols-2 lg:gap-10">
           <div>
             <h2 id="risk-title" className="eyebrow font-normal text-accent">
               {t('caseStudy.ui.risk')}

@@ -17,7 +17,7 @@ export function WorkSection() {
   const hidden = CASES.length - MOBILE_VISIBLE;
 
   return (
-    <section id="work" aria-labelledby="work-title" className="container-page py-16 sm:py-[64px]">
+    <section id="work" aria-labelledby="work-title" className="container-page py-6 sm:py-16">
       <Reveal>
         <SectionHeader
           titleId="work-title"

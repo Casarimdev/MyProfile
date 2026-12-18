@@ -21,7 +21,7 @@ export function ExperienceSection() {
     <section
       id="experience"
       aria-labelledby="experience-title"
-      className="container-page grid gap-10 py-16 lg:grid-cols-[minmax(0,1fr)_572px] lg:gap-[68px]"
+      className="container-page grid gap-10 py-6 sm:py-16 lg:grid-cols-[minmax(0,1fr)_572px] lg:gap-[68px]"
     >
       <Reveal className="min-w-0">
         <p className="eyebrow text-accent">{t('sections.experience.eyebrow')}</p>

@@ -316,6 +316,19 @@ html:has(dialog.palette[open]) {
   color: var(--color-accent);
 }
 
+/* Mobile bottom bar: slides away while the contact section is on screen. */
+.mobile-bar {
+  transition:
+    opacity 200ms var(--ease-ui),
+    transform 200ms var(--ease-ui);
+}
+
+.mobile-bar.is-hidden {
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+}
+
 /*
  * Reduced motion (docs/DESIGN.md §6): nothing travels, only short opacity and colour changes.
  */
