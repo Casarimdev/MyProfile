@@ -6,8 +6,6 @@ Personal site of **Lucas Casarim**, full-stack software engineer. 3+ years build
 
 ![Portfolio preview](docs/preview.png)
 
-> The site is being rebuilt (branch `redesign-2026`). The image above is the approved design; this README already describes the new version.
-
 ## What's inside
 
 - **Selected work at Uber:** case studies on authorization design, async hierarchy operations, self-service migrations, performance and test infrastructure, each with an interactive demo you can play with.
@@ -33,23 +31,31 @@ Built with Claude Code, guided by the project rules in `CLAUDE.md` and the desig
 ```bash
 npm install
 npm run dev        # http://localhost:5173/MyProfile/
-npm run test       # unit tests
-npm run test:e2e   # Playwright smoke + accessibility
-npm run build
+npm run check      # lint + typecheck + unit tests (the commit gate)
+npm run test:e2e   # Playwright smoke + accessibility (builds and previews on :4173)
+npm run build      # dist/
 ```
+
+## Deploy
+
+Every push to `main` runs `.github/workflows/deploy.yml`: `npm run check`, `npm run build`, then
+publishes `dist/` to GitHub Pages. Deep links (`/work/<case>`) work through a `404.html` copy of the
+app, and `/MyProfile/pages/index.html` (the 2023 URL still on old CVs) redirects to the home page.
 
 ## Project structure
 
 ```
 src/
+  app/         router, providers, layout (header, footer, mobile bar)
   features/    hero, work, projects, experience, stack, contact, command-palette, i18n
   components/  shared UI primitives
   content/     typed data for cases, projects, experience and stack
   locales/     en.json, pt.json, es.json
+  styles/      design tokens (tokens.css) and global styles
 docs/
   referencias/paginas/   approved design (desktop, case study, ⌘K, mobile)
   PROMPT.md              build brief
-public/cv/               CV in English and Portuguese
+public/cv/               CV in English, Portuguese and Spanish
 ```
 
 ## Notes
