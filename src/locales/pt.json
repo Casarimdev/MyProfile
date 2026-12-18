@@ -1,0 +1,612 @@
+{
+  "meta": {
+    "title": "Lucas Casarim · Engenheiro de Software",
+    "description": "Engenheiro full stack. Mais de 3 anos construindo software em produção, mais de 2 deles na Uber, em uma plataforma multi-tenant com mais de 2 milhões de organizações."
+  },
+  "a11y": {
+    "skip": "Pular para o conteúdo",
+    "mainNav": "Principal",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "openPalette": "Abrir paleta de comandos",
+    "languageLabel": "Idioma:",
+    "chooseLanguage": "Escolher idioma",
+    "homeSuffix": "início",
+    "notifications": "Notificações"
+  },
+  "languages": {
+    "en": "English",
+    "pt": "Português",
+    "es": "Español"
+  },
+  "nav": {
+    "work": "Trabalhos",
+    "projects": "Projetos",
+    "experience": "Experiência",
+    "stack": "Stack",
+    "contact": "Contato"
+  },
+  "header": {
+    "search": "Buscar"
+  },
+  "hero": {
+    "eyebrow": "Engenheiro de Software · ex-Uber · aberto a oportunidades",
+    "title": "Engenheiro full stack. Entrego produtos de ponta a ponta, do banco de dados à interface.",
+    "viewAs": "Ver como",
+    "roles": {
+      "recruiter": "Recrutador",
+      "engineer": "Engenheiro",
+      "client": "Cliente"
+    },
+    "sub": {
+      "recruiter": "Mais de 3 anos construindo software em produção, mais de 2 deles na Uber, em uma plataforma multi-tenant com mais de 2M de organizações. React, TypeScript, Node.js, GraphQL e Python, com ownership de features do design doc ao rollout.",
+      "recruiterShort": "Mais de 3 anos construindo software em produção, mais de 2 na Uber, em uma plataforma com mais de 2M de organizações. React, TypeScript, Node.js, GraphQL, Python.",
+      "engineer": "React e TypeScript na frente, resolvers GraphQL e integrações RPC por trás, workflows assíncronos com polling de status e testes que precisam passar antes de cada merge. Multi-tenant por padrão.",
+      "client": "Levo produtos do schema ao deploy: apps web e mobile, dashboards, CRMs e automações em Python, com a disciplina de testes e rollout que usei na Uber."
+    },
+    "cta": {
+      "work": "Ver os trabalhos",
+      "cv": "Baixar CV"
+    },
+    "copyEmail": "(copiar endereço de e-mail)",
+    "graph": {
+      "title": "Demo do grafo de organizações",
+      "nodes": "Organizações, unidades e papéis",
+      "caption": "Uma versão de brinquedo das operações de hierarquia que eu entreguei.",
+      "show": "Ver o grafo",
+      "hide": "Esconder o grafo"
+    }
+  },
+  "sections": {
+    "work": {
+      "eyebrow": "01 / trabalhos selecionados · Uber, 2024–2026",
+      "title": "Sistemas de identidade e acesso em que uma permissão errada é um incidente em produção.",
+      "titleShort": "Sistemas de identidade e acesso em que uma permissão errada é um incidente."
+    },
+    "projects": {
+      "eyebrow": "02 / projetos independentes",
+      "title": "Produtos que eu desenho, construo e lanço por conta própria."
+    },
+    "experience": {
+      "eyebrow": "03 / experiência",
+      "title": "Do campo à produção."
+    },
+    "stack": {
+      "eyebrow": "04 / stack",
+      "title": "Ferramentas, por camada."
+    },
+    "contact": {
+      "eyebrow": "05 / contato",
+      "title": "Precisa de um software que não pode errar? Vamos conversar."
+    }
+  },
+  "footer": {
+    "copyright": "© 2026 Lucas Casarim · Taubaté / São Paulo, BR",
+    "builtWith": "React · TypeScript · Vite · Motion · publicado no GitHub Pages",
+    "palette": "aperte {{keys}} para tudo"
+  },
+  "toast": {
+    "copied": "Copiado",
+    "copyFailed": "Não deu para copiar. E-mail: {{email}}"
+  },
+  "notFound": {
+    "eyebrow": "404 · não encontrado",
+    "title": "Esta rota não tem permissão configurada.",
+    "back": "Voltar para o início"
+  },
+  "impact": {
+    "label": "Impacto em números",
+    "orgs": {
+      "caption": "organizações na plataforma multi-tenant em que trabalhei",
+      "short": "organizações na plataforma"
+    },
+    "csat": {
+      "caption": "de satisfação em {{count}} respostas dentro do fluxo",
+      "short": "CSAT, {{count}} respostas"
+    },
+    "prs": {
+      "caption": "pull requests revisados, 3 design docs escritos",
+      "short": "PRs revisados"
+    },
+    "automations": {
+      "caption": "automações em Python rodando em produção",
+      "short": "automações em produção"
+    },
+    "coverage": {
+      "caption": "de cobertura de testes, {{from}} → {{to}}",
+      "short": "cobertura de testes"
+    }
+  },
+  "work": {
+    "note": "Plataformas de IAM e administração usadas por times de Ops e clientes corporativos em delivery, eats, ads, viagens corporativas e frotas. Os diagramas são ilustrativos; os números vêm do meu CV.",
+    "featured": {
+      "tagOwner": "owner · de ponta a ponta",
+      "tagFlow": "ERD → rollout",
+      "title": "Motor de feedback dentro do fluxo",
+      "body": "O primeiro canal de feedback estruturado e em tempo real da plataforma de administração. Escrevi o design doc e construí um sistema de gatilhos da própria plataforma, disparado depois de tarefas-chave do admin (adicionar ou editar usuários, operações em massa, configuração de SSO, ativação do SCIM), tanto na interface própria quanto embarcada em iframe, com analytics por módulo, superfície e gatilho.",
+      "bodyShort": "O primeiro canal de feedback estruturado e em tempo real da plataforma de administração, com regras de elegibilidade e rollback com uma flag.",
+      "responses": "respostas em 4 linhas de negócio",
+      "satisfaction": "de satisfação geral",
+      "read": "Ler o case",
+      "responsesShort": "respostas"
+    },
+    "cases": {
+      "split-merge": {
+        "eyebrow": "workflows assíncronos",
+        "title": "Split & Merge na hierarquia de orgs",
+        "body": "Operações de hierarquia demoradas ficaram previsíveis: resolvers GraphQL, polling do status da operação, validação e estados de falha explícitos. Destravou a migração das frotas para o novo directory service."
+      },
+      "directory-migration": {
+        "eyebrow": "operações self-service",
+        "title": "Migração legacy → directory em um clique",
+        "body": "O time de Ops migra uma org de frota para fora do legacy gateway com progresso ao vivo e tratamento claro de falhas, sem engenheiro no meio. Mirando ~3 tickets/semana entre ~170K orgs não migradas."
+      },
+      "cross-org": {
+        "eyebrow": "design de autorização",
+        "title": "Acesso entre unidades da org",
+        "body": "Escrevi o design doc: admins de sub-orgs encontram usuários de unidades irmãs e atribuem papéis a eles sem editar os dados pessoais. Bloqueio por campo, atribuições de papel filtradas por escopo, rollout em fases. Meta: ~25 escalonamentos/semana."
+      },
+      "n-plus-one": {
+        "eyebrow": "performance",
+        "title": "Eliminando um N+1 nas atribuições de papéis",
+        "body": "Cada linha disparava a própria consulta de papéis. Reaproveitar os dados que a API da lista já devolvia acabou com as RPCs por linha e acelerou orgs com tabelas de papéis grandes."
+      },
+      "e2e-lint": {
+        "eyebrow": "qualidade",
+        "title": "Suíte E2E refeita + dívida de lint zerada",
+        "body": "Separei os fluxos de Playwright por backend de diretório e cobri listagem, busca, filtros e paginação. Zerei ~184 warnings de lint em dois repositórios; cobertura de 86,87% → 89,70%."
+      },
+      "users-v2": {
+        "eyebrow": "UI de produto",
+        "title": "Gestão de usuários v2 e base responsiva",
+        "body": "Fluxos principais de gestão de usuários com várias unidades e RBAC, a primeira base responsiva do portal e proteções (avisos, bloqueio de ações) para orgs gerenciadas pelo diretório."
+      }
+    },
+    "moreCases": "+{{count}} cases",
+    "fewerCases": "Mostrar menos cases"
+  },
+  "projects": {
+    "futfuture": {
+      "tagType": "SaaS · multi-tenant",
+      "tagLive": "demo no ar",
+      "body": "Plataforma de gestão para escolinhas de futebol: turmas, mensalidades, chamada à beira do campo e uma página com a marca da escola para os pais. Desenhada a partir de entrevistas com donos de escolinhas e treinadores.",
+      "bodyShort": "SaaS multi-tenant para escolinhas de futebol. Postgres RLS em todas as tabelas, chamada offline, webhooks idempotentes.",
+      "bullet1": "Isolamento por tenant no Postgres: toda tabela tem Row Level Security e um teste que tenta ler os dados de outra escola",
+      "bullet2": "Fila de chamada offline que sincroniza sem duplicar",
+      "bullet3": "Webhooks de pagamento idempotentes e com assinatura validada",
+      "bullet4": "Importação em massa por planilha com validação linha a linha",
+      "live": "Ver demo",
+      "source": "Código",
+      "alt": "Página inicial do FUTFuture"
+    },
+    "eloah": {
+      "eyebrow": "cliente · site de portfólio",
+      "body": "Portfólio editorial para uma estudante de arquitetura, transformado do PDF dela em um site guiado pelo scroll.",
+      "alt": "Capa do portfólio de arquitetura de Eloah Moreira"
+    },
+    "agoryn": {
+      "eyebrow": "em desenvolvimento · cofundador",
+      "body": "Uma plataforma de operações para uma agência de marketing de performance com ~70 clientes: tráfego pago, CRM, automação de mensagens e financeiro no mesmo lugar, construída para virar SaaS.",
+      "stackLine": "em desenvolvimento · repositório privado",
+      "pipeline": "Pipeline: anúncios, leads, CRM, WhatsApp, financeiro"
+    },
+    "archive": {
+      "label": "arquivo · 2022–2023",
+      "ultra": "Site institucional da Ultra IT",
+      "lumbar": "Método de la Pluma Lumbar · landing page freelance",
+      "clipboard": "Landing page do Clipboard",
+      "calculator": "Calculadora em JavaScript",
+      "opens": "(abre o site de 2023)"
+    }
+  },
+  "experience": {
+    "story": "Dos 11 aos 18 anos joguei futebol de base em nível profissional, em ligas de federação e no Campeonato Paulista. Troquei a chuteira pelo teclado e mantive os hábitos: treinar todo dia, rever o jogo, jogar pelo time.",
+    "education": "Graduação em Análise e Desenvolvimento de Sistemas · Faculdade Impacta, 2025",
+    "now": "hoje",
+    "items": {
+      "alignerr": {
+        "title": "Software Developer, AI Evaluation · Alignerr (contrato)",
+        "body": "Avalio assistentes de código com IA em tarefas reais de software: reviso o código gerado quanto a correção, casos de borda e qualidade dos testes, e escrevo o raciocínio que treina modelos melhores. Em paralelo, construo o FUTFuture e o Agoryn."
+      },
+      "uber": {
+        "title": "Software Engineer · Uber",
+        "body": "Enterprise Identity & Access Management. Orgs, usuários, RBAC, SSO/SCIM, onboarding e acesso em mais de 2M de organizações. React, TypeScript, GraphQL, Node.js."
+      },
+      "uberEats": {
+        "title": "Automation Developer · Uber Eats LatAm",
+        "body": "~40 automações em Python em produção para Merchant Operations: agenda de feriados, configuração de PDV, mudanças de status das lojas, comunicações de ops. Python, pandas, GCP."
+      },
+      "ultra": {
+        "title": "Estagiário de Suporte e Desenvolvimento · Ultra IT",
+        "body": "Automatizei a migração de um cofre de senhas (1 mês → 1 semana), refiz o site da empresa e reduzi o backlog de tickets abertos de 7 para 2 por dia."
+      },
+      "freelance": {
+        "title": "Desenvolvedor web freelance",
+        "body": "Sites e landing pages para negócios locais e produtos digitais."
+      }
+    }
+  },
+  "stack": {
+    "note": "Passe o mouse numa ferramenta para acender os trabalhos que a usaram.",
+    "usedIn_one": "{{tool}} → {{count}} item aceso",
+    "usedIn_other": "{{tool}} → {{count}} itens acesos",
+    "groups": {
+      "frontend": "frontend",
+      "backend": "api e backend",
+      "identity": "identidade e arquitetura",
+      "quality": "qualidade e entrega"
+    }
+  },
+  "principles": {
+    "title": "Como eu trabalho",
+    "doc": {
+      "label": "doc antes do diff",
+      "body": "Escrevo o design doc e o modelo de dados primeiro. Três escritos por mim na Uber, mais um em coautoria."
+    },
+    "flag": {
+      "label": "lançar atrás de uma flag",
+      "body": "Piloto em uma linha de negócio, expansão e rollback a um clique de distância."
+    },
+    "tests": {
+      "label": "teste é a feature",
+      "body": "Testes unitários e E2E vão no mesmo PR, ou o PR não sobe."
+    },
+    "measure": {
+      "label": "medir depois do lançamento",
+      "body": "Instrumentar o fluxo, ler os números e levar o resultado de volta para o roadmap."
+    }
+  },
+  "contact": {
+    "body": "Aberto a vagas de Software Engineer (front-end ou full stack, remoto ou em São Paulo) e a projetos freelance. Respondo em até um dia útil. UTC−3, com folga para sobrepor horário com EUA e Europa.",
+    "cv": "CV",
+    "newTab": "(abre em nova aba)",
+    "form": {
+      "required": "role required",
+      "reason": "Estou entrando em contato sobre",
+      "reasons": {
+        "fulltime": "Uma vaga em tempo integral",
+        "freelance": "Um projeto freelance",
+        "contract": "Um contrato",
+        "other": "Outro assunto"
+      },
+      "email": "Seu e-mail",
+      "emailPlaceholder": "voce@empresa.com",
+      "message": "Mensagem",
+      "messagePlaceholder": "Time, stack, o que vocês estão construindo…",
+      "submit": "Solicitar acesso",
+      "errors": {
+        "email": "Digite um e-mail como nome@empresa.com.",
+        "message": "Escreva uma mensagem curta (pelo menos 10 caracteres)."
+      },
+      "sent": "Pedido enviado · status 202",
+      "from": "De"
+    }
+  },
+  "caseStudy": {
+    "ui": {
+      "back": "voltar aos trabalhos",
+      "position": "case {{index}} / {{total}}",
+      "next": "próximo: {{name}}",
+      "facts": {
+        "role": "meu papel",
+        "stack": "stack",
+        "target": "meta",
+        "rollout": "rollout"
+      },
+      "tryIt": "teste aqui",
+      "decisions": "decisões de design",
+      "risk": "risco e rollout",
+      "nextCase": "próximo case",
+      "snippet": "Código ilustrativo, escrito para esta página",
+      "breadcrumb": "Navegação entre cases"
+    },
+    "feedback-engine": {
+      "short": "motor de feedback",
+      "category": "ownership de ponta a ponta",
+      "eyebrow": "Uber · Enterprise IAM · 2026",
+      "title": "Motor de feedback dentro do fluxo: perguntar na hora certa, nunca duas vezes.",
+      "lede": "O feedback dos admins ficava espalhado entre account managers, ops e canais improvisados, era lento e impossível de ligar a um fluxo específico. Fui owner da integração de ponta a ponta: design doc e ERD, um sistema de gatilhos da própria plataforma, o modelo de analytics e o rollout nas interfaces própria e embarcada em iframe. Logo depois da tarefa, o admin deixa um polegar para cima ou para baixo e, se quiser, um texto livre. Foram 2.482 respostas com 96,3% de satisfação geral, e ficou um framework de feedback reutilizável para outros fluxos.",
+      "facts": {
+        "role": "Owner: design doc, ERD, front-end, analytics",
+        "stack": "React, TypeScript, feature flags, eventos de analytics, postMessage",
+        "target": "2.482 respostas · 96,3% de satisfação",
+        "rollout": "Piloto em uma linha de negócio, depois uma segunda, cada uma atrás de uma flag"
+      },
+      "decisions": {
+        "d1": {
+          "title": "Disparar depois da tarefa, não ao abrir a página",
+          "body": "A pesquisa aparece quando uma tarefa-chave do admin termina (adicionar ou editar usuários, operações em massa, configuração de SSO, ativação do SCIM), então a pergunta é sobre algo que o admin acabou de fazer."
+        },
+        "d2": {
+          "title": "As regras pertencem à plataforma",
+          "body": "Limite por sessão, intervalo por módulo e exclusão de orgs novas são avaliados em um só lugar, então toda interface que embarca a plataforma segue as mesmas regras."
+        },
+        "d3": {
+          "title": "Uma flag desliga tudo",
+          "body": "Um único kill switch para todos os gatilhos de uma vez, o que deixou seguro ampliar o rollout e pausá-lo se uma versão se comportasse mal. Novas tarefas de admin se conectam ao mesmo gatilho com pouco trabalho."
+        }
+      },
+      "risk": "A pesquisa precisava funcionar dentro de interfaces embarcadas em iframe, além do app próprio. Os eventos atravessavam o iframe via postMessage, e cada evento (open, click, complete, close) levava módulo, superfície e gatilho, para comparar os números superfície por superfície antes de cada expansão.",
+      "demoTitle": "A pesquisa abriria agora?",
+      "demoNote": "Mude o contexto. O motor confere todas as regras a cada gatilho e só então pergunta."
+    },
+    "split-merge": {
+      "short": "split & merge",
+      "category": "workflows assíncronos",
+      "eyebrow": "Uber · Enterprise IAM · 2025",
+      "title": "Split & Merge na hierarquia de orgs: operações longas, resultados previsíveis.",
+      "lede": "Mover unidades entre hierarquias de organizações leva tempo e pode falhar no meio. Para orgs gerenciadas pelo diretório, construí Split e Merge passando por system design, GraphQL, front-end e workflows assíncronos, com acompanhamento da operação, validação e tratamento de erro explícito. Isso ajudou a destravar a migração das frotas do legacy gateway para o novo directory service e reduziu o risco operacional.",
+      "facts": {
+        "role": "System design, GraphQL, front-end",
+        "stack": "React, TypeScript, GraphQL, workflows assíncronos",
+        "target": "Destravar a migração das frotas",
+        "rollout": "Só orgs gerenciadas pelo diretório"
+      },
+      "decisions": {
+        "d1": {
+          "title": "A operação é um recurso",
+          "body": "Split e Merge devolvem um id de operação na hora e a UI faz polling do status, em vez de segurar uma requisição aberta durante um job longo."
+        },
+        "d2": {
+          "title": "Validar antes de começar",
+          "body": "As verificações rodam antes de a operação ser criada, então a maioria dos erros aparece como erro de formulário, não como job com falha."
+        },
+        "d3": {
+          "title": "A falha diz o que fazer",
+          "body": "Cada estado de falha vira uma mensagem que explica o que aconteceu e como resolver, para que uma execução com erro não vire ticket de suporte."
+        }
+      },
+      "risk": "Um merge mexe em usuários, papéis e unidades de duas hierarquias ao mesmo tempo. Rodar como operação acompanhada fez com que fechar a aba ou um timeout do navegador nunca afetasse o job, e o mesmo registro de status servia à UI e a quem investigasse uma execução.",
+      "demoTitle": "Junte duas orgs. Depois faça dar erro.",
+      "demoNote": "A operação roda em segundo plano; a UI faz polling do status e mostra cada estado, inclusive o caminho de falha."
+    },
+    "directory-migration": {
+      "short": "migração para o diretório",
+      "category": "operações self-service",
+      "eyebrow": "Uber · Enterprise IAM · 2026",
+      "title": "Migração legacy → directory em um clique, sem engenheiro no meio.",
+      "lede": "Migrar uma org de frota do legacy gateway para o novo directory service exigia um engenheiro toda vez, e essa lacuna gerava ~3 tickets de suporte por semana entre ~170K orgs de frota ainda por migrar. Construí o lado voltado para Ops: uma migração em um clique na página da hierarquia, que inicia o workflow, mostra o progresso em tempo real de um job longo e informa sucesso ou falha com clareza.",
+      "facts": {
+        "role": "Front-end + integração do fluxo",
+        "stack": "React, TypeScript, GraphQL, workflows assíncronos",
+        "target": "~3 tickets/semana → 0 · ~170K orgs a migrar",
+        "rollout": "Times de Ops, orgs de frota"
+      },
+      "decisions": {
+        "d1": {
+          "title": "Progresso em que o operador confia",
+          "body": "O job longo continua visível com progresso em tempo real, então Ops nunca precisa adivinhar se ele ainda está rodando."
+        },
+        "d2": {
+          "title": "Falhas explícitas",
+          "body": "Uma etapa com falha para a execução com uma mensagem que diz o que deu errado e se é seguro tentar de novo."
+        },
+        "d3": {
+          "title": "Merge que falha aponta a solução",
+          "body": "Quando Ops tentava fazer merge de uma org legada em uma hierarquia já migrada e falhava, a UI agora diz para migrar a org primeiro, em vez de um beco sem saída."
+        }
+      },
+      "risk": "Uma migração muda onde ficam os usuários e papéis de uma organização, então o fluxo nunca esconde uma falha: todo erro chega ao operador com contexto para tentar de novo ou escalar."
+    },
+    "cross-org": {
+      "short": "acesso entre unidades",
+      "category": "design de autorização",
+      "eyebrow": "Uber · Enterprise IAM · 2026",
+      "title": "Acesso entre unidades da org: atribuir um papel sem ser dono do usuário.",
+      "lede": "Mais da metade de uma linha de negócio funciona de forma descentralizada: as lojas ficam em sub-orgs separadas. Admins de sub-org não viam usuários ligados a unidades irmãs, então admins da raiz e gerentes de conta tratavam pedidos de acesso rotineiros à mão. Escrevi o design doc do lado do portal de administração para resolver isso.",
+      "facts": {
+        "role": "Autor do design doc, front-end + GraphQL",
+        "stack": "React, TypeScript, GraphQL, Node.js, RPC",
+        "target": "~25 escalonamentos manuais/semana → 0",
+        "rollout": "Flag por integração, só orgs gerenciadas pelo diretório"
+      },
+      "decisions": {
+        "d1": {
+          "title": "Decidir no resolver, não na UI",
+          "body": "Os resolvers chamam as novas APIs do diretório só para orgs gerenciadas pelo diretório com a flag ligada. Orgs legadas seguem o caminho antigo intocado, então queries, hooks e containers não mudaram."
+        },
+        "d2": {
+          "title": "Um campo controla todo o bloqueio",
+          "body": "Um único booleano no tipo de usuário controla os campos desabilitados, a mutation de perfil ignorada e a lista de papéis por escopo. Vale false nos caminhos legados."
+        },
+        "d3": {
+          "title": "Separar papéis pelo escopo atribuível",
+          "body": "Atribuições que o admin não pode gerenciar ficam ocultas e nunca são enviadas no submit, então salvar não remove em silêncio um acesso concedido em outro lugar."
+        }
+      },
+      "risk": "As novas APIs do backend precisavam estar no ar, e um backfill de coluna concluído, antes do deploy do portal; senão toda chamada falharia com method-not-found. Controlar por flag de integração e limitar o caminho às orgs gerenciadas pelo diretório manteve o impacto zero para todo o resto, com validação em staging antes de cada etapa.",
+      "demoTitle": "Você é o Bob, admin da unidade OU-2.",
+      "demoNote": "Escolha um usuário. A Eve está na sua unidade. O Dave está na OU-3, mas tem um papel na sua."
+    },
+    "n-plus-one": {
+      "short": "correção do N+1",
+      "category": "performance",
+      "eyebrow": "Uber · Enterprise IAM · 2025",
+      "title": "Eliminando um N+1 nas atribuições de papéis.",
+      "lede": "A lista de atribuições de papéis fazia uma consulta por linha para buscar detalhes do papel que a API da lista já tinha devolvido. Em orgs com muitas atribuições, cada página pagava uma chamada extra ao backend por linha. Removi as requisições por linha reaproveitando os dados da resposta da lista, o que cortou chamadas ao backend e deixou as orgs grandes mais rápidas.",
+      "facts": {
+        "role": "Front-end",
+        "stack": "React, TypeScript, GraphQL, RPC",
+        "target": "N requisições → 1",
+        "rollout": "Release normal, sem mudança de API"
+      },
+      "decisions": {
+        "d1": {
+          "title": "Usar o que a lista já devolveu",
+          "body": "A resposta da lista já trazia os dados de papel de cada linha, então a correção foi repassá-los em vez de buscar de novo."
+        },
+        "d2": {
+          "title": "Linhas renderizam, não buscam",
+          "body": "As linhas recebem os dados da lista, então uma linha não consegue mais iniciar uma requisição sozinha."
+        },
+        "d3": {
+          "title": "Sem mudança de API",
+          "body": "Os dados já estavam na resposta, então a correção ficou no front-end e foi ao ar sem esperar uma release de backend."
+        }
+      },
+      "risk": "Baixo risco por desenho: a tela mostrava os mesmos dados de antes, só mudou a origem. Orgs com tabelas de roles grandes tiveram o maior ganho.",
+      "demoTitle": "Mesma página, duas cascatas.",
+      "demoNote": "À esquerda: uma consulta de papel por linha. À direita: a resposta da lista já traz o que cada linha precisa. Tempos ilustrativos."
+    },
+    "e2e-lint": {
+      "short": "suíte E2E",
+      "category": "qualidade",
+      "eyebrow": "Uber · Enterprise IAM · 2026",
+      "title": "Suíte E2E refeita + dívida de lint zerada.",
+      "lede": "A suíte end-to-end misturava fluxos de dois backends de diretório, então uma falha raramente dizia qual caminho tinha quebrado. Separei os fluxos de Playwright por backend e criei a primeira cobertura do Users Management v2 para listagem, busca, filtros e paginação. Junto, zerei ~184 warnings de lint em dois repositórios e subi a cobertura de testes de 86,87% para 89,70%.",
+      "facts": {
+        "role": "Infraestrutura de testes",
+        "stack": "Playwright, Jest, React Testing Library",
+        "target": "~184 warnings → 0 · 86,87% → 89,70%",
+        "rollout": "PRs incrementais junto com as features"
+      },
+      "decisions": {
+        "d1": {
+          "title": "Um backend por fluxo",
+          "body": "Cada fluxo roda contra um backend de diretório, então um teste vermelho aponta para um caminho de código."
+        },
+        "d2": {
+          "title": "Cobrir o que o admin abre todo dia",
+          "body": "Listagem, busca, filtros e paginação vieram primeiro: as telas que todo admin usa."
+        },
+        "d3": {
+          "title": "Zero warnings, para os novos aparecerem",
+          "body": "Com o backlog zerado, um warning novo de lint vira sinal no review em vez de ruído."
+        }
+      },
+      "risk": "Reestruturar uma suíte pode derrubar cobertura sem ninguém notar. Os fluxos foram separados sem apagar asserções, e a cobertura foi medida antes e depois: 86,87% → 89,70%."
+    },
+    "users-v2": {
+      "short": "users v2",
+      "category": "UI de produto",
+      "eyebrow": "Uber · Enterprise IAM · 2025–2026",
+      "title": "Gestão de usuários v2 e uma base responsiva.",
+      "lede": "Contribuí para o redesenho da gestão de usuários e acessos para negócios com várias unidades: fluxos principais de UI, a base responsiva do portal e proteções para orgs gerenciadas pelo diretório, com avisos e bloqueio de ações não suportadas. No caminho, corrigi dois casos de borda: um upload de CSV só com cabeçalhos, que dizia 'No issues found', agora explica que o arquivo está vazio, e um campo de escopo em Editar usuário não pisca mais enquanto os escopos carregam. Os dois foram ao ar com testes unitários.",
+      "facts": {
+        "role": "Front-end",
+        "stack": "React, TypeScript, RBAC",
+        "target": "Nova experiência em mais linhas de negócio",
+        "rollout": "Linha de negócio por linha de negócio"
+      },
+      "decisions": {
+        "d1": {
+          "title": "Bloquear a ação e explicar por quê",
+          "body": "Em orgs gerenciadas pelo diretório, ações como adicionar memberships continuam visíveis, mas desabilitadas, com uma mensagem e um banner que dizem onde a mudança precisa acontecer."
+        },
+        "d2": {
+          "title": "Responsivo desde a base",
+          "body": "O portal não tinha nenhum fluxo responsivo de ponta a ponta. Construí a base a partir das specs de design, como um padrão reutilizável que as páginas novas adotam."
+        },
+        "d3": {
+          "title": "Caso de borda ganha teste",
+          "body": "As correções do CSV vazio e do campo de escopo que piscava vieram cada uma com um teste unitário, e a correção do campo manteve funcionando a navegação de escopos entre várias unidades."
+        }
+      },
+      "risk": "A gestão de usuários é onde os admins mudam acessos, então regressões custam caro. Proteções e testes entraram junto com as mudanças de UI, não depois."
+    },
+    "demos": {
+      "crossOrg": {
+        "users": "Usuários",
+        "usersVisible": "usuários visíveis na OU-2",
+        "inUnit": "na OU-2",
+        "external": "externo · OU-3",
+        "editUser": "editar usuário",
+        "locked": "dados pessoais bloqueados",
+        "firstName": "Nome",
+        "lastName": "Sobrenome",
+        "roles": "Atribuições de papel que você gerencia",
+        "editable": "editável",
+        "hidden": "1 atribuição fora do seu escopo (OU-3) fica oculta e é preservada ao salvar."
+      },
+      "splitMerge": {
+        "fail": "Simular falha",
+        "failHint": "A próxima execução falha enquanto roda.",
+        "log": "log da operação",
+        "errorTitle": "O merge falhou. Nada foi movido.",
+        "errorBody": "rj-centro ainda tem uma conexão SSO ativa. Desconecte em Configurações → SSO e rode o merge de novo.",
+        "empty": "Rode merge ou split para ver o log da operação."
+      },
+      "feedback": {
+        "context": "Contexto",
+        "trigger": "Gatilho",
+        "surface": "Superfície",
+        "triggers": {
+          "addUser": "Adicionar usuário",
+          "editUser": "Editar usuário",
+          "bulk": "Importação em massa",
+          "sso": "Configuração de SSO",
+          "scim": "Ativação do SCIM"
+        },
+        "surfaces": {
+          "standalone": "App próprio",
+          "embedded": "Embarcado (iframe)"
+        },
+        "answered": "Já respondeu nesta sessão",
+        "lastSurvey": "Última pesquisa neste módulo",
+        "daysAgo_one": "há {{count}} dia",
+        "daysAgo_other": "há {{count}} dias",
+        "newOrg": "Org criada esta semana",
+        "killSwitch": "Kill switch ligado",
+        "open": "A pesquisa abre",
+        "closed": "A pesquisa não abre",
+        "blockedBy": "Bloqueada por: {{rule}}",
+        "rules": {
+          "kill_switch": "kill switch",
+          "session_cap": "no máximo 1 pesquisa por sessão",
+          "cooldown": "intervalo de 90 dias por módulo",
+          "new_org": "org recém-criada"
+        },
+        "events": "eventos de analytics",
+        "noEvents": "Nenhum evento: nada aparece, nada é contado."
+      },
+      "nPlusOne": {
+        "before": "antes · 1 + N requisições",
+        "after": "depois · 1 requisição",
+        "rows": "Linhas na página",
+        "replay": "Repetir",
+        "requests_one": "{{count}} requisição",
+        "requests_other": "{{count}} requisições",
+        "done": "pronto em ~{{ms}} ms"
+      }
+    }
+  },
+  "palette": {
+    "label": "Paleta de comandos",
+    "placeholder": "Digite um comando ou busque…",
+    "close": "Fechar",
+    "groups": {
+      "navigate": "Navegar",
+      "actions": "Ações",
+      "elsewhere": "Links externos"
+    },
+    "nav": {
+      "work": "Trabalhos selecionados",
+      "projects": "Projetos independentes",
+      "experience": "Experiência",
+      "stack": "Stack",
+      "contact": "Contato"
+    },
+    "case": "Case: {{title}}",
+    "project": "Projeto: {{title}}",
+    "copyEmail": "Copiar endereço de e-mail",
+    "cv": {
+      "en": "Download CV (English)",
+      "pt": "Baixar CV (Português)",
+      "es": "Descargar CV (Español)"
+    },
+    "language": "Trocar idioma: {{language}}",
+    "view": "Ver como: {{role}}",
+    "hint": "↑↓ navegar · ↵ executar",
+    "count_one": "{{count}} comando",
+    "count_other": "{{count}} comandos",
+    "empty": "Nenhum comando corresponde a \"{{query}}\".",
+    "sudo": {
+      "command": "sudo hire lucas",
+      "response": "permission granted · opening mail client…",
+      "subject": "[Portfolio] sudo hire lucas"
+    }
+  },
+  "mobileBar": {
+    "getInTouch": "Fale comigo"
+  }
+}

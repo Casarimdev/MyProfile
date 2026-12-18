@@ -1,0 +1,367 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior: none;
+    }
+  }
+
+  body {
+    min-height: 100svh;
+    /* No background here: <html> paints it, so the z-index:-1 spotlight shows through. */
+    overflow-x: clip;
+  }
+
+  /* Headings balance (Lucas, phase 3 review: no orphan last lines, even where the mockup
+     has them). On phones the H1 wraps greedily (04-mobile.png). */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  @media (max-width: 639px) {
+    h1 {
+      text-wrap: pretty;
+    }
+  }
+
+  /* Body text: no one-word last lines (case facts are <dd>, lists are <li>). */
+  p,
+  dd,
+  li,
+  figcaption,
+  blockquote {
+    text-wrap: pretty;
+  }
+
+  a,
+  button,
+  [role='button'],
+  input,
+  select,
+  textarea,
+  label {
+    touch-action: manipulation;
+  }
+
+  /* Anchored sections clear the sticky header */
+  [id] {
+    scroll-margin-top: calc(var(--header-h) + 16px);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-accent-soft);
+    color: var(--color-accent-soft-text);
+  }
+
+  /* Native selects in Windows dark mode */
+  select,
+  option {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+}
+
+@layer utilities {
+  /* 1200px of content (01-main.png: edges at x=120 on a 1440 screen) + side padding. */
+  .container-page {
+    width: 100%;
+    max-width: calc(1200px + 2 * 40px);
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 40px;
+    }
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    line-height: var(--text-meta--line-height);
+    letter-spacing: var(--text-meta--letter-spacing);
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Cursor spotlight (docs/PROMPT.md): accent at 7% on the bare page background. */
+.spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    560px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgb(255 159 69 / 0.07),
+    transparent 70%
+  );
+  transition: opacity 400ms var(--ease-ui);
+}
+
+.spotlight[data-active] {
+  opacity: 1;
+}
+
+/* "open to work" status dot: a still dot with a ring that grows and fades (2.4s). */
+.pulse-dot {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 9999px;
+  background: var(--color-accent);
+}
+
+.pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-accent);
+  animation: pulse-ring 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* Scroll reveal (components/Reveal.tsx): fade + 12px, once, staggered by --reveal-delay. */
+[data-reveal='hidden'] {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+[data-reveal='shown'] {
+  transition:
+    opacity 450ms var(--ease-ui) var(--reveal-delay, 0ms),
+    transform 450ms var(--ease-ui) var(--reveal-delay, 0ms);
+}
+
+/* Satisfaction bar: fills when it enters the viewport. */
+.fill-bar[data-fill='hidden'] {
+  transform: scaleX(0);
+}
+
+.fill-bar[data-fill='shown'] {
+  transition: transform 900ms var(--ease-ui) 150ms;
+}
+
+/* N+1 demo: request bars grow along the shared time axis. */
+.waterfall-bar {
+  animation: bar-grow var(--bar-duration, 300ms) linear var(--bar-delay, 0ms) both;
+}
+
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Mobile nav sheet: 200ms fade + 16px slide in from the right, same on the way out. */
+dialog.sheet,
+dialog.sheet::backdrop {
+  transition:
+    opacity 200ms var(--ease-ui),
+    transform 200ms var(--ease-ui),
+    overlay 200ms allow-discrete,
+    display 200ms allow-discrete;
+}
+
+dialog.sheet {
+  opacity: 0;
+  transform: translateX(16px);
+}
+
+dialog.sheet::backdrop {
+  opacity: 0;
+}
+
+dialog.sheet[open] {
+  opacity: 1;
+  transform: none;
+}
+
+dialog.sheet[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog.sheet[open] {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+
+  dialog.sheet[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+html:has(dialog.sheet[open]) {
+  overflow: hidden;
+}
+
+/* ⌘K palette (03-command-palette.png): 160ms fade + 6px drop, soft shadow (DESIGN.md §3). */
+dialog.palette,
+dialog.palette::backdrop {
+  transition:
+    opacity 160ms var(--ease-ui),
+    transform 160ms var(--ease-ui),
+    overlay 160ms allow-discrete,
+    display 160ms allow-discrete;
+}
+
+dialog.palette {
+  opacity: 0;
+  transform: translateY(-6px);
+  box-shadow: 0 24px 80px -12px color-mix(in oklab, black 70%, transparent);
+}
+
+dialog.palette::backdrop {
+  opacity: 0;
+}
+
+dialog.palette[open] {
+  opacity: 1;
+  transform: none;
+}
+
+dialog.palette[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog.palette[open] {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  dialog.palette[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+html:has(dialog.palette[open]) {
+  overflow: hidden;
+}
+
+.palette-group [cmdk-group-heading] {
+  padding: 14px 10px 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-dim);
+}
+
+.palette-item {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  border-radius: var(--radius-md);
+  padding-inline: 10px;
+  font-size: 15px;
+  color: var(--color-text);
+  cursor: pointer;
+  user-select: none;
+}
+
+.palette-item[data-selected='true'] {
+  background: var(--color-surface-hover);
+}
+
+.palette-glyph {
+  width: 28px;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-dim);
+}
+
+.palette-item[data-selected='true'] .palette-glyph {
+  color: var(--color-accent);
+}
+
+/* Mobile bottom bar: slides away while the contact section is on screen. */
+.mobile-bar {
+  transition:
+    opacity 200ms var(--ease-ui),
+    transform 200ms var(--ease-ui);
+}
+
+.mobile-bar.is-hidden {
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+}
+
+/*
+ * Reduced motion (docs/DESIGN.md §6): nothing travels, only short opacity and colour changes.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-property: opacity, color, background-color, border-color !important;
+    transition-duration: 120ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Waterfall bars are drawn complete. */
+  .waterfall-bar {
+    animation: none !important;
+  }
+
+  /* No pulse, no spotlight. */
+  .pulse-dot::after,
+  .spotlight {
+    display: none;
+  }
+
+  /* The sheet appears and leaves at once. */
+  dialog.sheet,
+  dialog.sheet::backdrop {
+    transition: none !important;
+  }
+}

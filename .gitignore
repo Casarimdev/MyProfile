@@ -1,0 +1,44 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# tests
+coverage/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# tooling caches
+.vite/
+.eslintcache
+.taste-skill/
+shots/
+
+# env and local settings
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# local-only notes (never commit)
+CLAUDE.local.md
+
+# impeccable local state (live server, critique snapshots)
+.impeccable/
