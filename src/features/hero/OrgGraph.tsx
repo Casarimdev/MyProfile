@@ -239,7 +239,7 @@ function Node({ node, layout, tabbable, onFocus, buttonRef }: NodeProps) {
           fontSize: `max(11px, ${cq(11.5)})`,
         }}
       >
-        <span className="@max-[30rem]:sr-only">{kind}:&nbsp;</span>
+        <span className="@max-[34rem]:sr-only">{kind}:&nbsp;</span>
         {node.name}
       </button>
       <span

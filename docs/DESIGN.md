@@ -237,10 +237,12 @@ transitions ≤ 150ms; the graph jumps to its end state with the status text sti
   - The three "View as" sub-lines share one grid cell, so switching never moves the CTAs. On
     phones this leaves ~30px more space under the default (recruiter) line than 04-mobile.png;
     stability won over the extra gap.
-  - The graph's four units are spaced evenly (126 canvas units) instead of 120/130, so labels at
-    the 11px floor never touch at 360px; nodes move at most 8px from the mockup at desktop.
+  - The graph's units are spaced by label width (x 88 / 220 / 355.5 / 487.5): every pair of full
+    labels keeps a 14-unit gap, ≥11px from 1024 to 1440px; nodes move ≤12 units from the mockup.
   - Below 1024px the graph sits behind a "See the graph" toggle; the panel switches to a compact
-    look (no `unit:`/`org:` prefixes) under 480px of panel width.
+    look (no `unit:`/`org:` prefixes) under 34rem (544px) of panel width, where the 11px font
+    floor would otherwise make full labels collide.
+  - Between 1024 and 1279px the hero H1 scales with its column (44–60px), so PT/ES stay at 5 lines.
   - The sub-line crossfade is CSS (opacity + visibility), not AnimatePresence: it needs no JS
     motion features and keeps hidden lines out of the accessibility tree.
 - **Home sections decisions (phase 3):**

@@ -1,11 +1,14 @@
 import { expect, test, type Page } from '@playwright/test';
 
-/** Scrolls the whole page in steps so every reveal and counter gets its turn. */
+/**
+ * Scrolls the whole page in steps so every reveal and counter gets its turn. Steps are slow
+ * enough for IntersectionObserver to fire even on a loaded CI machine.
+ */
 async function scrollThrough(page: Page) {
   await page.evaluate(async () => {
     for (let y = 0; y <= document.documentElement.scrollHeight; y += 400) {
       window.scrollTo(0, y);
-      await new Promise((r) => setTimeout(r, 80));
+      await new Promise((r) => setTimeout(r, 150));
     }
   });
   await page.waitForTimeout(1300);
@@ -14,8 +17,7 @@ async function scrollThrough(page: Page) {
 test('every reveal ends fully visible and counters land on the final figures', async ({ page }) => {
   await page.goto('./');
   await scrollThrough(page);
-  const hidden = await page.locator('[data-reveal="hidden"]').count();
-  expect(hidden).toBe(0);
+  await expect(page.locator('[data-reveal="hidden"]')).toHaveCount(0);
   const opacities = await page
     .locator('[data-reveal="shown"]')
     .evaluateAll((els) => els.map((el) => getComputedStyle(el).opacity));

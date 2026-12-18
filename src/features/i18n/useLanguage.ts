@@ -1,17 +1,17 @@
 import { animate } from 'motion/mini';
 import { useCallback, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { pageTitleOverride } from '../../lib/page-title';
+import { setDefaultMeta } from '../../lib/page-meta';
 import i18n from './i18n';
 import { DEFAULT_LANGUAGE, HTML_LANG, isLanguage, storeLanguage, type Language } from './languages';
 
-/** Writes <html lang>, <title> and the meta description for the active language. */
+/** Writes <html lang> and the site-wide title/description (a page's own metadata wins). */
 export function syncDocument(lang: Language): void {
   document.documentElement.lang = HTML_LANG[lang];
-  document.title = pageTitleOverride() ?? i18n.t('meta.title', { lng: lang });
-  document
-    .querySelector('meta[name="description"]')
-    ?.setAttribute('content', i18n.t('meta.description', { lng: lang }));
+  setDefaultMeta({
+    title: i18n.t('meta.title', { lng: lang }),
+    description: i18n.t('meta.description', { lng: lang }),
+  });
 }
 
 function prefersReducedMotion(): boolean {
