@@ -70,6 +70,7 @@ export function FeaturedCase() {
       <div className="hidden min-w-0 flex-col gap-3 sm:flex">
         {/* Illustrative pseudo-code: the eligibility rules, not production code. */}
         <pre
+          tabIndex={0}
           translate="no"
           className="hidden overflow-x-auto rounded-md border border-line bg-bg px-5 py-4 font-mono text-[12.5px] leading-[2.2] text-text-2 sm:block"
         >

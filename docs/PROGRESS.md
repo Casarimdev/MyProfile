@@ -12,12 +12,15 @@ Updated at the end of every phase (committed with it). Branch `redesign-2026`; p
 | 3 · Home sections  | impact, work, projects, experience, stack highlight, principles, contact | `f6b58e8` `a119248`                                         |
 | 4 · Case studies   | `/work/:slug` template + 4 demos                                         | `b6f022c`                                                   |
 | 5 · ⌘K palette     | cmdk in a native `<dialog>`, lazy chunk (22 KB gzip), shortcuts, sudo    | `8ace38a` `d7210a2`                                         |
-| 6 · Mobile pass    | 360/390/768 audit, bottom bar, spacing, overflow, touch targets          | phase 6 commit                                              |
+| 6 · Mobile pass    | 360/390/768 audit, bottom bar, spacing, overflow, touch targets          | `0d2f587`                                                   |
+| 7 · Quality        | dropped by Lucas; final suites + Lighthouse folded into phase 9          | `0cafcae`                                                   |
+| 8 · Polish         | impeccable audit + visual pass; P1 fixed, P2/P3 listed below             | phase 8 commit                                              |
 
-## Current phase
+## Phase 8 open items (impeccable; awesome-design not installed). P1 fixed: code blocks focusable.
 
-7 · Quality, not started. Also on the list: load PT/ES locales on demand (initial JS is
-~165 KB gzip of the 180 KB budget).
+- P2: form fields focus as 1px accent border + glow, not the 2px ring. P2: mobile bar outside a
+  landmark (axe `region`). P3: one-word last lines in case ledes (`text-wrap: pretty`).
+- Accepted by design: nested cards, `01 /` labels. Note: PT/ES ship in the main bundle (~165/180 KB).
 
 ## Decisions not recorded elsewhere
 
@@ -25,19 +28,16 @@ Updated at the end of every phase (committed with it). Branch `redesign-2026`; p
   backup branch `backup/redesign-2026-pre-rewrite`; banned list lives in gitignored `CLAUDE.local.md`.
 - Hero sub-lines in PT/ES approved with Lucas's edits (`6c40e95`).
 - Contact form: the reason in the mailto subject is always in English (`[Portfolio] A contract role`).
-- Palette: hints work only inside the input (WCAG 2.1.4), active language/role hidden. Approved.
-- New PT/ES strings for the next review: palette (groups, labels, hint, empty state), mobile bar
-  ("Fale comigo" / "Escríbeme"), Agoryn stack line.
+- Palette: hints only inside the input (WCAG 2.1.4), active language/role hidden. Approved.
+- PT/ES strings for the next review: palette, Agoryn line.
 
 ## Waiting on Lucas
 
 - Review of the six case drafts (EN). Eyebrow years: done.
 - Phase 3 PT/ES review (`i18n-review-phase3.md`): apply when it arrives.
-- Internal-user save log in the cross-org demo (still [PROPOSED] in CONTENT.md). Title, meta and
-  Agoryn stack line: done (`d7210a2`).
 - GitHub Support purge of old commits `b651712` and `f3fcacf`; delete the local backup branch.
 
 ## Next step
 
-Phase 7: quality. Unit tests (i18n fallback, role switcher, demos, palette filter: most exist),
-Playwright smoke in the 3 languages, Lighthouse mobile >= 95, then e2e once and update this file.
+Phase 9: deploy workflow, README, delete `legacy/`; final check (existing unit + e2e once, one
+Lighthouse mobile run, fix P0 only); open the PR to `main` and wait for Lucas before merging.

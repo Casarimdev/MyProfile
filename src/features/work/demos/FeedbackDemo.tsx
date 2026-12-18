@@ -136,6 +136,7 @@ export default function FeedbackDemo() {
         </p>
 
         <pre
+          tabIndex={0}
           translate="no"
           className="mt-5 overflow-x-auto rounded-md border border-line bg-bg px-4 py-3.5 font-mono text-[12.5px] leading-[2.1] text-text-2"
         >

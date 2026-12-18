@@ -156,6 +156,7 @@ function CaseStudy({ slug }: { slug: CaseSlug }) {
           </ul>
           <figure className="mt-4">
             <pre
+              tabIndex={0}
               translate="no"
               className="overflow-x-auto rounded-lg border border-line-strong bg-surface px-5 py-5 font-mono text-[13px] leading-[1.75] text-text-2"
             >

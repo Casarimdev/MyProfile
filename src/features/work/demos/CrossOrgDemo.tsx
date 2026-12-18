@@ -69,7 +69,7 @@ export default function CrossOrgDemo() {
             );
           })}
         </div>
-        <pre className={cx(code, 'px-4 py-4')} translate="no" aria-live="polite">
+        <pre tabIndex={0} className={cx(code, 'px-4 py-4')} translate="no" aria-live="polite">
           <span className="text-dim">{'// what the resolver returned'}</span>
           {'\n'}isInScope: <span className="text-accent">{String(!user.external)}</span>
           {'\n'}isExternal: <span className="text-accent">{String(user.external)}</span>
@@ -118,6 +118,7 @@ export default function CrossOrgDemo() {
         )}
 
         <pre
+          tabIndex={0}
           className={cx(code, 'mt-3 rounded-sm bg-bg px-3.5 py-3')}
           translate="no"
           aria-live="polite"
