@@ -86,7 +86,7 @@ Logo `lc` + nome · links âncora (Work, Projects, Experience, Stack, Contact) c
 ### Hero
 - Eyebrow com ponto pulsante: "Software Engineer · ex-Uber · open to work".
 - H1 + subtítulo que muda conforme o **View as** (Recruiter / Engineer / Client), com crossfade de texto (Motion `AnimatePresence`). Persistir a escolha em `localStorage` e aceitar `?view=engineer`.
-- CTAs: "See the work" (âncora), "Download CV" (PDF por idioma: `public/cv/Lucas_Casarim_CV_EN.pdf` e `_PT.pdf`), chip do e-mail que copia ao clicar e mostra toast "Copied".
+- CTAs: "See the work" (âncora), "Download CV" (baixa o PDF do idioma ativo: `public/cv/Lucas_Casarim_CV_EN.pdf`, `_PT.pdf` e `_ES.pdf`, já no repo), chip do e-mail que copia ao clicar e mostra toast "Copied".
 - **OrgGraph** à direita: 8 nós e 6 arestas (duas orgs raiz com unidades e roles). Botão `merge(rota → nova)` / `split(rota)` anima os nós para as novas posições (Motion layout/`animate` em `x`/`y`), a aresta nova desenha com `pathLength`, e a barra de status vai de `idle · 2 roots` para `MERGE · COMPLETED` passando por `MERGE · RUNNING (polling…)` por ~900ms (referência ao polling de operação assíncrona que fiz). Nós com hover mostram tooltip mono (`org_unit_id`, `managed_by`). Tudo acessível por teclado; no mobile o grafo vira uma versão compacta abaixo dos CTAs ou some atrás de um botão "see the graph".
 - Spotlight: gradiente radial laranja (7% de opacidade) seguindo o cursor no fundo da página inteira, throttle com rAF, desligado em touch e com reduced motion.
 
@@ -191,6 +191,6 @@ Trabalhe na branch `redesign-2026`. Commits pequenos e descritivos em inglês. F
 ## Placeholders que eu vou preencher
 
 - `[AGORYN_STACK]` (o Agoryn aparece publicamente como está no mockup; deixe atrás de uma flag `SHOW_AGORYN` em `content/projects.ts`, ligada)
-- PDFs do CV em EN e PT em `public/cv/`
+- (feito) PDFs do CV em EN, PT e ES já estão em `public/cv/`
 
 Se algo neste prompt conflitar com as imagens de referência em layout, as imagens ganham. Se conflitar em conteúdo, este prompt ganha. Dúvidas reais: pergunte antes de seguir.
