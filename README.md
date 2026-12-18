@@ -1,46 +1,66 @@
-### Olá, sou Lucas Casarim || Casarim.dev 👋
+# Lucas Casarim · Portfolio
 
-# Projeto Portfólio / Acesse : https://casarimdev.github.io/Projeto-ClipBoard-LandingPage/clipboard-landing-page-master/pages/home
+Personal site of **Lucas Casarim**, full-stack software engineer. 3+ years building software in production, 2+ of them at Uber on a multi-tenant identity and admin platform with 2M+ organizations.
 
-Projeto para meu Porfólio pessoal profissional 
+**Live:** https://casarimdev.github.io/MyProfile/
 
-## 🛠️ Construído com
+![Portfolio preview](docs/preview.png)
 
- <img align="center" alt="html5" src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" />
- <img align="center" alt="css" src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" />
- <img align="center" alt="bootstrap" src="https://img.shields.io/badge/Bootstrap-563D7C?style=for-the-badge&logo=bootstrap&logoColor=white" />
- <img align="center" alt="sass" src="https://img.shields.io/badge/Sass-CC6699?style=for-the-badge&logo=sass&logoColor=white" />
- <img align="center" alt="js" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" />
+> The site is being rebuilt (branch `redesign-2026`). The image above is the approved design; this README already describes the new version.
 
+## What's inside
 
-## ✒️ Autores
+- **Selected work at Uber:** case studies on authorization design, async hierarchy operations, self-service migrations, performance and test infrastructure, each with an interactive demo you can play with.
+- **Independent builds:** FUTFuture (multi-tenant SaaS for youth sports schools), Agoryn (operations platform for a marketing agency) and client sites.
+- **Interactive bits:** an org-hierarchy graph you can merge and split, a "View as" switch that rewrites the pitch for recruiters, engineers or clients, and a ⌘K command palette for everything.
+- **Three languages:** English, Português and Español.
 
-@CASARIM.DEV // <br>
-[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/lucascasarim_/)
-[![LinkeDin](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/lucas-casarim-1b2886261/) <b
+## Stack
 
+| Area | Tools |
+| --- | --- |
+| App | React 19, TypeScript (strict), Vite |
+| Styling | Tailwind CSS v4, Geist and Geist Mono (self-hosted) |
+| Motion | Motion for React, Lenis |
+| UX | cmdk (command palette), react-router, i18next |
+| Quality | ESLint, Prettier, Vitest, React Testing Library, Playwright, axe |
+| Delivery | GitHub Actions, GitHub Pages |
 
+Built with Claude Code, guided by the project rules in `CLAUDE.md` and the design references in `docs/`. Every change is reviewed and tested.
 
+## Run it locally
 
-## 📄 Licença
+```bash
+npm install
+npm run dev        # http://localhost:5173/MyProfile/
+npm run test       # unit tests
+npm run test:e2e   # Playwright smoke + accessibility
+npm run build
+```
 
-Este projeto está sob a licença (casarim.dev) -.
+## Project structure
 
-[![Blog](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)]()
-[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/lucascasarim_/)
-[![LinkeDin](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/lucas-casarim-1b2886261/) <br> E-mail : casarim.dev@gmail.com
+```
+src/
+  features/    hero, work, projects, experience, stack, contact, command-palette, i18n
+  components/  shared UI primitives
+  content/     typed data for cases, projects, experience and stack
+  locales/     en.json, pt.json, es.json
+docs/
+  referencias/paginas/   approved design (desktop, case study, ⌘K, mobile)
+  PROMPT.md              build brief
+public/cv/               CV in English and Portuguese
+```
 
-![Casarim's GitHub stats](https://github-readme-stats.vercel.app/api?username=casarimdev&show_icons=true&theme=dark)
+## Notes
 
-## Tecnologias que tenho conhecimento e uso no meu dia a dia
-<div style="display: inline_block">
-  <img align="center" alt="html5" src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" />
-  <img align="center" alt="css" src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" />
-  <img align="center" alt="js" src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" />
-  <img align="center" alt="python" src="https://img.shields.io/badge/Python-14354C?style=for-the-badge&logo=python&logoColor=white" />
-  <img align="center" alt="bootstrap" src="https://img.shields.io/badge/Bootstrap-563D7C?style=for-the-badge&logo=bootstrap&logoColor=white" />
-  <img align="center" alt="sass" src="https://img.shields.io/badge/Sass-CC6699?style=for-the-badge&logo=sass&logoColor=white" />
-  
-</div><br/>
+- Work done at Uber is described at the level of my public CV. Diagrams and code snippets are illustrative and written from scratch; no internal names, code or screenshots.
+- The Spanish copy is pending review by a native speaker.
 
-<p>Desenvolvedor Front-End com foco em se tornar Full-Stack!</p>
+## Contact
+
+- Email: casarim.dev@gmail.com
+- LinkedIn: https://www.linkedin.com/in/lucas-casarim-1b2886261
+- GitHub: https://github.com/Casarimdev
+
+© 2026 Lucas Casarim. Code under the [MIT License](LICENSE). Text, CV and images are personal content: please don't reuse them as your own portfolio.
