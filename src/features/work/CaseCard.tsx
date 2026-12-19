@@ -30,7 +30,10 @@ export function CaseCard({ entry }: { entry: CaseEntry }) {
           {t(`work.cases.${entry.slug}.title`)}
         </Link>
       </h3>
-      <p className="mt-3 text-[15px] leading-[1.55] text-muted">
+      <p className="mt-3 text-[15px] leading-[1.55] text-text-2">
+        {t(`work.cases.${entry.slug}.outcome`)}
+      </p>
+      <p className="mt-2 text-[15px] leading-[1.55] text-muted">
         {t(`work.cases.${entry.slug}.body`)}
       </p>
       <p translate="no" className="eyebrow mt-auto pt-5 text-text-2">

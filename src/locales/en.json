@@ -123,6 +123,7 @@
       "tagOwner": "owner · end to end",
       "tagFlow": "ERD → rollout",
       "title": "In-workflow feedback engine",
+      "outcome": "The platform's first real-time feedback channel: {{responses}} responses and {{satisfaction}} satisfaction.",
       "body": "The admin platform's first structured, real-time feedback channel. I wrote the design doc and built a platform-owned trigger system that fires after key admin tasks (add or edit users, bulk ops, SSO setup, SCIM toggle) on both standalone and iframe-embedded surfaces, with analytics broken down by module, surface and trigger.",
       "bodyShort": "First structured, real-time feedback channel of the admin platform, with eligibility guardrails and a one-flag rollback.",
       "responses": "responses across 4 business lines",
@@ -134,31 +135,37 @@
       "split-merge": {
         "eyebrow": "async workflows",
         "title": "Org hierarchy Split & Merge",
+        "outcome": "Long hierarchy operations became predictable and unblocked the fleet migration.",
         "body": "Long-running hierarchy operations made predictable: GraphQL resolvers, operation-status polling, validation and explicit failure states. Unblocked the fleet migration to the new directory service."
       },
       "directory-migration": {
         "eyebrow": "self-service ops",
         "title": "One-click legacy → directory migration",
+        "outcome": "Ops can migrate organizations on their own, without opening a ticket for engineering.",
         "body": "Ops can migrate a fleet org off the legacy gateway with live progress and clear failure handling, no engineer in the loop. Aimed at ~3 tickets/week across ~170K unmigrated orgs."
       },
       "cross-org": {
         "eyebrow": "authorization design",
         "title": "Cross-org unit access",
+        "outcome": "Store admins can give access to colleagues in other units without waiting on the root admin.",
         "body": "Authored the design doc: sub-org admins can find and grant roles to users in sibling units without editing their personal data. Field-level gating, scope-filtered role assignments, phased rollout. Targets ~25 escalations/week."
       },
       "n-plus-one": {
         "eyebrow": "performance",
         "title": "Killing an N+1 in role assignments",
+        "outcome": "The roles screen got fast for the largest accounts: one request instead of one per row.",
         "body": "Each row fired its own role lookup. Reusing the role data the list API already returned removed the per-row RPCs and sped up orgs with large role tables."
       },
       "e2e-lint": {
         "eyebrow": "quality",
         "title": "E2E suite rebuild + lint debt to zero",
+        "outcome": "Reliable tests and zero lint warnings, with coverage up from 86.87% to 89.70%.",
         "body": "Split Playwright flows by directory backend and covered listing, search, filters and pagination. Cleared ~184 lint warnings across two repos; coverage 86.87% → 89.70%."
       },
       "users-v2": {
         "eyebrow": "product UI",
         "title": "Users management v2 & responsive base",
+        "outcome": "User management across multiple locations and the portal's first responsive version.",
         "body": "Key flows for multi-location user management and RBAC, the portal's first responsive foundation, and guardrails (warnings, action gating) for directory-managed orgs."
       }
     },

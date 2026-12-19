@@ -37,7 +37,13 @@ export function FeaturedCase() {
         >
           {t('work.featured.title')}
         </h3>
-        <p className="mt-4 text-body text-muted">
+        <p className="mt-4 text-body text-text-2">
+          {t('work.featured.outcome', {
+            responses: format(FEATURED_CASE.responses),
+            satisfaction: `${format(FEATURED_CASE.satisfaction, 1)}%`,
+          })}
+        </p>
+        <p className="mt-2 text-body text-muted">
           <span className="sm:hidden">{t('work.featured.bodyShort')}</span>
           <span className="hidden sm:inline">{t('work.featured.body')}</span>
         </p>
