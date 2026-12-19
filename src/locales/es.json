@@ -280,7 +280,10 @@
         "message": "Escribe un mensaje corto (al menos 10 caracteres)."
       },
       "sent": "Solicitud enviada · estado 202",
-      "from": "De"
+      "from": "De",
+      "sending": "Enviando…",
+      "failed": "La solicitud no se envió. Copia mi correo y escríbeme directamente, o ábrelo en tu app de correo.",
+      "openMail": "Abrir en tu app de correo"
     }
   },
   "caseStudy": {

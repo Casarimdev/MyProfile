@@ -279,7 +279,10 @@
         "message": "Escreva uma mensagem curta (pelo menos 10 caracteres)."
       },
       "sent": "Pedido enviado · status 202",
-      "from": "De"
+      "from": "De",
+      "sending": "Enviando…",
+      "failed": "O pedido não foi enviado. Copie meu e-mail e me escreva direto, ou abra no seu app de e-mail.",
+      "openMail": "Abrir no app de e-mail"
     }
   },
   "caseStudy": {

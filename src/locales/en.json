@@ -279,7 +279,10 @@
         "message": "Write a short message (at least 10 characters)."
       },
       "sent": "Request sent · status 202",
-      "from": "From"
+      "from": "From",
+      "sending": "Sending…",
+      "failed": "The request didn't go through. Copy my email and write to me directly, or open it in your mail app.",
+      "openMail": "Open in your mail app"
     }
   },
   "caseStudy": {

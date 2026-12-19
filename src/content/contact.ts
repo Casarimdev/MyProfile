@@ -10,3 +10,6 @@ const CV_SUFFIX: Record<Language, string> = { en: 'EN', pt: 'PT', es: 'ES' };
 export function cvHref(lang: Language): string {
   return `${import.meta.env.BASE_URL}cv/Lucas_Casarim_CV_${CV_SUFFIX[lang]}.pdf`;
 }
+
+/** Formspree form that receives the access requests (public endpoint, safe in the bundle). */
+export const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xkjbvabp';
