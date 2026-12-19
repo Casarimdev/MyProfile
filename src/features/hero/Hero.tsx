@@ -45,7 +45,11 @@ export function Hero() {
 
         <RoleSwitcher value={view} onChange={setView} className="mt-6 sm:mt-7" />
 
-        <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center">
+        {/* MobileBar steps aside while these are on screen, so it never covers them. */}
+        <div
+          data-hero-ctas
+          className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center"
+        >
           <Button href="#work" size="lg" trailingIcon={<ArrowRight size={16} />}>
             {t('hero.cta.work')}
           </Button>

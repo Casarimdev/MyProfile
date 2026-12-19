@@ -123,6 +123,7 @@
       "tagOwner": "owner · de ponta a ponta",
       "tagFlow": "ERD → rollout",
       "title": "Motor de feedback dentro do fluxo",
+      "outcome": "O primeiro canal de feedback em tempo real da plataforma: {{responses}} respostas e {{satisfaction}} de satisfação.",
       "body": "O primeiro canal de feedback estruturado e em tempo real da plataforma de administração. Escrevi o design doc e construí um sistema de gatilhos da própria plataforma, disparado depois de tarefas-chave do admin (adicionar ou editar usuários, operações em massa, configuração de SSO, ativação do SCIM), tanto na interface própria quanto embarcada em iframe, com analytics por módulo, superfície e gatilho.",
       "bodyShort": "O primeiro canal de feedback estruturado e em tempo real da plataforma de administração, com regras de elegibilidade e rollback com uma flag.",
       "responses": "respostas em 4 linhas de negócio",
@@ -134,31 +135,37 @@
       "split-merge": {
         "eyebrow": "workflows assíncronos",
         "title": "Split & Merge na hierarquia de orgs",
+        "outcome": "Operações longas de hierarquia viraram previsíveis e destravaram a migração das frotas.",
         "body": "Operações de hierarquia demoradas ficaram previsíveis: resolvers GraphQL, polling do status da operação, validação e estados de falha explícitos. Destravou a migração das frotas para o novo directory service."
       },
       "directory-migration": {
         "eyebrow": "operações self-service",
         "title": "Migração legacy → directory em um clique",
+        "outcome": "O time de Ops passou a migrar organizações sozinho, sem abrir ticket para engenharia.",
         "body": "O time de Ops migra uma org de frota para fora do legacy gateway com progresso ao vivo e tratamento claro de falhas, sem engenheiro no meio. Mirando ~3 tickets/semana entre ~170K orgs não migradas."
       },
       "cross-org": {
         "eyebrow": "design de autorização",
         "title": "Acesso entre unidades da org",
+        "outcome": "Admins de lojas podem dar acesso a colegas de outras unidades sem depender do admin principal.",
         "body": "Escrevi o design doc: admins de sub-orgs encontram usuários de unidades irmãs e atribuem papéis a eles sem editar os dados pessoais. Bloqueio por campo, atribuições de papel filtradas por escopo, rollout em fases. Meta: ~25 escalonamentos/semana."
       },
       "n-plus-one": {
         "eyebrow": "performance",
         "title": "Eliminando um N+1 nas atribuições de papéis",
+        "outcome": "A tela de papéis ficou rápida para as maiores contas: uma requisição em vez de uma por linha.",
         "body": "Cada linha disparava a própria consulta de papéis. Reaproveitar os dados que a API da lista já devolvia acabou com as RPCs por linha e acelerou orgs com tabelas de papéis grandes."
       },
       "e2e-lint": {
         "eyebrow": "qualidade",
         "title": "Suíte E2E refeita + dívida de lint zerada",
+        "outcome": "Testes confiáveis e zero warnings de lint, com cobertura de 86,87% para 89,70%.",
         "body": "Separei os fluxos de Playwright por backend de diretório e cobri listagem, busca, filtros e paginação. Zerei ~184 warnings de lint em dois repositórios; cobertura de 86,87% → 89,70%."
       },
       "users-v2": {
         "eyebrow": "UI de produto",
         "title": "Gestão de usuários v2 e base responsiva",
+        "outcome": "Gestão de usuários com várias unidades e a primeira versão responsiva do portal.",
         "body": "Fluxos principais de gestão de usuários com várias unidades e RBAC, a primeira base responsiva do portal e proteções (avisos, bloqueio de ações) para orgs gerenciadas pelo diretório."
       }
     },
@@ -176,13 +183,15 @@
       "bullet3": "Webhooks de pagamento idempotentes e com assinatura validada",
       "bullet4": "Importação em massa por planilha com validação linha a linha",
       "live": "Ver demo",
+      "liveNote": "Hospedagem gratuita: a primeira abertura pode levar ~1 minuto.",
       "source": "Código",
       "alt": "Página inicial do FUTFuture"
     },
     "eloah": {
       "eyebrow": "cliente · site de portfólio",
       "body": "Portfólio editorial para uma estudante de arquitetura, transformado do PDF dela em um site guiado pelo scroll.",
-      "alt": "Capa do portfólio de arquitetura de Eloah Moreira"
+      "alt": "Capa do portfólio de arquitetura de Eloah Moreira",
+      "live": "Ver site"
     },
     "agoryn": {
       "eyebrow": "em desenvolvimento · cofundador",
@@ -279,7 +288,10 @@
         "message": "Escreva uma mensagem curta (pelo menos 10 caracteres)."
       },
       "sent": "Pedido enviado · status 202",
-      "from": "De"
+      "from": "De",
+      "sending": "Enviando…",
+      "failed": "O pedido não foi enviado. Copie meu e-mail e me escreva direto, ou abra no seu app de e-mail.",
+      "openMail": "Abrir no app de e-mail"
     }
   },
   "caseStudy": {

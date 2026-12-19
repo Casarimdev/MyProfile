@@ -8,25 +8,36 @@ import { SectionLink } from './SectionLink';
 
 /**
  * Phones and tablets (04-mobile.png): sticky "Get in touch" + palette button. Steps aside
- * while the contact section is on screen, so it never covers the form it points to.
+ * while the hero buttons or the contact section are on screen, so it never covers them.
  */
 export function MobileBar() {
   const { t } = useTranslation();
   const { pathname } = useLocation();
   const palette = usePalette();
-  const [contactInView, setContactInView] = useState(false);
+  const [covering, setCovering] = useState<ReadonlySet<Element>>(new Set());
+  const stepAside = covering.size > 0;
 
   useEffect(() => {
-    const contact = document.getElementById('contact');
-    if (!contact || typeof IntersectionObserver === 'undefined') return;
-    const observer = new IntersectionObserver(([entry]) => {
-      setContactInView(entry?.isIntersecting ?? false);
+    const targets = [
+      document.querySelector('[data-hero-ctas]'),
+      document.getElementById('contact'),
+    ].filter((el) => el !== null);
+    if (targets.length === 0 || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver((entries) => {
+      setCovering((prev) => {
+        const next = new Set(prev);
+        for (const entry of entries) {
+          if (entry.isIntersecting) next.add(entry.target);
+          else next.delete(entry.target);
+        }
+        return next;
+      });
     });
-    observer.observe(contact);
+    for (const target of targets) observer.observe(target);
     return () => {
       observer.disconnect();
-      // Leaving the page: the next route may have no contact section.
-      setContactInView(false);
+      // Leaving the page: the next route may have neither target.
+      setCovering(new Set());
     };
   }, [pathname]);
 
@@ -35,10 +46,10 @@ export function MobileBar() {
       {/* Keeps the footer clear of the bar. */}
       <div aria-hidden="true" className="h-[94px] lg:hidden" />
       <div
-        inert={contactInView}
+        inert={stepAside}
         className={cx(
           'mobile-bar container-page fixed inset-x-0 bottom-0 z-30 flex gap-2.5 bg-linear-to-t from-bg from-55% to-transparent pt-8 lg:hidden',
-          contactInView && 'is-hidden',
+          stepAside && 'is-hidden',
         )}
         style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 20px)' }}
       >

@@ -79,19 +79,27 @@ test('archive rows float a preview of the old site', async ({ page, isMobile }) 
   expect(response.status()).toBe(200);
 });
 
-test('contact form validates, then builds the mailto', async ({ page }) => {
+test('contact form validates, then posts to Formspree', async ({ page }) => {
+  // Never hit the real form from tests.
+  let posted: unknown;
+  await page.route('https://formspree.io/**', async (route) => {
+    posted = route.request().postDataJSON();
+    await route.fulfill({ status: 200, json: { ok: true } });
+  });
   await page.goto('./#contact');
   await page.getByRole('button', { name: 'Request access' }).click();
   await expect(page.getByLabel('Your email')).toBeFocused();
   await expect(page.getByText('Enter an email like name@company.com.')).toBeVisible();
 
-  // Headless Chromium has no mail handler, so the mailto navigation is a no-op here;
-  // the generated link itself is covered by the unit tests.
   await page.getByLabel("I'm reaching out about").selectOption('freelance');
   await page.getByLabel('Your email').fill('ana@company.com');
   await page.getByLabel('Message').fill('We need a dashboard for our team.');
   await page.getByRole('button', { name: 'Request access' }).click();
   await expect(page.getByText('Request sent · status 202')).toBeVisible();
+  expect(posted).toMatchObject({
+    email: 'ana@company.com',
+    _subject: '[Portfolio] A freelance project',
+  });
 });
 
 for (const lang of ['en', 'pt', 'es']) {

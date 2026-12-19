@@ -1,4 +1,5 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card } from '../../components/Card';
 import { Tag } from '../../components/Tag';
@@ -13,6 +14,7 @@ export function FeaturedProject() {
   const { t } = useTranslation();
   const highlight = useHighlight(FUTFUTURE.tech);
   const bullets = ['bullet1', 'bullet2', 'bullet3', 'bullet4'] as const;
+  const liveNoteId = useId();
 
   return (
     <Card
@@ -51,11 +53,14 @@ export function FeaturedProject() {
         <p translate="no" className="eyebrow mt-4 text-dim sm:mt-6">
           {FUTFUTURE.stackLine}
         </p>
-        <p className="mt-5 flex gap-6 text-[15px] sm:mt-6">
-          <ExternalLink href={FUTFUTURE.live} tone="accent">
+        <p className="mt-5 flex flex-wrap items-center gap-x-6 text-[15px] sm:mt-6">
+          <ExternalLink href={FUTFUTURE.live} tone="accent" describedBy={liveNoteId}>
             {t('projects.futfuture.live')}
           </ExternalLink>
           <ExternalLink href={FUTFUTURE.source}>{t('projects.futfuture.source')}</ExternalLink>
+          <span id={liveNoteId} className="text-small text-dim">
+            {t('projects.futfuture.liveNote')}
+          </span>
         </p>
       </div>
 
@@ -80,10 +85,13 @@ export function ExternalLink({
   href,
   children,
   tone = 'text',
+  describedBy,
 }: {
   href: string;
   children: string;
   tone?: 'text' | 'accent';
+  /** Id of a visible note that adds context (e.g. a slow first load). */
+  describedBy?: string;
 }) {
   const { t } = useTranslation();
   return (
@@ -91,6 +99,7 @@ export function ExternalLink({
       href={href}
       target="_blank"
       rel="noreferrer"
+      aria-describedby={describedBy}
       className={cx(
         'group/ext inline-flex min-h-11 items-center gap-1 underline-offset-4 pointer-fine:hover:underline',
         tone === 'accent' ? 'text-accent' : 'text-text',
