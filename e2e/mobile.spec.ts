@@ -16,6 +16,9 @@ test.describe('phones', () => {
 
   test('the bottom bar leads to contact and steps aside there', async ({ page }) => {
     await page.goto('./');
+    // Hidden while the hero buttons are on screen, so it never covers "Download CV".
+    await expect(page.locator('.mobile-bar')).toHaveClass(/is-hidden/);
+    await page.locator('#work').scrollIntoViewIfNeeded();
     const getInTouch = page.getByRole('link', { name: 'Get in touch' });
     await expect(getInTouch).toBeVisible();
     await expect(page.getByRole('button', { name: 'Open command palette' }).last()).toBeVisible();
