@@ -4,6 +4,7 @@ import { Card } from '../../components/Card';
 import { AGORYN, ELOAH } from '../../content/projects';
 import { cx } from '../../lib/cx';
 import { highlightClass, useHighlight } from '../stack/highlight-context';
+import { ExternalLink } from './FeaturedProject';
 
 const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
 
@@ -17,6 +18,7 @@ function ProjectCard({
   body,
   stackLine,
   tech,
+  link,
 }: {
   id: string;
   media: ReactNode;
@@ -26,6 +28,8 @@ function ProjectCard({
   body: string;
   stackLine: string;
   tech: Parameters<typeof useHighlight>[0];
+  /** Optional external link under the stack line. */
+  link?: { href: string; label: string };
 }) {
   const highlight = useHighlight(tech);
   return (
@@ -53,6 +57,13 @@ function ProjectCard({
         <p translate="no" className="eyebrow mt-auto pt-4 text-text-2">
           {stackLine}
         </p>
+        {link && (
+          <p className="mt-3 text-[15px]">
+            <ExternalLink href={link.href} tone="accent">
+              {link.label}
+            </ExternalLink>
+          </p>
+        )}
       </div>
     </Card>
   );
@@ -68,6 +79,7 @@ export function EloahCard() {
       body={t('projects.eloah.body')}
       stackLine={ELOAH.stackLine}
       tech={ELOAH.tech}
+      link={{ href: ELOAH.live, label: t('projects.eloah.live') }}
       media={
         <img
           src={asset(ELOAH.image.src)}

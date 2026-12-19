@@ -183,13 +183,15 @@
       "bullet3": "Idempotent, signature-validated payment webhooks",
       "bullet4": "Spreadsheet bulk import with row-by-row validation",
       "live": "Live demo",
+      "liveNote": "Free hosting: the first load can take ~1 minute.",
       "source": "Source",
       "alt": "FUTFuture landing page"
     },
     "eloah": {
       "eyebrow": "client · portfolio site",
       "body": "Editorial portfolio for an architecture student, built from her PDF into a scroll-driven site.",
-      "alt": "Cover of the Eloah Moreira architecture portfolio"
+      "alt": "Cover of the Eloah Moreira architecture portfolio",
+      "live": "View site"
     },
     "agoryn": {
       "eyebrow": "in development · co-founder",

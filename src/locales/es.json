@@ -184,13 +184,15 @@
       "bullet3": "Webhooks de pago idempotentes y con firma validada",
       "bullet4": "Importación masiva desde planilla con validación fila por fila",
       "live": "Ver demo",
+      "liveNote": "Hosting gratuito: la primera carga puede tardar ~1 minuto.",
       "source": "Código",
       "alt": "Página de inicio de FUTFuture"
     },
     "eloah": {
       "eyebrow": "cliente · sitio de portfolio",
       "body": "Portfolio editorial para una estudiante de arquitectura, llevado de su PDF a un sitio guiado por el scroll.",
-      "alt": "Portada del portfolio de arquitectura de Eloah Moreira"
+      "alt": "Portada del portfolio de arquitectura de Eloah Moreira",
+      "live": "Ver sitio"
     },
     "agoryn": {
       "eyebrow": "en desarrollo · cofundador",

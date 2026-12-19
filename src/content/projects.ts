@@ -29,6 +29,7 @@ export const FUTFUTURE = {
 } as const;
 
 export const ELOAH = {
+  live: 'https://casarimdev.github.io/eloah-moreira-arquitetura/',
   stackLine: 'Astro · TypeScript · Tailwind v4 · GSAP · Lenis',
   image: {
     src: 'images/eloah-moreira.webp',
