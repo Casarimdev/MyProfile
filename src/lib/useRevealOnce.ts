@@ -25,7 +25,9 @@ export function useRevealOnce<T extends HTMLElement>() {
           observer.disconnect();
         }
       },
-      { rootMargin: '0px 0px -8% 0px' },
+      // Start a little before the element scrolls in: with a negative margin the hidden
+      // block sat blank inside the viewport (a ~200px empty band under the impact strip).
+      { rootMargin: '0px 0px 10% 0px' },
     );
     observer.observe(el);
     return () => {
